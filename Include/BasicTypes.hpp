@@ -3,8 +3,6 @@
 #ifndef		BASIC_TYPES_HPP
 #define		BASIC_TYPES_HPP
 
-using ptr_t		= void*;
-
 using int64		= long int;
 using uint64	= unsigned long int;
 using int32		= int;
