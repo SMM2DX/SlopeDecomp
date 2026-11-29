@@ -9,7 +9,7 @@
 struct level_info {
 	virtual ~level_info();
 	int32 dword_8;			//	0x08
-	int32 isEdit;			//	0x0C
+	int32 isSubArea;		//	0x0C	// WAS isEdit.
 	int32 dword_10;			//	0x10
 	int32 dword_14;			//	0x14
 	int32 dword_18;			//	0x18

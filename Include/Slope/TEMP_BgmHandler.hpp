@@ -11,7 +11,7 @@ namespace Slope {
 		virtual void sub_01();
 		virtual void sub_02();
 		virtual void sub_03();
-		
+
 		void* pFileHeader;
 		int64 busFadeFrames;
 		int64 soundEventFlags;
@@ -74,7 +74,7 @@ namespace Slope {
 		Skin curSkin;					//	0x78
 		SceneSet prevSceneSet;			//	0x7C
 		bool prevBgmIsHurry;			//	0x80
-		bool isEditMode;				//	0x81
+		bool isEdit;					//	0x81
 		bool wasLogFade;				//	0x82
 		bool bool_83;					//	0x83
 		bool isCleanupRequested;		//	0x84
