@@ -14,6 +14,7 @@
 #include <Slope/CustomEnums.hpp>
 #include <Slope/UIEditMainPage.hpp>
 #include <Slope/UIEditLeftMenuSeq.hpp>
+#include <Slope/TEMP_BgmHandler.hpp>
 
 #include <ExpUniteBtnCtrl.hpp>
 
@@ -239,6 +240,86 @@ void patchSceneSetToSceneNameArray() {
 }
 
 #pragma endregion
+#pragma region BGMThemesEdit
+
+static constexpr u16 s_BGMThemeArraySize			= 0x0A;
+static constexpr u16 s_NewBGMThemeArraySize			= s_NewSceneCount;
+static std::array<char*, s_NewBGMThemeArraySize>	s_NewBGMThemeArray_Edit;
+static std::array<char*, s_NewBGMThemeArraySize>	s_NewBGMThemeArray_EditLesson;
+static std::array<char*, s_NewBGMThemeArraySize>	s_NewBGMThemeArray_Day;
+static std::array<char*, s_NewBGMThemeArraySize>	s_NewBGMThemeArray_DayHurry;
+static std::array<char*, s_NewBGMThemeArraySize>	s_NewBGMThemeArray_Night;
+static std::array<char*, s_NewBGMThemeArraySize>	s_NewBGMThemeArray_NightHurry;
+
+void patchBGMThemeArrays() {
+	auto BGMThemeArray_Edit			= exl::util::pointer_path::Follow<std::array<char*, s_BGMThemeArraySize>, 0x2964880>();
+	auto BGMThemeArray_EditLesson	= exl::util::pointer_path::Follow<std::array<char*, s_BGMThemeArraySize>, 0x2964830>();
+	auto BGMThemeArray_Day			= exl::util::pointer_path::Follow<std::array<char*, s_BGMThemeArraySize>, 0x2964970>();
+	auto BGMThemeArray_DayHurry		= exl::util::pointer_path::Follow<std::array<char*, s_BGMThemeArraySize>, 0x29648D0>();
+	auto BGMThemeArray_Night		= exl::util::pointer_path::Follow<std::array<char*, s_BGMThemeArraySize>, 0x29649C0>();
+	auto BGMThemeArray_NightHurry	= exl::util::pointer_path::Follow<std::array<char*, s_BGMThemeArraySize>, 0x2964920>();
+
+	for (auto i = 0; i < s_BGMThemeArraySize; ++i) {
+		s_NewBGMThemeArray_Edit[i]			= BGMThemeArray_Edit[i];
+		s_NewBGMThemeArray_EditLesson[i]	= BGMThemeArray_EditLesson[i];
+		s_NewBGMThemeArray_Day[i]			= BGMThemeArray_Day[i];
+		s_NewBGMThemeArray_DayHurry[i]		= BGMThemeArray_DayHurry[i];
+		s_NewBGMThemeArray_Night[i]			= BGMThemeArray_Night[i];
+		s_NewBGMThemeArray_NightHurry[i]	= BGMThemeArray_NightHurry[i];
+	}
+	for (auto i = s_BGMThemeArraySize; i < s_NewBGMThemeArraySize; i++) {
+		if (i == 0x0A)	{
+			s_NewBGMThemeArray_Edit[i]			= (char*) "BGM_Sewer_Edit";
+			s_NewBGMThemeArray_EditLesson[i]	= (char*) "BGM_Sewer_Edit_Lesson";
+			s_NewBGMThemeArray_Day[i]			= (char*) "BGM_Sewer_Day";
+			s_NewBGMThemeArray_DayHurry[i]		= (char*) "BGM_Sewer_Day_Hurry";
+			s_NewBGMThemeArray_Night[i]			= (char*) "BGM_Sewer_Night";
+			s_NewBGMThemeArray_NightHurry[i]	= (char*) "BGM_Sewer_Night_Hurry";
+		}
+		else if (i == 0x0B)	{
+			s_NewBGMThemeArray_Edit[i]			= (char*) "BGM_Mountain_Edit";
+			s_NewBGMThemeArray_EditLesson[i]	= (char*) "BGM_Mountain_Edit_Lesson";
+			s_NewBGMThemeArray_Day[i]			= (char*) "BGM_Mountain_Day";
+			s_NewBGMThemeArray_DayHurry[i]		= (char*) "BGM_Mountain_Day_Hurry";
+			s_NewBGMThemeArray_Night[i]			= (char*) "BGM_Mountain_Night";
+			s_NewBGMThemeArray_NightHurry[i]	= (char*) "BGM_Mountain_Night_Hurry";
+		}
+		else if (i == 0x0C)	{
+			s_NewBGMThemeArray_Edit[i]			= (char*) "BGM_Magma_Edit";
+			s_NewBGMThemeArray_EditLesson[i]	= (char*) "BGM_Magma_Edit_Lesson";
+			s_NewBGMThemeArray_Day[i]			= (char*) "BGM_Magma_Day";
+			s_NewBGMThemeArray_DayHurry[i]		= (char*) "BGM_Magma_Day_Hurry";
+			s_NewBGMThemeArray_Night[i]			= (char*) "BGM_Magma_Night";
+			s_NewBGMThemeArray_NightHurry[i]	= (char*) "BGM_Magma_Night_Hurry";
+		}
+		else if (i == 0x0D)	{
+			s_NewBGMThemeArray_Edit[i]			= (char*) "BGM_Tower_Edit";
+			s_NewBGMThemeArray_EditLesson[i]	= (char*) "BGM_Tower_Edit_Lesson";
+			s_NewBGMThemeArray_Day[i]			= (char*) "BGM_Tower_Day";
+			s_NewBGMThemeArray_DayHurry[i]		= (char*) "BGM_Tower_Day_Hurry";
+			s_NewBGMThemeArray_Night[i]			= (char*) "BGM_Tower_Night";
+			s_NewBGMThemeArray_NightHurry[i]	= (char*) "BGM_Tower_Night_Hurry";
+		}
+		else if (i == 0x0E)	{
+			s_NewBGMThemeArray_Edit[i]			= (char*) "BGM_Beach_Edit";
+			s_NewBGMThemeArray_EditLesson[i]	= (char*) "BGM_Beach_Edit_Lesson";
+			s_NewBGMThemeArray_Day[i]			= (char*) "BGM_Beach_Day";
+			s_NewBGMThemeArray_DayHurry[i]		= (char*) "BGM_Beach_Day_Hurry";
+			s_NewBGMThemeArray_Night[i]			= (char*) "BGM_Beach_Night";
+			s_NewBGMThemeArray_NightHurry[i]	= (char*) "BGM_Beach_Night_Hurry";
+		}
+		Logging.Log("[patchBGMThemeArrays] %02d: %s", i, s_NewBGMThemeArray_Edit[i]);
+	}
+
+	WriteAdrlInst(exl::armv8::reg::X10,	0x17A602C, reinterpret_cast<uintptr_t>(s_NewBGMThemeArray_Edit.data()));
+	WriteAdrlInst(exl::armv8::reg::X11,	0x17A6020, reinterpret_cast<uintptr_t>(s_NewBGMThemeArray_EditLesson.data()));
+	WriteAdrlInst(exl::armv8::reg::X12,	0x17A60CC, reinterpret_cast<uintptr_t>(s_NewBGMThemeArray_Day.data()));
+	WriteAdrlInst(exl::armv8::reg::X12,	0x17A60B4, reinterpret_cast<uintptr_t>(s_NewBGMThemeArray_DayHurry.data()));
+	WriteAdrlInst(exl::armv8::reg::X9,	0x17A60C0, reinterpret_cast<uintptr_t>(s_NewBGMThemeArray_Night.data()));
+	WriteAdrlInst(exl::armv8::reg::X10,	0x17A60A8, reinterpret_cast<uintptr_t>(s_NewBGMThemeArray_NightHurry.data()));
+}
+
+#pragma endregion
 
 HOOK_DEFINE_TRAMPOLINE(Init) {
 	static void Callback() {
@@ -246,6 +327,7 @@ HOOK_DEFINE_TRAMPOLINE(Init) {
 		patchBtnPartsCtrlBuffer();
 		patchButtonIndexToSceneSetArray();
 		patchSceneSetToSceneNameArray();
+		patchBGMThemeArrays();
 	}
 };
 
@@ -666,15 +748,10 @@ HOOK_DEFINE_TRAMPOLINE(IndexTrampolineHook) {
 	}
 };
 
-HOOK_DEFINE_INLINE(DebugHook) {
-	static void Callback(exl::hook::InlineCtx* ctx) {
-		sead::PtrArrayImpl* iconPtrArray = reinterpret_cast<sead::PtrArrayImpl*>(ctx->X[0]+0x998);
-		sead::PtrArrayImpl* textSetterPtrArray = reinterpret_cast<sead::PtrArrayImpl*>(ctx->X[0]+0x9A8);
-		Logging.Log("[DebugHook]\
-			\nicons?:		mPtrNum: %d, mPtrNumMax: %d, mPtrs: %d\
-			\ntextSetter:	mPtrNum: %d, mPtrNumMax: %d, mPtrs: %d", 
-			iconPtrArray->mPtrNum,			iconPtrArray->mPtrNumMax,		iconPtrArray->mPtrs, 
-			textSetterPtrArray->mPtrNum,	textSetterPtrArray->mPtrNumMax,	textSetterPtrArray->mPtrs);
+HOOK_DEFINE_TRAMPOLINE(DebugHook) {
+	static void Callback(Slope::BgmHandler *thisPtr, uint64 a2, uint64 a3) {
+		Logging.Log("[DebugHook]	%d", thisPtr->curSceneSet);
+		Orig(thisPtr, a2, a3);
 	}
 };
 
@@ -710,9 +787,9 @@ extern "C" void exl_main(void *x0, void *x1) {
 	DisgustingTextSetterHook::InstallAtOffset(0x18D3CA0);
 	DisgustingTextSetterPatch();
 
-	//DebugHook::InstallAtOffset(0x18C911C);
+	//DebugHook::InstallAtOffset(0x17A5990);
 
-	codePatcher.Seek(0x00DA0B00); // Remap Theme Indexes
+	codePatcher.Seek(0x00DA0B00);	// Remap Theme Indexes
 	codePatcher.Write(0x5280004A);
 	codePatcher.Seek(0x00DA0B04);
 	codePatcher.Write(0x1B0A2502);
@@ -721,12 +798,6 @@ extern "C" void exl_main(void *x0, void *x1) {
 	codePatcher.Write(0x5280004A);
 	codePatcher.Seek(0x00DA1D5C);
 	codePatcher.Write(0x1B0A2502);
-
-	codePatcher.Seek(0x017A60E0); // Prevent indexing play song type arrays
-	codePatcher.Write(0xF9400129);
-
-	codePatcher.Seek(0x017A603C); // Prevent indexing edit song type arrays
-	codePatcher.Write(0xF9400149);
 
 	// Ring patch
 	patchExtraItemsIn2DRings::InstallAtOffset(0x1922B20);
