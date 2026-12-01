@@ -54,5 +54,8 @@ class Actor : public ActorBase {
 	virtual void sub_79();
 	virtual void sub_80();
 	virtual void sub_81();
+
+	char _A[0x1C0];
 };
+static_assert(sizeof(Actor) == 0x3F0);
 #endif	//	ACTOR_HPP
