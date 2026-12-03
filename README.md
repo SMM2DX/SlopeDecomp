@@ -2,6 +2,10 @@
 
 Placeholder
 
+## Exlaunch
+
+This repo contains a fork of [shadowninja108/exlaunch](https://github.com/shadowninja108/exlaunch/) lightly modified to suit MM2.
+
 ## Headers
 
 Some headers in this repo are copied or recreated from pre-existing repos.
