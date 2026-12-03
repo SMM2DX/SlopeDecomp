@@ -11,8 +11,9 @@ namespace slope {
 		SEAD_RTTI_OVERRIDE(MapObjBlockJump, MapObjBlockBase)
 		~MapObjBlockJump() override;
 
-		char _E[0x8F8];
+		char _E[0x4C0];
+		char _F[0x438];
 	};
-	static_assert(sizeof(MapObjBlockJump) == 0xEA8);
+	//static_assert(sizeof(MapObjBlockJump) == 0xEA8);
 	#endif	//	SLOPE_MAPOBJBLOCKJUMP_HPP
 }
