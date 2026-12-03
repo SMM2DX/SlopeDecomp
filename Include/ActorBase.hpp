@@ -12,7 +12,7 @@ class ActorBase {
 	virtual char* getClassName();
 	virtual ~ActorBase();
 	virtual bool sub_6();					//returns 1
-	virtual int sub_7();					//
+	virtual int create();					//
 	virtual void sub_8();					//
 	virtual bool sub_9();					//returns 1
 	virtual bool sub_10();					//returns 0
