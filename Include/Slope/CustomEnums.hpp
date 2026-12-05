@@ -21,7 +21,6 @@ enum GameMode
   GameMode_NormalPlay = 0x2,
 };
 
-
 enum seadSkin : uint32 {
 	sSkin_Invalid									=	0x0,
 	sSkin_M1										=	0x1,
@@ -194,6 +193,165 @@ enum TilemapIndex : uint32 {						//	Not Exhaustive.
 	TilemapIndex_HardBlock							=	0x006,
 	TilemapIndex_Coin								=	0x007,
 
+	// Flat conveyor belts
+	TilemapIndex_BeltLeftSlowL						=	0x008,
+	TilemapIndex_BeltLeftSlowM						=	0x009,
+	TilemapIndex_BeltLeftSlowR						=	0x00A,
+	TilemapIndex_BeltLeftFastL						=	0x018,
+	TilemapIndex_BeltLeftFastM						=	0x019,
+	TilemapIndex_BeltLeftFastR						=	0x01A,
+	TilemapIndex_BeltRightSlowL						=	0x028,
+	TilemapIndex_BeltRightSlowM						=	0x029,
+	TilemapIndex_BeltRightSlowR						=	0x02A,
+	TilemapIndex_BeltRightFastL						=	0x02B,
+	TilemapIndex_BeltRightFastM						=	0x02C,
+	TilemapIndex_BeltRightFastR						=	0x02D,
+
+	// Regular pipe
+	TilemapIndex_PipeGreenHorizontalLeftTop			=	0x00B,
+	TilemapIndex_PipeGreenHorizontalLeftBottom		=	0x01B,
+	TilemapIndex_PipeGreenHorizontalMiddleTop		=	0x00C,
+	TilemapIndex_PipeGreenHorizontalMiddleBottom	=	0x01C,
+	TilemapIndex_PipeGreenHorizontalRightTop		=	0x00D,
+	TilemapIndex_PipeGreenHorizontalRightBottom		=	0x01D,
+	TilemapIndex_PipeGreenVerticalTopLeft			=	0x00E,
+	TilemapIndex_PipeGreenVerticalTopRight			=	0x00F,
+	TilemapIndex_PipeGreenVerticalMiddleLeft		=	0x01E,
+	TilemapIndex_PipeGreenVerticalMiddleRight		=	0x01F,
+	TilemapIndex_PipeGreenVerticalBottomLeft		=	0x02E,
+	TilemapIndex_PipeGreenVerticalBottomRight		=	0x02F,
+
+	TilemapIndex_PipeRedHorizontalLeftTop			=	0x184,
+	TilemapIndex_PipeRedHorizontalLeftBottom		=	0x194,
+	TilemapIndex_PipeRedHorizontalMiddleTop			=	0x185,
+	TilemapIndex_PipeRedHorizontalMiddleBottom		=	0x195,
+	TilemapIndex_PipeRedHorizontalRightTop			=	0x186,
+	TilemapIndex_PipeRedHorizontalRightBottom		=	0x196,
+	TilemapIndex_PipeRedVerticalTopLeft				=	0x256,
+	TilemapIndex_PipeRedVerticalTopRight			=	0x257,
+	TilemapIndex_PipeRedVerticalMiddleLeft			=	0x266,
+	TilemapIndex_PipeRedVerticalMiddleRight			=	0x267,
+	TilemapIndex_PipeRedVerticalBottomLeft			=	0x25C,
+	TilemapIndex_PipeRedVerticalBottomRight			=	0x25D,
+
+	TilemapIndex_PipeYellowHorizontalLeftTop		=	0x250,
+	TilemapIndex_PipeYellowHorizontalLeftBottom		=	0x260,
+	TilemapIndex_PipeYellowHorizontalMiddleTop		=	0x251,
+	TilemapIndex_PipeYellowHorizontalMiddleBottom	=	0x261,
+	TilemapIndex_PipeYellowHorizontalRightTop		=	0x252,
+	TilemapIndex_PipeYellowHorizontalRightBottom	=	0x262,
+	TilemapIndex_PipeYellowVerticalTopLeft			=	0x258,
+	TilemapIndex_PipeYellowVerticalTopRight			=	0x259,
+	TilemapIndex_PipeYellowVerticalMiddleLeft		=	0x268,
+	TilemapIndex_PipeYellowVerticalMiddleRight		=	0x269,
+	TilemapIndex_PipeYellowVerticalBottomLeft		=	0x25E,
+	TilemapIndex_PipeYellowVerticalBottomRight		=	0x25F,
+
+	TilemapIndex_PipeBlueHorizontalLeftTop			=	0x253,
+	TilemapIndex_PipeBlueHorizontalLeftBottom		=	0x263,
+	TilemapIndex_PipeBlueHorizontalMiddleTop		=	0x254,
+	TilemapIndex_PipeBlueHorizontalMiddleBottom		=	0x264,
+	TilemapIndex_PipeBlueHorizontalRightTop			=	0x255,
+	TilemapIndex_PipeBlueHorizontalRightBottom		=	0x265,
+	TilemapIndex_PipeBlueVerticalTopLeft			=	0x25A,
+	TilemapIndex_PipeBlueVerticalTopRight			=	0x25B,
+	TilemapIndex_PipeBlueVerticalMiddleLeft			=	0x26A,
+	TilemapIndex_PipeBlueVerticalMiddleRight		=	0x26B,
+	TilemapIndex_PipeBlueVerticalBottomLeft			=	0x26C,
+	TilemapIndex_PipeBlueVerticalBottomRight		=	0x26D,
+
+	// Ground deco
+	TilemapIndex_GroundDecoration1x1				=	0x010,
+	TilemapIndex_GroundDecoration1x2Top				=	0x011,
+	TilemapIndex_GroundDecoration1x2Bottom			=	0x012,
+	TilemapIndex_GroundDecoration1x3Top				=	0x013,
+	TilemapIndex_GroundDecoration1x3Middle			=	0x014,
+	TilemapIndex_GroundDecoration1x3Bottom			=	0x015,
+	TilemapIndex_GroundDecoration3x1Left			=	0x08D,
+	TilemapIndex_GroundDecoration3x1Middle			=	0x08E,
+	TilemapIndex_GroundDecoration3x1Right			=	0x08F,
+	
+	// Bridge
+	TilemapIndex_BridgeRailingLeft					=	0x020,
+	TilemapIndex_BridgeRailingMiddle				=	0x021,
+	TilemapIndex_BridgeRailingRight					=	0x022,
+	TilemapIndex_BridgeLeft							=	0x030,
+	TilemapIndex_BridgeMiddle						=	0x031,
+	TilemapIndex_BridgeRight						=	0x032,
+
+	// Mushroom platforms
+	TilemapIndex_GroundMushroomStemOffsetTopLeft	=	0x016,
+	TilemapIndex_GroundMushroomStemOffsetTopRight	=	0x017,
+	TilemapIndex_GroundMushroomStemOffsetLeft		=	0x026,
+	TilemapIndex_GroundMushroomStemOffsetRight		=	0x027,
+	TilemapIndex_GroundMushroomStemTop				=	0x036,
+	TilemapIndex_GroundMushroomStem					=	0x046,
+	
+
+	TilemapIndex_GroundMushroomALeft				=	0x023,
+	TilemapIndex_GroundMushroomAMiddle				=	0x024,
+	TilemapIndex_GroundMushroomARight				=	0x025,
+	TilemapIndex_GroundMushroomBLeft				=	0x033,
+	TilemapIndex_GroundMushroomBMiddle				=	0x034,
+	TilemapIndex_GroundMushroomBRight				=	0x035,
+	TilemapIndex_GroundMushroomCLeft				=	0x043,
+	TilemapIndex_GroundMushroomCMiddle				=	0x044,
+	TilemapIndex_GroundMushroomCRight				=	0x045,
+
+	// Semi-solids
+	TilemapIndex_GroundBoxATopLeft					=	0x037,
+	TilemapIndex_GroundBoxATopMiddle				=	0x038,
+	TilemapIndex_GroundBoxATopRight					=	0x039,
+	TilemapIndex_GroundBoxAMiddleLeftVariation1		=	0x047,
+	TilemapIndex_GroundBoxAMiddleVariation1			=	0x048,
+	TilemapIndex_GroundBoxAMiddleRightVariation1	=	0x049,
+	TilemapIndex_GroundBoxAMiddleLeftVariation2		=	0x057,
+	TilemapIndex_GroundBoxAMiddleVariation2			=	0x058,
+	TilemapIndex_GroundBoxAMiddleRightVariation2	=	0x059,
+	TilemapIndex_GroundBoxABottomLeft				=	0x067,
+	TilemapIndex_GroundBoxABottomMiddle				=	0x068,
+	TilemapIndex_GroundBoxABottomRight				=	0x069,
+
+	TilemapIndex_GroundBoxBTopLeft					=	0x03A,
+	TilemapIndex_GroundBoxBTopMiddle				=	0x03B,
+	TilemapIndex_GroundBoxBTopRight					=	0x03C,
+	TilemapIndex_GroundBoxBMiddleLeftVariation1		=	0x04A,
+	TilemapIndex_GroundBoxBMiddleVariation1			=	0x04B,
+	TilemapIndex_GroundBoxBMiddleRightVariation1	=	0x04C,
+	TilemapIndex_GroundBoxBMiddleLeftVariation2		=	0x05A,
+	TilemapIndex_GroundBoxBMiddleVariation2			=	0x05B,
+	TilemapIndex_GroundBoxBMiddleRightVariation2	=	0x05C,
+	TilemapIndex_GroundBoxBBottomLeft				=	0x06A,
+	TilemapIndex_GroundBoxBBottomMiddle				=	0x06B,
+	TilemapIndex_GroundBoxBBottomRight				=	0x06C,
+
+	TilemapIndex_GroundBoxCTopLeft					=	0x03D,
+	TilemapIndex_GroundBoxCTopMiddle				=	0x03E,
+	TilemapIndex_GroundBoxCTopRight					=	0x03F,
+	TilemapIndex_GroundBoxCMiddleLeftVariation1		=	0x04D,
+	TilemapIndex_GroundBoxCMiddleVariation1			=	0x04E,
+	TilemapIndex_GroundBoxCMiddleRightVariation1	=	0x04F,
+	TilemapIndex_GroundBoxCMiddleLeftVariation2		=	0x05D,
+	TilemapIndex_GroundBoxCMiddleVariation2			=	0x05E,
+	TilemapIndex_GroundBoxCMiddleRightVariation2	=	0x05F,
+	TilemapIndex_GroundBoxCBottomLeft				=	0x06D,
+	TilemapIndex_GroundBoxCBottomMiddle				=	0x06E,
+	TilemapIndex_GroundBoxCBottomRight				=	0x06F,
+
+	// Block fragments
+	TilemapIndex_BrickFragment						=	0x050,
+	TilemapIndex_QuestionBlockFragment				=	0x051,
+	TilemapIndex_EmptyBlockFragment					=	0x052,
+	TilemapIndex_HardBlockFragment					=	0x053,
+
+	TilemapIndex_IceBlockFragment					=	0x088,
+
+	TilemapIndex_VineTop							=	0x07D,
+	TilemapIndex_VineMiddle							=	0x07E,
+	TilemapIndex_VineBottom							=	0x07F,
+
+	//TODO:	Tracks, ground, conveyors
+
 	TilemapIndex_DonutBlock1						=	0x040,
 	TilemapIndex_DonutBlock2						=	0x041,
 	TilemapIndex_SpikeBlock							=	0x042,
@@ -209,7 +367,10 @@ enum TilemapIndex : uint32 {						//	Not Exhaustive.
 	TilemapIndex_TurnBlockFrame2					=	0x102,
 	TilemapIndex_TurnBlockFrame3					=	0x103,
 
+	TilemapIndex_TrackValidEmpty					=	0x104,	//	The game uses this when a track has no end pieces, not corrupt	
+
 	TilemapIndex_FrozenCoin							=	0x110,
+	TilemapIndex_FrozenCoinFragment					=	0x111,
 
 	TilemapIndex_SolidOnBlock						=	0x152,
 	TilemapIndex_SolidOffBlock						=	0x153,
@@ -223,14 +384,87 @@ enum TilemapIndex : uint32 {						//	Not Exhaustive.
 	TilemapIndex_SolidPBlock						=	0x2B0,
 	TilemapIndex_DottedPBlock						=	0x2B1,
 	TilemapIndex_FrozenBlock						=	0x2B2,
+	TilemapIndex_FrozenBlockFragment				=	0x2B3,
+
+	// 3DW exclusive
+	TilemapIndex_BellBase							=	0xF00,
+	TilemapIndex_BellStemA							=	0xF01,
+	TilemapIndex_BellStemB							=	0xF02,
+	TilemapIndex_BellStemC							=	0xF03,
+	TilemapIndex_BellStemD							=	0xF04,
+	TilemapIndex_BellStemE							=	0xF05,
+	TilemapIndex_BellStemF							=	0xF06,
+
+	TilemapIndex_SnakeBlock							=	0xF08,
+	TilemapIndex_SnakeBlockDark						=	0xF09,
+	TilemapIndex_BlueSnakeBlock						=	0xF0A,
+	TilemapIndex_BlueSnakeBlockDark					=	0xF0B,
+
+	TilemapIndex_BeepBlockRed						=	0xF0C,
+	TilemapIndex_BeepBlockBlue						=	0xF0D,
+
+	TilemapIndex_GreenPipeStem						=	0xF0E,
+	TilemapIndex_RedPipeStem						=	0xF0F,
+	TilemapIndex_BluePipeStem						=	0xF10,
+	TilemapIndex_YellowPipeStem						=	0xF11,
+
+	TilemapIndex_HalfColTopLeft						=	0xF12,
+	TilemapIndex_HalfColTopMiddle					=	0xF13,
+	TilemapIndex_HalfColTopRight					=	0xF14,
+	TilemapIndex_HalfColMiddleLeft					=	0xF15,
+	TilemapIndex_HalfColMiddleMiddle				=	0xF16,
+	TilemapIndex_HalfColMiddleRight					=	0xF17,
+	TilemapIndex_HalfColBottomLeft					=	0xF18,
+	TilemapIndex_HalfColBottomMiddle				=	0xF19,
+	TilemapIndex_HalfColBottomRight					=	0xF1A,
+
+	TilemapIndex_EndDecorationTerm					=	0xF1B,
+	TilemapIndex_StartDecorationTerm				=	0xF1C,
+	TilemapIndex_EndorStartDecorationVariation1		=	0xF1D,
+	TilemapIndex_EndorStartDecorationVariation2		=	0xF1E,
+
+	TilemapIndex_RedLight							=	0xF1F,
+	TilemapIndex_BlueLight							=	0xF20,
+
+	TilemapIndex_OnOffSpikeBlue1					=	0xF21,	// One of these plays the in animation and the other plays the out animation
+	TilemapIndex_OnOffSpikeBlue2					=	0xF22,	// One of these plays the in animation and the other plays the out animation
+	TilemapIndex_OnOffSpikeRed1						=	0xF23,	// One of these plays the in animation and the other plays the out animation
+	TilemapIndex_OnOffSpikeRed2						=	0xF24,	// One of these plays the in animation and the other plays the out animation
+	TilemapIndex_OnOffSpikeYellow					=	0xF25,
+
+	TilemapIndex_Random2x2A							=	0xF26,
+	TilemapIndex_Random2x2B							=	0xF27,
+	TilemapIndex_Random2x2C							=	0xF28,
+	TilemapIndex_Random2x2D							=	0xF29,
+													
+	TilemapIndex_LeftSlowIndicator					=	0xF30,
+	TilemapIndex_LeftSlowIndicatorSlope				=	0xF31,
+	TilemapIndex_LeftFastIndicator					=	0xF32,
+	TilemapIndex_LeftFastIndicatorSlope				=	0xF33,
+	TilemapIndex_RightSlowIndicator					=	0xF34,
+	TilemapIndex_RightSlowIndicatorSlope			=	0xF35,
+	TilemapIndex_RightFastIndicator					=	0xF36,
+	TilemapIndex_RightFastIndicatorSlope			=	0xF37,
+	TilemapIndex_DownIndicator						=	0xF38,	// ??
+
+	TilemapIndex_ShadowBlock						=	0xFF0,
 };
 
+// TODO: why do we have the masks? can't we just do ~Flag_InDokan_Mask. also todo add the rest
 enum Actor_Flag : uint32 {
+	Flag_InDokan									=	0x00000001,
+	Flag_InDokan_Mask								=	0xFFFFFFFE,
+
+	Flag_Wings										=	0x00000002,
+	Flag_Wings_Mask									=	0xFFFFFFFD,
+
 	Flag_AltVariant									=	0x00000004,
 	Flag_AltVariant_Mask							=	0xFFFFFFFB,
+
 	Flag_Size_Medium								=	0x00002000,
 	Flag_Size_Large									=	0x00004000,
 	Flag_Size_Mask									=	0xFFFF3FFF,
+
 	Flag_TriVariant_1								=	0x00040000,
 	Flag_TriVariant_2								=	0x00080000,
 	Flag_TriVariant_Mask							=	0xFFF3FFFF,
@@ -445,536 +679,536 @@ enum PowerUpID : uint32 {
 };
 
 enum SpriteObjectID : uint32 {
-	SpriteObjectID_Goomba,//	Goomba
-	SpriteObjectID_Koopa,//	Koopa
-	SpriteObjectID_Piranha,//	Piranha Plant
-	SpriteObjectID_HammerBro,//	Hammer Bro
-	SpriteObjectID_BrickBlock,//	Brick Block
-	SpriteObjectID_QuestionBlock,//	Question Block
-	SpriteObjectID_HardBlock,//	Hard Block
-	SpriteObjectID_Ground,//	Ground
-	SpriteObjectID_Coin,//	Coin
-	SpriteObjectID_Pipe,//	Pipe
-	SpriteObjectID_Spring,//	Spring
-	SpriteObjectID_Lift,//	Lift
-	SpriteObjectID_Thwomp,//	Thwomp
-	SpriteObjectID_BillBlaster,//	Bullet-Bill Launcher
-	SpriteObjectID_MushroomPlatform,//	Mushroom Platform
-	SpriteObjectID_Bobomb,//	Bob-omb
-	SpriteObjectID_Semisolid2D,//	Semi-Solid
-	SpriteObjectID_Bridge,//	Bridge
-	SpriteObjectID_PSwitch,//	P-Switch
-	SpriteObjectID_POWBlock,//	POW Block
-	SpriteObjectID_SuperMushroom,//	Super Mushroom
-	SpriteObjectID_DonutBlock,//	Donut Block
-	SpriteObjectID_CloudBlock,//	Cloud Block
-	SpriteObjectID_NoteBlock,//	Note Block
-	SpriteObjectID_FireBar,//	Fire Bar
-	SpriteObjectID_Spiny,//	Spiny
-	SpriteObjectID_GoalGround,//	Goal Ground
-	SpriteObjectID_GoalPole,//	Goal Pole
-	SpriteObjectID_BuzzyBeetle,//	Buzzy Beetle
-	SpriteObjectID_HiddenBlock,//	Kaizo Block
-	SpriteObjectID_Lakitu,//	Lakitu
-	SpriteObjectID_LakituCloud,//	Lakitu Cloud
-	SpriteObjectID_BanziBill,//	Banzai Bill
-	SpriteObjectID_LifeMushroom,//	1-Up Mushroom
-	SpriteObjectID_FireFlower,//	Fire Flower
-	SpriteObjectID_SuperStar,//	Super Star
-	SpriteObjectID_LavaLift,//	Lava Lift
-	SpriteObjectID_StartGround,//	Start Ground
-	SpriteObjectID_StartSignboard,//	Start Sign
-	SpriteObjectID_Magikoopa,//	Magikoopa
-	SpriteObjectID_SpikeTop,//	Spike-Top
-	SpriteObjectID_Boo,//	Boo
-	SpriteObjectID_KoopaClownCar,//	Clown Car
-	SpriteObjectID_SpikeTrap,//	Spike Block
-	SpriteObjectID_SpecialItem1,//	Style Power-Up 1
-	SpriteObjectID_ShoeorYoshiEgg,//	Kuribo's Shoe / Yoshi
-	SpriteObjectID_DryBones,//	Dry Bones
-	SpriteObjectID_Cannon,//	Cannon
-	SpriteObjectID_Blooper,//	Blooper
-	SpriteObjectID_CastleBridge,//	Castle Bridge
-	SpriteObjectID_HopChops,//	Hop-Chop
-	SpriteObjectID_Skipsqueak,//	SkipSqueak
-	SpriteObjectID_Wiggler,//	Wiggler
-	SpriteObjectID_Conveyor,//	Conveyor
-	SpriteObjectID_Burner,//	Burner
-	SpriteObjectID_WarpDoor,//	Door
-	SpriteObjectID_CheepCheep,//	Cheep Cheep
-	SpriteObjectID_Muncher,//	Muncher
-	SpriteObjectID_RockyWrench,//	Rocky Wrench
-	SpriteObjectID_Track,//	Track
-	SpriteObjectID_LavaBubble,//	Podoboo
-	SpriteObjectID_ChainChomp,//	Chain Chomp
-	SpriteObjectID_Bowser,//	Bowser
-	SpriteObjectID_IceBlock,//	Ice Block
-	SpriteObjectID_Vine,//	Vine
-	SpriteObjectID_Stingby,//	Vine
-	SpriteObjectID_ArrowSign,//	Arrow Sign
-	SpriteObjectID_OneWayWall,//	One-Way Platform
-	SpriteObjectID_Grinder,//	Saw
-	SpriteObjectID_Player,//	Player
-	SpriteObjectID_BigCoin,//	10/30/50 Coin
-	SpriteObjectID_3DWSemisolid,//	Semi-Solid						(3DW)
-	SpriteObjectID_KoopaTroopaCar,//	Koopa Car
-	SpriteObjectID_Toad,//	Toad
-	SpriteObjectID_Spike,//	Spike
-	SpriteObjectID_Stone,//	Stone
-	SpriteObjectID_Twister,//	Twister
-	SpriteObjectID_Boomboom,//	Boom-Boom
-	SpriteObjectID_Pokey,//	Pokey
-	SpriteObjectID_PBlock,//	P-Block
-	SpriteObjectID_DashBlock,//	Dash Block
-	SpriteObjectID_SpecialItem2,//	Style Power-Up 2
-	SpriteObjectID_Bumper,//	Bumper
-	SpriteObjectID_Skewer,//	Skewer
-	SpriteObjectID_SnakeBlock,//	Snake Block
-	SpriteObjectID_TrackBlock,//	Track Block
-	SpriteObjectID_Charvaargh,//	Charvaargh
-	SpriteObjectID_GentleSlope,//	Gentle Slope
-	SpriteObjectID_SteepSlope,//	Steep Slope
-	SpriteObjectID_AutoscrollCamera,//	Autoscroll Camera
-	SpriteObjectID_Checkpoint,//	Checkpoint
-	SpriteObjectID_Seesaw,//	Seesaw
-	SpriteObjectID_PinkCoin,//	Key Coin
-	SpriteObjectID_ClearPipe,//	Clear Pipe
-	SpriteObjectID_ConveyorBeltSlope,//	Sloped Conveyor Belt
-	SpriteObjectID_Key,//	Key
-	SpriteObjectID_AntTrooper,//	Ant-Trooper
-	SpriteObjectID_WarpBox,//	Warp Box
-	SpriteObjectID_BowserJr,//	Bowser Jr.
-	SpriteObjectID_ONOFFSwitch,//	On/Off Switch
-	SpriteObjectID_DottedLineBlock,//	On/Off Block
-	SpriteObjectID_LavaEditor,//	Liquid Rise Height				(?)
-	SpriteObjectID_MontyMole,//	Monty Mole
-	SpriteObjectID_FishBone,//	Fish Bone
-	SpriteObjectID_AngrySun,//	Sun/Moon
-	SpriteObjectID_SwingingClaw,//	Swinging Claw
-	SpriteObjectID_Tree,//	Tree
-	SpriteObjectID_PiranhaCreeper,//	Piranha Creeper
-	SpriteObjectID_BlinkingBlock,//	Blinking Block
-	SpriteObjectID_SoundEffect,//	Sound Effect
-	SpriteObjectID_SpikeBlock,//	Spike Block						(3DW)
-	SpriteObjectID_Mechakoopa,//	Mechakoopa
-	SpriteObjectID_Crate,//	Crate
-	SpriteObjectID_MushroomTrampoline,//	Trampoline
-	SpriteObjectID_Porcupuffer,//	Porcupuffer
-	SpriteObjectID_GoalToadette,//	Goal Toadette
-	SpriteObjectID_SpecialItemEX,//	Super Hammer					(?)
-	SpriteObjectID_Bully,//	Bully
-	SpriteObjectID_Icicle,//	Icicle
-	SpriteObjectID_ExclamationBlock,//	Exclamation Block
-	SpriteObjectID_Lemmy,//	Lemmy
-	SpriteObjectID_Morton,//	Morton
-	SpriteObjectID_Larry,//	Larry
-	SpriteObjectID_Wendy,//	Wendy
-	SpriteObjectID_Iggy,//	Iggy
-	SpriteObjectID_Roy,//	Roy
-	SpriteObjectID_Ludwig,//	Ludwig
-	SpriteObjectID_CannonBox,//	Cannon Headdress
-	SpriteObjectID_PropellerBox,//	Propeller Headdress
-	SpriteObjectID_GoombaMask,//	Goomba Headdress
-	SpriteObjectID_BulletBillMask,//	Bullet-Bill Headdress
-	SpriteObjectID_RedPOWBox,//	Red POW Block					(?)
-	SpriteObjectID_ONOFFTrampoline,//	On/Off Trampoline
+	SpriteObjectID_Goomba,				//	Goomba
+	SpriteObjectID_Koopa,				//	Koopa
+	SpriteObjectID_Piranha,				//	Piranha Plant
+	SpriteObjectID_HammerBro,			//	Hammer Bro
+	SpriteObjectID_BrickBlock,			//	Brick Block
+	SpriteObjectID_QuestionBlock,		//	Question Block
+	SpriteObjectID_HardBlock,			//	Hard Block
+	SpriteObjectID_Ground,				//	Ground
+	SpriteObjectID_Coin,				//	Coin
+	SpriteObjectID_Pipe,				//	Pipe
+	SpriteObjectID_Spring,				//	Spring
+	SpriteObjectID_Lift,				//	Lift
+	SpriteObjectID_Thwomp,				//	Thwomp
+	SpriteObjectID_BillBlaster,			//	Bullet-Bill Launcher
+	SpriteObjectID_MushroomPlatform,	//	Mushroom Platform
+	SpriteObjectID_Bobomb,				//	Bob-omb
+	SpriteObjectID_Semisolid2D,			//	Semi-Solid
+	SpriteObjectID_Bridge,				//	Bridge
+	SpriteObjectID_PSwitch,				//	P-Switch
+	SpriteObjectID_POWBlock,			//	POW Block
+	SpriteObjectID_SuperMushroom,		//	Super Mushroom
+	SpriteObjectID_DonutBlock,			//	Donut Block
+	SpriteObjectID_CloudBlock,			//	Cloud Block
+	SpriteObjectID_NoteBlock,			//	Note Block
+	SpriteObjectID_FireBar,				//	Fire Bar
+	SpriteObjectID_Spiny,				//	Spiny
+	SpriteObjectID_GoalGround,			//	Goal Ground
+	SpriteObjectID_GoalPole,			//	Goal Pole
+	SpriteObjectID_BuzzyBeetle,			//	Buzzy Beetle
+	SpriteObjectID_HiddenBlock,			//	Kaizo Block
+	SpriteObjectID_Lakitu,				//	Lakitu
+	SpriteObjectID_LakituCloud,			//	Lakitu Cloud
+	SpriteObjectID_BanziBill,			//	Banzai Bill
+	SpriteObjectID_LifeMushroom,		//	1-Up Mushroom
+	SpriteObjectID_FireFlower,			//	Fire Flower
+	SpriteObjectID_SuperStar,			//	Super Star
+	SpriteObjectID_LavaLift,			//	Lava Lift
+	SpriteObjectID_StartGround,			//	Start Ground
+	SpriteObjectID_StartSignboard,		//	Start Sign
+	SpriteObjectID_Magikoopa,			//	Magikoopa
+	SpriteObjectID_SpikeTop,			//	Spike-Top
+	SpriteObjectID_Boo,					//	Boo
+	SpriteObjectID_KoopaClownCar,		//	Clown Car
+	SpriteObjectID_SpikeTrap,			//	Spike Block
+	SpriteObjectID_SpecialItem1,		//	Style Power-Up 1
+	SpriteObjectID_ShoeorYoshiEgg,		//	Kuribo's Shoe / Yoshi
+	SpriteObjectID_DryBones,			//	Dry Bones
+	SpriteObjectID_Cannon,				//	Cannon
+	SpriteObjectID_Blooper,				//	Blooper
+	SpriteObjectID_CastleBridge,		//	Castle Bridge
+	SpriteObjectID_HopChops,			//	Hop-Chop
+	SpriteObjectID_Skipsqueak,			//	SkipSqueak
+	SpriteObjectID_Wiggler,				//	Wiggler
+	SpriteObjectID_Conveyor,			//	Conveyor
+	SpriteObjectID_Burner,				//	Burner
+	SpriteObjectID_WarpDoor,			//	Door
+	SpriteObjectID_CheepCheep,			//	Cheep Cheep
+	SpriteObjectID_Muncher,				//	Muncher
+	SpriteObjectID_RockyWrench,			//	Rocky Wrench
+	SpriteObjectID_Track,				//	Track
+	SpriteObjectID_LavaBubble,			//	Podoboo
+	SpriteObjectID_ChainChomp,			//	Chain Chomp
+	SpriteObjectID_Bowser,				//	Bowser
+	SpriteObjectID_IceBlock,			//	Ice Block
+	SpriteObjectID_Vine,				//	Vine
+	SpriteObjectID_Stingby,				//	Vine
+	SpriteObjectID_ArrowSign,			//	Arrow Sign
+	SpriteObjectID_OneWayWall,			//	One-Way Platform
+	SpriteObjectID_Grinder,				//	Saw
+	SpriteObjectID_Player,				//	Player
+	SpriteObjectID_BigCoin,				//	10/30/50 Coin
+	SpriteObjectID_3DWSemisolid,		//	Semi-Solid	(3DW)
+	SpriteObjectID_KoopaTroopaCar,		//	Koopa Car
+	SpriteObjectID_Toad,				//	Toad
+	SpriteObjectID_Spike,				//	Spike
+	SpriteObjectID_Stone,				//	Stone
+	SpriteObjectID_Twister,				//	Twister
+	SpriteObjectID_Boomboom,			//	Boom-Boom
+	SpriteObjectID_Pokey,				//	Pokey
+	SpriteObjectID_PBlock,				//	P-Block
+	SpriteObjectID_DashBlock,			//	Dash Block
+	SpriteObjectID_SpecialItem2,		//	Style Power-Up 2
+	SpriteObjectID_Bumper,				//	Bumper
+	SpriteObjectID_Skewer,				//	Skewer
+	SpriteObjectID_SnakeBlock,			//	Snake Block
+	SpriteObjectID_TrackBlock,			//	Track Block
+	SpriteObjectID_Charvaargh,			//	Charvaargh
+	SpriteObjectID_GentleSlope,			//	Gentle Slope
+	SpriteObjectID_SteepSlope,			//	Steep Slope
+	SpriteObjectID_AutoscrollCamera,	//	Autoscroll Camera
+	SpriteObjectID_Checkpoint,			//	Checkpoint
+	SpriteObjectID_Seesaw,				//	Seesaw
+	SpriteObjectID_PinkCoin,			//	Key Coin
+	SpriteObjectID_ClearPipe,			//	Clear Pipe
+	SpriteObjectID_ConveyorBeltSlope,	//	Sloped Conveyor Belt
+	SpriteObjectID_Key,					//	Key
+	SpriteObjectID_AntTrooper,			//	Ant-Trooper
+	SpriteObjectID_WarpBox,				//	Warp Box
+	SpriteObjectID_BowserJr,			//	Bowser Jr.
+	SpriteObjectID_ONOFFSwitch,			//	On/Off Switch
+	SpriteObjectID_DottedLineBlock,		//	On/Off Block
+	SpriteObjectID_LavaEditor,			//	Liquid Rise Height	(?)
+	SpriteObjectID_MontyMole,			//	Monty Mole
+	SpriteObjectID_FishBone,			//	Fish Bone
+	SpriteObjectID_AngrySun,			//	Sun/Moon
+	SpriteObjectID_SwingingClaw,		//	Swinging Claw
+	SpriteObjectID_Tree,				//	Tree
+	SpriteObjectID_PiranhaCreeper,		//	Piranha Creeper
+	SpriteObjectID_BlinkingBlock,		//	Blinking Block
+	SpriteObjectID_SoundEffect,			//	Sound Effect
+	SpriteObjectID_SpikeBlock,			//	Spike Block	(3DW)
+	SpriteObjectID_Mechakoopa,			//	Mechakoopa
+	SpriteObjectID_Crate,				//	Crate
+	SpriteObjectID_MushroomTrampoline,	//	Trampoline
+	SpriteObjectID_Porcupuffer,			//	Porcupuffer
+	SpriteObjectID_GoalToadette,		//	Goal Toadette
+	SpriteObjectID_SpecialItemEX,		//	Super Hammer	(?)
+	SpriteObjectID_Bully,				//	Bully
+	SpriteObjectID_Icicle,				//	Icicle
+	SpriteObjectID_ExclamationBlock,	//	Exclamation Block
+	SpriteObjectID_Lemmy,				//	Lemmy
+	SpriteObjectID_Morton,				//	Morton
+	SpriteObjectID_Larry,				//	Larry
+	SpriteObjectID_Wendy,				//	Wendy
+	SpriteObjectID_Iggy,				//	Iggy
+	SpriteObjectID_Roy,					//	Roy
+	SpriteObjectID_Ludwig,				//	Ludwig
+	SpriteObjectID_CannonBox,			//	Cannon Headdress
+	SpriteObjectID_PropellerBox,		//	Propeller Headdress
+	SpriteObjectID_GoombaMask,			//	Goomba Headdress
+	SpriteObjectID_BulletBillMask,		//	Bullet-Bill Headdress
+	SpriteObjectID_RedPOWBox,			//	Red POW Block	(?)
+	SpriteObjectID_ONOFFTrampoline,		//	On/Off Trampoline
 };
 
 enum EditActorProfile : uint32 {
-	EditActorProfile_Kuribo = 0x143,
-	EditActorProfile_Nokonoko = 0x145,
-	EditActorProfile_Pakkun = 0x146,
-	EditActorProfile_HammerBros = 0x148,
-	EditActorProfile_RengaBlock = 0x171,
-	EditActorProfile_HatenaBlock = 0x172,
-	EditActorProfile_HardBlock = 0x174,
-	EditActorProfile_Ground = 0x134,
-	EditActorProfile_Coin = 0x1A1,
-	EditActorProfile_Dokan = 0x135,
-	EditActorProfile_JumpStep = 0x17E,
-	EditActorProfile_Lift = 0x180,
-	EditActorProfile_Dossun = 0x149,
-	EditActorProfile_KillerHoudai = 0x14A,
-	EditActorProfile_GroundMushRoom = 0x137,
-	EditActorProfile_Bombhei = 0x14E,
-	EditActorProfile_GroundBox = 0x138,
-	EditActorProfile_Bridge = 0x13A,
-	EditActorProfile_PSwitch = 0x185,
-	EditActorProfile_PowBlock = 0x18A,
-	EditActorProfile_SuperKinoko = 0x18B,
-	EditActorProfile_ChikuwaBlock = 0x197,
-	EditActorProfile_KumoBlock = 0x198,
-	EditActorProfile_OnpuBlock = 0x199,
-	EditActorProfile_FireBar = 0x1A4,
-	EditActorProfile_Togezo = 0x14F,
-	EditActorProfile_GoalGround = 0x178,
-	EditActorProfile_GoalPole = 0x17D,
-	EditActorProfile_Met = 0x150,
-	EditActorProfile_ClearBlock = 0x19A,
-	EditActorProfile_Jugem = 0x151,
-	EditActorProfile_JugemCloud = 0x13F,
-	EditActorProfile_MagnumKiller = 0x14B,
-	EditActorProfile_1UpKinoko = 0x18F,
-	EditActorProfile_Fireflower = 0x190,
-	EditActorProfile_SuperStar = 0x191,
-	EditActorProfile_YouganLift = 0x181,
-	EditActorProfile_StartGround = 0x179,
-	EditActorProfile_StartSignBoard = 0x1A7,
-	EditActorProfile_Kameck = 0x152,
-	EditActorProfile_Togemet = 0x153,
-	EditActorProfile_Teresa = 0x154,
-	EditActorProfile_KoopaClown = 0x140,
-	EditActorProfile_Toge = 0x173,
-	EditActorProfile_SpecialItem = 0x18C,
-	EditActorProfile_KutsuKuribo = 0x144,
-	EditActorProfile_Karon = 0x155,
-	EditActorProfile_SenkanHoudai = 0x158,
-	EditActorProfile_Gesso = 0x157,
-	EditActorProfile_CastleBridge = 0x17A,
-	EditActorProfile_Hopper = 0x15E,
-	EditActorProfile_Pyonchu = 0x160,
-	EditActorProfile_Hanachan = 0x159,
-	EditActorProfile_BeltConveyor = 0x13B,
-	EditActorProfile_Burner = 0x1A6,
-	EditActorProfile_Door = 0x17B,
-	EditActorProfile_Pukupuku = 0x15A,
-	EditActorProfile_BlackPakkun = 0x147,
-	EditActorProfile_Poo = 0x14C,
-	EditActorProfile_Rail = 0x13E,
-	EditActorProfile_Bubble = 0x15B,
-	EditActorProfile_Wanwan = 0x15C,
-	EditActorProfile_Koopa = 0x165,
-	EditActorProfile_IceBlock = 0x175,
-	EditActorProfile_Tsuta = 0x13D,
-	EditActorProfile_Hacchin = 0x15F,
-	EditActorProfile_AirSignBoard = 0x1A8,
-	EditActorProfile_HalfHitWall = 0x1AA,
-	EditActorProfile_Saw = 0x1AB,
-	EditActorProfile_Player = 0x131,
-	EditActorProfile_Coin10 = 0x1A2,
-	EditActorProfile_HalfColBox = 0x139,
-	EditActorProfile_KoopaCar = 0x141,
-	EditActorProfile_QuestChaseKinopio = 0x1B1,
-	EditActorProfile_Gabon = 0x163,
-	EditActorProfile_EditQuestMaterialStone = 0x1B2,
-	EditActorProfile_Tornado = 0x17F,
-	EditActorProfile_Bunbun = 0x16F,
-	EditActorProfile_Sambo = 0x164,
-	EditActorProfile_PBlock = 0x187,
-	EditActorProfile_DashBlock = 0x188,
-	EditActorProfile_SpecialItemExtra = 0x18D,
-	EditActorProfile_Marumaru = 0x1AC,
-	EditActorProfile_TogeKonbo = 0x1AD,
-	EditActorProfile_SnakeBlock = 0x19D,
-	EditActorProfile_OrbitBlock = 0x1A0,
-	EditActorProfile_Charvaargh = 0x170,
-	EditActorProfile_Saka30 = 0x132,
-	EditActorProfile_Saka45 = 0x133,
-	EditActorProfile_CustomAutoscroll = 0x1B4,
-	EditActorProfile_CheckpointFlag = 0x1A9,
-	EditActorProfile_Seesaw = 0x182,
-	EditActorProfile_PinkCoin = 0x1A3,
-	EditActorProfile_ClearDokan = 0x136,
-	EditActorProfile_SlopeBeltConveyor = 0x13C,
-	EditActorProfile_Key = 0x189,
-	EditActorProfile_AirHei = 0x15D,
-	EditActorProfile_WarpBox = 0x17C,
-	EditActorProfile_KoopaJr = 0x166,
-	EditActorProfile_OnOffSwitch = 0x186,
-	EditActorProfile_TensenBlock = 0x19B,
-	EditActorProfile_LavaEditor = 0x177,
-	EditActorProfile_Choropoo = 0x14D,
-	EditActorProfile_Fishbone = 0x156,
-	EditActorProfile_SunAndMoon = 0x1AF,
-	EditActorProfile_SwingCrane = 0x142,
-	EditActorProfile_BellTree = 0x1B0,
-	EditActorProfile_NobinobiPakkun = 0x19E,
-	EditActorProfile_FlashBlock = 0x19C,
-	EditActorProfile_OtoasobiIcon = 0x1B5,
-	EditActorProfile_NeedleCube = 0x1AE,
-	EditActorProfile_MechaKoopa = 0x16E,
-	EditActorProfile_Crate = 0x1A5,
-	EditActorProfile_KinokoTrampoline = 0x183,
-	EditActorProfile_Fugamannen = 0x161,
-	EditActorProfile_QuestGoalKinopico = 0x1B3,
-	EditActorProfile_SpecialItemEx = 0x18E,
-	EditActorProfile_Donketsu = 0x162,
-	EditActorProfile_Icicle = 0x176,
-	EditActorProfile_BikkuriBlock = 0x19F,
-	EditActorProfile_Lemmy = 0x167,
-	EditActorProfile_Morton = 0x168,
-	EditActorProfile_Larry = 0x169,
-	EditActorProfile_Wendy = 0x16A,
-	EditActorProfile_Iggy = 0x16B,
-	EditActorProfile_Roy = 0x16C,
-	EditActorProfile_Ludwig = 0x16D,
-	EditActorProfile_HeaddressHoudai = 0x192,
-	EditActorProfile_HeaddressPropeller = 0x193,
-	EditActorProfile_HeaddressKuribo = 0x194,
-	EditActorProfile_HeaddressKiller = 0x195,
-	EditActorProfile_HeaddressRedPow = 0x196,
-	EditActorProfile_OnOffTrampoline = 0x184,
+	EditActorProfile_Kuribo					= 0x143,	//	placeholder comment
+	EditActorProfile_Nokonoko				= 0x145,	//	placeholder comment
+	EditActorProfile_Pakkun					= 0x146,	//	placeholder comment
+	EditActorProfile_HammerBros				= 0x148,	//	placeholder comment
+	EditActorProfile_RengaBlock				= 0x171,	//	placeholder comment
+	EditActorProfile_HatenaBlock			= 0x172,	//	placeholder comment
+	EditActorProfile_HardBlock				= 0x174,	//	placeholder comment
+	EditActorProfile_Ground					= 0x134,	//	placeholder comment
+	EditActorProfile_Coin					= 0x1A1,	//	placeholder comment
+	EditActorProfile_Dokan					= 0x135,	//	placeholder comment
+	EditActorProfile_JumpStep				= 0x17E,	//	placeholder comment
+	EditActorProfile_Lift					= 0x180,	//	placeholder comment
+	EditActorProfile_Dossun					= 0x149,	//	placeholder comment
+	EditActorProfile_KillerHoudai			= 0x14A,	//	placeholder comment
+	EditActorProfile_GroundMushRoom			= 0x137,	//	placeholder comment
+	EditActorProfile_Bombhei				= 0x14E,	//	placeholder comment
+	EditActorProfile_GroundBox				= 0x138,	//	placeholder comment
+	EditActorProfile_Bridge					= 0x13A,	//	placeholder comment
+	EditActorProfile_PSwitch				= 0x185,	//	placeholder comment
+	EditActorProfile_PowBlock				= 0x18A,	//	placeholder comment
+	EditActorProfile_SuperKinoko			= 0x18B,	//	placeholder comment
+	EditActorProfile_ChikuwaBlock			= 0x197,	//	placeholder comment
+	EditActorProfile_KumoBlock				= 0x198,	//	placeholder comment
+	EditActorProfile_OnpuBlock				= 0x199,	//	placeholder comment
+	EditActorProfile_FireBar				= 0x1A4,	//	placeholder comment
+	EditActorProfile_Togezo					= 0x14F,	//	placeholder comment
+	EditActorProfile_GoalGround				= 0x178,	//	placeholder comment
+	EditActorProfile_GoalPole				= 0x17D,	//	placeholder comment
+	EditActorProfile_Met					= 0x150,	//	placeholder comment
+	EditActorProfile_ClearBlock				= 0x19A,	//	placeholder comment
+	EditActorProfile_Jugem					= 0x151,	//	placeholder comment
+	EditActorProfile_JugemCloud				= 0x13F,	//	placeholder comment
+	EditActorProfile_MagnumKiller			= 0x14B,	//	placeholder comment
+	EditActorProfile_1UpKinoko				= 0x18F,	//	placeholder comment
+	EditActorProfile_Fireflower				= 0x190,	//	placeholder comment
+	EditActorProfile_SuperStar				= 0x191,	//	placeholder comment
+	EditActorProfile_YouganLift				= 0x181,	//	placeholder comment
+	EditActorProfile_StartGround			= 0x179,	//	placeholder comment
+	EditActorProfile_StartSignBoard			= 0x1A7,	//	placeholder comment
+	EditActorProfile_Kameck					= 0x152,	//	placeholder comment
+	EditActorProfile_Togemet				= 0x153,	//	placeholder comment
+	EditActorProfile_Teresa					= 0x154,	//	placeholder comment
+	EditActorProfile_KoopaClown				= 0x140,	//	placeholder comment
+	EditActorProfile_Toge					= 0x173,	//	placeholder comment
+	EditActorProfile_SpecialItem			= 0x18C,	//	placeholder comment
+	EditActorProfile_KutsuKuribo			= 0x144,	//	placeholder comment
+	EditActorProfile_Karon					= 0x155,	//	placeholder comment
+	EditActorProfile_SenkanHoudai			= 0x158,	//	placeholder comment
+	EditActorProfile_Gesso					= 0x157,	//	placeholder comment
+	EditActorProfile_CastleBridge			= 0x17A,	//	placeholder comment
+	EditActorProfile_Hopper					= 0x15E,	//	placeholder comment
+	EditActorProfile_Pyonchu				= 0x160,	//	placeholder comment
+	EditActorProfile_Hanachan				= 0x159,	//	placeholder comment
+	EditActorProfile_BeltConveyor			= 0x13B,	//	placeholder comment
+	EditActorProfile_Burner					= 0x1A6,	//	placeholder comment
+	EditActorProfile_Door					= 0x17B,	//	placeholder comment
+	EditActorProfile_Pukupuku				= 0x15A,	//	placeholder comment
+	EditActorProfile_BlackPakkun			= 0x147,	//	placeholder comment
+	EditActorProfile_Poo					= 0x14C,	//	placeholder comment
+	EditActorProfile_Rail					= 0x13E,	//	placeholder comment
+	EditActorProfile_Bubble					= 0x15B,	//	placeholder comment
+	EditActorProfile_Wanwan					= 0x15C,	//	placeholder comment
+	EditActorProfile_Koopa					= 0x165,	//	placeholder comment
+	EditActorProfile_IceBlock				= 0x175,	//	placeholder comment
+	EditActorProfile_Tsuta					= 0x13D,	//	placeholder comment
+	EditActorProfile_Hacchin				= 0x15F,	//	placeholder comment
+	EditActorProfile_AirSignBoard			= 0x1A8,	//	placeholder comment
+	EditActorProfile_HalfHitWall			= 0x1AA,	//	placeholder comment
+	EditActorProfile_Saw					= 0x1AB,	//	placeholder comment
+	EditActorProfile_Player					= 0x131,	//	placeholder comment
+	EditActorProfile_Coin10					= 0x1A2,	//	placeholder comment
+	EditActorProfile_HalfColBox				= 0x139,	//	placeholder comment
+	EditActorProfile_KoopaCar				= 0x141,	//	placeholder comment
+	EditActorProfile_QuestChaseKinopio		= 0x1B1,	//	placeholder comment
+	EditActorProfile_Gabon					= 0x163,	//	placeholder comment
+	EditActorProfile_EditQuestMaterialStone	= 0x1B2,	//	placeholder comment
+	EditActorProfile_Tornado				= 0x17F,	//	placeholder comment
+	EditActorProfile_Bunbun					= 0x16F,	//	placeholder comment
+	EditActorProfile_Sambo					= 0x164,	//	placeholder comment
+	EditActorProfile_PBlock					= 0x187,	//	placeholder comment
+	EditActorProfile_DashBlock				= 0x188,	//	placeholder comment
+	EditActorProfile_SpecialItemExtra		= 0x18D,	//	placeholder comment
+	EditActorProfile_Marumaru				= 0x1AC,	//	placeholder comment
+	EditActorProfile_TogeKonbo				= 0x1AD,	//	placeholder comment
+	EditActorProfile_SnakeBlock				= 0x19D,	//	placeholder comment
+	EditActorProfile_OrbitBlock				= 0x1A0,	//	placeholder comment
+	EditActorProfile_Charvaargh				= 0x170,	//	placeholder comment
+	EditActorProfile_Saka30					= 0x132,	//	placeholder comment
+	EditActorProfile_Saka45					= 0x133,	//	placeholder comment
+	EditActorProfile_CustomAutoscroll		= 0x1B4,	//	placeholder comment
+	EditActorProfile_CheckpointFlag			= 0x1A9,	//	placeholder comment
+	EditActorProfile_Seesaw					= 0x182,	//	placeholder comment
+	EditActorProfile_PinkCoin				= 0x1A3,	//	placeholder comment
+	EditActorProfile_ClearDokan				= 0x136,	//	placeholder comment
+	EditActorProfile_SlopeBeltConveyor		= 0x13C,	//	placeholder comment
+	EditActorProfile_Key					= 0x189,	//	placeholder comment
+	EditActorProfile_AirHei					= 0x15D,	//	placeholder comment
+	EditActorProfile_WarpBox				= 0x17C,	//	placeholder comment
+	EditActorProfile_KoopaJr				= 0x166,	//	placeholder comment
+	EditActorProfile_OnOffSwitch			= 0x186,	//	placeholder comment
+	EditActorProfile_TensenBlock			= 0x19B,	//	placeholder comment
+	EditActorProfile_LavaEditor				= 0x177,	//	placeholder comment
+	EditActorProfile_Choropoo				= 0x14D,	//	placeholder comment
+	EditActorProfile_Fishbone				= 0x156,	//	placeholder comment
+	EditActorProfile_SunAndMoon				= 0x1AF,	//	placeholder comment
+	EditActorProfile_SwingCrane				= 0x142,	//	placeholder comment
+	EditActorProfile_BellTree				= 0x1B0,	//	placeholder comment
+	EditActorProfile_NobinobiPakkun			= 0x19E,	//	placeholder comment
+	EditActorProfile_FlashBlock				= 0x19C,	//	placeholder comment
+	EditActorProfile_OtoasobiIcon			= 0x1B5,	//	placeholder comment
+	EditActorProfile_NeedleCube				= 0x1AE,	//	placeholder comment
+	EditActorProfile_MechaKoopa				= 0x16E,	//	placeholder comment
+	EditActorProfile_Crate					= 0x1A5,	//	placeholder comment
+	EditActorProfile_KinokoTrampoline		= 0x183,	//	placeholder comment
+	EditActorProfile_Fugamannen				= 0x161,	//	placeholder comment
+	EditActorProfile_QuestGoalKinopico		= 0x1B3,	//	placeholder comment
+	EditActorProfile_SpecialItemEx			= 0x18E,	//	placeholder comment
+	EditActorProfile_Donketsu				= 0x162,	//	placeholder comment
+	EditActorProfile_Icicle					= 0x176,	//	placeholder comment
+	EditActorProfile_BikkuriBlock			= 0x19F,	//	placeholder comment
+	EditActorProfile_Lemmy					= 0x167,	//	placeholder comment
+	EditActorProfile_Morton					= 0x168,	//	placeholder comment
+	EditActorProfile_Larry					= 0x169,	//	placeholder comment
+	EditActorProfile_Wendy					= 0x16A,	//	placeholder comment
+	EditActorProfile_Iggy					= 0x16B,	//	placeholder comment
+	EditActorProfile_Roy					= 0x16C,	//	placeholder comment
+	EditActorProfile_Ludwig					= 0x16D,	//	placeholder comment
+	EditActorProfile_HeaddressHoudai		= 0x192,	//	placeholder comment
+	EditActorProfile_HeaddressPropeller		= 0x193,	//	placeholder comment
+	EditActorProfile_HeaddressKuribo		= 0x194,	//	placeholder comment
+	EditActorProfile_HeaddressKiller		= 0x195,	//	placeholder comment
+	EditActorProfile_HeaddressRedPow		= 0x196,	//	placeholder comment
+	EditActorProfile_OnOffTrampoline		= 0x184,	//	placeholder comment
 };
 
 enum ActorProfileID : uint32 {
-	ActorProfileID_Coin = 0x0,
-	ActorProfileID_SplitKuriboMgr = 0x1,
-	ActorProfileID_ObjectCommon = 0x2,
-	ActorProfileID_CourseQuestAssistObject = 0x3,
-	ActorProfileID_GoalM1WU3W = 0x4,
-	ActorProfileID_GoalM3 = 0x5,
-	ActorProfileID_GoalMW = 0x6,
-	ActorProfileID_GoalCastle = 0x7,
-	ActorProfileID_Lift2D = 0x8,
-	ActorProfileID_CloudLift = 0x9,
-	ActorProfileID_WingedLift = 0xA,
-	ActorProfileID_FlimsyLift = 0xB,
-	ActorProfileID_LavaLift = 0xC,
-	ActorProfileID_MushroomTrampoline = 0xD,
-	ActorProfileID_ONOFFTrampoline = 0xE,
-	ActorProfileID_ONOFFSwitch = 0xF,
-	ActorProfileID_WarpBox = 0x10,
-	ActorProfileID_SnakeBlock = 0x11,
-	ActorProfileID_FastSnakeBlock = 0x12,
-	ActorProfileID_ExclamationBlock = 0x13,
-	ActorProfileID_TrackBlock = 0x14,
-	ActorProfileID_FireBar = 0x15,
-	ActorProfileID_Burner = 0x16,
-	ActorProfileID_OneWayWall = 0x17,
-	ActorProfileID_Seesaw = 0x18,
-	ActorProfileID_Key = 0x19,
-	ActorProfileID_Bubble = 0x1A,
-	ActorProfileID_Tree = 0x1B,
-	ActorProfileID_SwingingClaw = 0x1C,
-	ActorProfileID_AngrySun = 0x1D,
-	ActorProfileID_Moon = 0x1E,
-	ActorProfileID_PiranhaCreeper = 0x1F,
-	ActorProfileID_Charvaargh = 0x20,
-	ActorProfileID_DashBlock = 0x21,
-	ActorProfileID_Phanto = 0x22,
-	ActorProfileID_PowBlockRedQuakeGenerator = 0x23,
-	ActorProfileID_NoteBlock = 0x24,
-	ActorProfileID_DonutBlock = 0x25,
-	ActorProfileID_IceBlock = 0x26,
-	ActorProfileID_FrozenCoin = 0x27,
-	ActorProfileID_HardBlock = 0x28,
-	ActorProfileID_CloudBlock = 0x29,
-	ActorProfileID_QuestionBlock = 0x2A,
-	ActorProfileID_Block = 0x2B,
-	ActorProfileID_HiddenBlock = 0x2C,
-	ActorProfileID_Vine = 0x2D,
-	ActorProfileID_Skewer = 0x2E,
-	ActorProfileID_Icicle = 0x2F,
-	ActorProfileID_Spring = 0x30,
-	ActorProfileID_PSwitch = 0x31,
-	ActorProfileID_POWBlock = 0x32,
-	ActorProfileID_RedPOWBlock = 0x33,
-	ActorProfileID_Stone = 0x34,
-	ActorProfileID_Crate = 0x35,
-	ActorProfileID_HopChop = 0x36,
-	ActorProfileID_BigHopChop = 0x37,
-	ActorProfileID_BuzzyBeetle = 0x38,
-	ActorProfileID_BigBuzzyBeetle = 0x39,
-	ActorProfileID_Thwomp = 0x3A,
-	ActorProfileID_BigThwomp = 0x3B,
-	ActorProfileID_Thwomp3W = 0x3C,
-	ActorProfileID_BigThwomp3W = 0x3D,
-	ActorProfileID_BillBlaster = 0x3E,
-	ActorProfileID_Cannon = 0x3F,
-	ActorProfileID_BigCannon = 0x40,
-	ActorProfileID_RockyWrench = 0x41,
-	ActorProfileID_BigRockyWrench = 0x42,
-	ActorProfileID_Muncher = 0x43,
-	ActorProfileID_BigMuncher = 0x44,
-	ActorProfileID_UnchainedChomp = 0x45,
-	ActorProfileID_SidewaysSpring = 0x46,
-	ActorProfileID_SpikeTop = 0x47,
-	ActorProfileID_BigSpikeTop = 0x48,
-	ActorProfileID_FastSpikeTop = 0x49,
-	ActorProfileID_BigFastSpikeTop = 0x4A,
-	ActorProfileID_CoinWithGravity = 0x4B,
-	ActorProfileID_10Coin = 0x4C,
-	ActorProfileID_30Coin = 0x4D,
-	ActorProfileID_50Coin = 0x4E,
-	ActorProfileID_Twister = 0x4F,
-	ActorProfileID_KoopaClownCar = 0x50,
-	ActorProfileID_KoopaTroopaCar = 0x51,
-	ActorProfileID_Toad = 0x54,
-	ActorProfileID_GoalToadette = 0x55,
-	ActorProfileID_ShoeGoomba = 0x5B,
-	ActorProfileID_BigShoeGoomba = 0x5C,
-	ActorProfileID_StilletoGoomba = 0x5D,
-	ActorProfileID_BigStilletoGoomba = 0x5E,
-	ActorProfileID_Goomba2D = 0x5F,
-	ActorProfileID_BigGoomba2D = 0x60,
-	ActorProfileID_Goomba3W = 0x61,
-	ActorProfileID_BigGoomba3W = 0x62,
-	ActorProfileID_Galoomba = 0x63,
-	ActorProfileID_BigGaloomba = 0x64,
-	ActorProfileID_Goombrat = 0x65,
-	ActorProfileID_BigGoombrat = 0x66,
-	ActorProfileID_Goombud = 0x67,
-	ActorProfileID_BigGoombud = 0x68,
-	ActorProfileID_GreenKoopa = 0x69,
-	ActorProfileID_BigGreenKoopa = 0x6A,
-	ActorProfileID_RedKoopa = 0x6D,
-	ActorProfileID_BigRedKoopa = 0x6E,
-	ActorProfileID_NakedGreenKoopa3W = 0x71,
-	ActorProfileID_BigNakedGreenKoopa3W = 0x72,
-	ActorProfileID_NakedRedKoopa3W = 0x73,
-	ActorProfileID_BigNakedRedKoopa3W = 0x74,
-	ActorProfileID_PiranhaPlantM1M3WU = 0x75,
-	ActorProfileID_BigPiranhaPlantM1M3WU = 0x76,
-	ActorProfileID_PiranhaPlant3W = 0x77,
-	ActorProfileID_BigPiranhaPlant3W = 0x78,
-	ActorProfileID_PiranhaPlantMW = 0x79,
-	ActorProfileID_BigPiranhaPlantMW = 0x7A,
-	ActorProfileID_FirePiranhaPlant2D = 0x7B,
-	ActorProfileID_BigFirePiranhaPlant2D = 0x7C,
-	ActorProfileID_FirePiranhaPlant3W = 0x7D,
-	ActorProfileID_BigFirePiranhaPlant3W = 0x7E,
-	ActorProfileID_BullsEyeBanzai = 0x80,
-	ActorProfileID_HammerBroM1M3MW = 0x81,
-	ActorProfileID_HammerBroWU3W = 0x82,
-	ActorProfileID_FireBro = 0x83,
-	ActorProfileID_SledgeBro = 0x84,
-	ActorProfileID_HeavyFireBro = 0x85,
-	ActorProfileID_MontyMole = 0x86,
-	ActorProfileID_BigMontyMole = 0x87,
-	ActorProfileID_Bobomb = 0x88,
-	ActorProfileID_BigBobomb = 0x89,
-	ActorProfileID_Spiny = 0x8A,
-	ActorProfileID_BigSpiny = 0x8B,
-	ActorProfileID_Lakitu = 0x8C,
-	ActorProfileID_BanzaiBill = 0x8D,
-	ActorProfileID_Magikoopa = 0x91,
-	ActorProfileID_BigMagikoopa = 0x92,
-	ActorProfileID_Boo = 0x93,
-	ActorProfileID_BigBoo = 0x94,
-	ActorProfileID_BooRing = 0x95,
-	ActorProfileID_BigBooRing = 0x96,
-	ActorProfileID_Stretch = 0x97,
-	ActorProfileID_Peepa = 0x98,
-	ActorProfileID_BigPeepa = 0x99,
-	ActorProfileID_Stingby = 0x9A,
-	ActorProfileID_BigStingby = 0x9B,
-	ActorProfileID_SkipSqueek = 0x9C,
-	ActorProfileID_BigSkipSqueek = 0x9D,
-	ActorProfileID_SpinySkipSqueek = 0x9E,
-	ActorProfileID_BigSpinySkipSqueek = 0x9F,
-	ActorProfileID_DryBones = 0xA0,
-	ActorProfileID_BigDryBones = 0xA1,
-	ActorProfileID_DryBonesShell = 0xA2,
-	ActorProfileID_SpikeMWWU3W = 0xA3,
-	ActorProfileID_BigSpikeMWWU3W = 0xA4,
-	ActorProfileID_SpikeM1M3 = 0xA5,
-	ActorProfileID_BigSpikeM1M3 = 0xA6,
-	ActorProfileID_SpikeBall = 0xA7,
-	ActorProfileID_BigSpikeBall = 0xA8,
-	ActorProfileID_Snowball = 0xA9,
-	ActorProfileID_BigSnowball = 0xAA,
-	ActorProfileID_Blooper2D = 0xAB,
-	ActorProfileID_BigBlooper2D = 0xAC,
-	ActorProfileID_Blooper3W = 0xAD,
-	ActorProfileID_BigBlooper3W = 0xAE,
-	ActorProfileID_Wiggler = 0xAF,
-	ActorProfileID_BigWiggler = 0xB0,
-	ActorProfileID_Pokey = 0xB1,
-	ActorProfileID_SnowPokey = 0xB2,
-	ActorProfileID_Porcupuffer = 0xB3,
-	ActorProfileID_BigPorcupuffer = 0xB4,
-	ActorProfileID_GreenCheepCheep = 0xB5,
-	ActorProfileID_BigGreenCheepCheep = 0xB6,
-	ActorProfileID_RedCheepCheep = 0xB7,
-	ActorProfileID_BigRedCheepCheep = 0xB8,
-	ActorProfileID_LavaBubble = 0xB9,
-	ActorProfileID_BigLavaBubble = 0xBA,
-	ActorProfileID_ChainChomp = 0xBB,
-	ActorProfileID_BigChainChomp = 0xBC,
-	ActorProfileID_AntTrooper = 0xBD,
-	ActorProfileID_BigAntTrooper = 0xBE,
-	ActorProfileID_HornedAntTrooper = 0xBF,
-	ActorProfileID_BigHornedAntTrooper = 0xC0,
-	ActorProfileID_Bully = 0xC1,
-	ActorProfileID_BigBully = 0xC2,
-	ActorProfileID_BowserM1 = 0xC3,
-	ActorProfileID_BigBowserM1 = 0xC4,
-	ActorProfileID_BowserM3 = 0xC5,
-	ActorProfileID_BigBowserM3 = 0xC6,
-	ActorProfileID_BowserMW = 0xC7,
-	ActorProfileID_BigBowserMW = 0xC8,
-	ActorProfileID_BowserWU = 0xC9,
-	ActorProfileID_BigBowserWU = 0xCA,
-	ActorProfileID_Bowser3W = 0xCB,
-	ActorProfileID_BigBowser3W = 0xCC,
-	ActorProfileID_BowserJr = 0xCD,
-	ActorProfileID_BigBowserJr = 0xCE,
-	ActorProfileID_BoomBoomM1M3MW = 0xCF,
-	ActorProfileID_BigBoomBoomM1M3MW = 0xD0,
-	ActorProfileID_BoomBoomWU = 0xD1,
-	ActorProfileID_BigBoomBoomWU = 0xD2,
-	ActorProfileID_BoomBoom3W = 0xD3,
-	ActorProfileID_BigBoomBoom3W = 0xD4,
-	ActorProfileID_PomPom = 0xD5,
-	ActorProfileID_BigPomPom = 0xD6,
-	ActorProfileID_ClonePomPom = 0xD7,
-	ActorProfileID_BigClonePomPom = 0xD8,
-	ActorProfileID_Larry = 0xD9,
-	ActorProfileID_BigLarry = 0xDA,
-	ActorProfileID_Iggy = 0xDB,
-	ActorProfileID_BigIggy = 0xDC,
-	ActorProfileID_Wendy = 0xDD,
-	ActorProfileID_BigWendy = 0xDE,
-	ActorProfileID_Lemmy = 0xDF,
-	ActorProfileID_BigLemmy = 0xE0,
-	ActorProfileID_Morton = 0xE1,
-	ActorProfileID_BigMorton = 0xE2,
-	ActorProfileID_Roy = 0xE3,
-	ActorProfileID_BigRoy = 0xE4,
-	ActorProfileID_Ludwig = 0xE5,
-	ActorProfileID_BigLudwig = 0xE6,
-	ActorProfileID_Mechakoopa = 0xE7,
-	ActorProfileID_BigMechakoopa = 0xE8,
-	ActorProfileID_BlastaMechakoopa = 0xE9,
-	ActorProfileID_BigBlastaMechakoopa = 0xEA,
-	ActorProfileID_ZappaMechakoopa = 0xEB,
-	ActorProfileID_BigZappaMechakoopa = 0xEC,
-	ActorProfileID_FishBone = 0xED,
-	ActorProfileID_BigFishBone = 0xEE,
-	ActorProfileID_Grinder = 0xF0,
-	ActorProfileID_Bumper = 0xF1,
-	ActorProfileID_SuperMushroom = 0xF2,
-	ActorProfileID_FireFlower = 0xF3,
-	ActorProfileID_SuperStar = 0xF4,
-	ActorProfileID_1UpMushroom = 0xF5,
-	ActorProfileID_RottenMushroom = 0xF6,
-	ActorProfileID_SpecialItem1M3 = 0xF7,
-	ActorProfileID_SpecialItem1MW = 0xF8,
-	ActorProfileID_SpecialItem1WU = 0xF9,
-	ActorProfileID_SpecialItem13W = 0xFA,
-	ActorProfileID_SpecialItemEX = 0xFB,
-	ActorProfileID_SpecialItemEX2 = 0xFC,
-	ActorProfileID_SpecialItem1M1 = 0xFD,
-	ActorProfileID_SuperballFlower = 0xFE,
-	ActorProfileID_MasterSword = 0xFF,
-	ActorProfileID_SpecialItem2M1 = 0x100,
-	ActorProfileID_SpecialItem2M3 = 0x101,
-	ActorProfileID_SpecialItem2MW = 0x102,
-	ActorProfileID_SpecialItem2WU = 0x103,
-	ActorProfileID_SpecialItem23W = 0x104,
-	ActorProfileID_PropellerBox = 0x105,
-	ActorProfileID_CannonBox = 0x106,
-	ActorProfileID_GoombaMask = 0x107,
-	ActorProfileID_RedPOWBox = 0x108,
-	ActorProfileID_BulletBillMask = 0x109,
-	ActorProfileID_WarpDoor = 0x10A,
-	ActorProfileID_Yoshi = 0x10B,
-	ActorProfileID_RedYoshi = 0x10C,
-	ActorProfileID_LakituCloud = 0x123,
-	ActorProfileID_StartSignboard = 0x12B,
-	ActorProfileID_ArrowSign = 0x12D,
-	ActorProfileID_CheckpointFlag = 0x12E,
-	ActorProfileID_Invalid = 0xFFFFFFFF
+	ActorProfileID_Coin							= 0x0,		//	placeholder comment
+	ActorProfileID_SplitKuriboMgr				= 0x1,		//	placeholder comment
+	ActorProfileID_ObjectCommon					= 0x2,		//	placeholder comment
+	ActorProfileID_CourseQuestAssistObject		= 0x3,		//	placeholder comment
+	ActorProfileID_GoalM1WU3W					= 0x4,		//	placeholder comment
+	ActorProfileID_GoalM3						= 0x5,		//	placeholder comment
+	ActorProfileID_GoalMW						= 0x6,		//	placeholder comment
+	ActorProfileID_GoalCastle					= 0x7,		//	placeholder comment
+	ActorProfileID_Lift2D						= 0x8,		//	placeholder comment
+	ActorProfileID_CloudLift					= 0x9,		//	placeholder comment
+	ActorProfileID_WingedLift					= 0xA,		//	placeholder comment
+	ActorProfileID_FlimsyLift					= 0xB,		//	placeholder comment
+	ActorProfileID_LavaLift						= 0xC,		//	placeholder comment
+	ActorProfileID_MushroomTrampoline			= 0xD,		//	placeholder comment
+	ActorProfileID_ONOFFTrampoline				= 0xE,		//	placeholder comment
+	ActorProfileID_ONOFFSwitch					= 0xF,		//	placeholder comment
+	ActorProfileID_WarpBox						= 0x10,		//	placeholder comment
+	ActorProfileID_SnakeBlock					= 0x11,		//	placeholder comment
+	ActorProfileID_FastSnakeBlock				= 0x12,		//	placeholder comment
+	ActorProfileID_ExclamationBlock				= 0x13,		//	placeholder comment
+	ActorProfileID_TrackBlock					= 0x14,		//	placeholder comment
+	ActorProfileID_FireBar						= 0x15,		//	placeholder comment
+	ActorProfileID_Burner						= 0x16,		//	placeholder comment
+	ActorProfileID_OneWayWall					= 0x17,		//	placeholder comment
+	ActorProfileID_Seesaw						= 0x18,		//	placeholder comment
+	ActorProfileID_Key							= 0x19,		//	placeholder comment
+	ActorProfileID_Bubble						= 0x1A,		//	placeholder comment
+	ActorProfileID_Tree							= 0x1B,		//	placeholder comment
+	ActorProfileID_SwingingClaw					= 0x1C,		//	placeholder comment
+	ActorProfileID_AngrySun						= 0x1D,		//	placeholder comment
+	ActorProfileID_Moon							= 0x1E,		//	placeholder comment
+	ActorProfileID_PiranhaCreeper				= 0x1F,		//	placeholder comment
+	ActorProfileID_Charvaargh					= 0x20,		//	placeholder comment
+	ActorProfileID_DashBlock					= 0x21,		//	placeholder comment
+	ActorProfileID_Phanto						= 0x22,		//	placeholder comment
+	ActorProfileID_PowBlockRedQuakeGenerator	= 0x23,		//	placeholder comment
+	ActorProfileID_NoteBlock					= 0x24,		//	placeholder comment
+	ActorProfileID_DonutBlock					= 0x25,		//	placeholder comment
+	ActorProfileID_IceBlock						= 0x26,		//	placeholder comment
+	ActorProfileID_FrozenCoin					= 0x27,		//	placeholder comment
+	ActorProfileID_HardBlock					= 0x28,		//	placeholder comment
+	ActorProfileID_CloudBlock					= 0x29,		//	placeholder comment
+	ActorProfileID_QuestionBlock				= 0x2A,		//	placeholder comment
+	ActorProfileID_Block						= 0x2B,		//	placeholder comment
+	ActorProfileID_HiddenBlock					= 0x2C,		//	placeholder comment
+	ActorProfileID_Vine							= 0x2D,		//	placeholder comment
+	ActorProfileID_Skewer						= 0x2E,		//	placeholder comment
+	ActorProfileID_Icicle						= 0x2F,		//	placeholder comment
+	ActorProfileID_Spring						= 0x30,		//	placeholder comment
+	ActorProfileID_PSwitch						= 0x31,		//	placeholder comment
+	ActorProfileID_POWBlock						= 0x32,		//	placeholder comment
+	ActorProfileID_RedPOWBlock					= 0x33,		//	placeholder comment
+	ActorProfileID_Stone						= 0x34,		//	placeholder comment
+	ActorProfileID_Crate						= 0x35,		//	placeholder comment
+	ActorProfileID_HopChop						= 0x36,		//	placeholder comment
+	ActorProfileID_BigHopChop					= 0x37,		//	placeholder comment
+	ActorProfileID_BuzzyBeetle					= 0x38,		//	placeholder comment
+	ActorProfileID_BigBuzzyBeetle				= 0x39,		//	placeholder comment
+	ActorProfileID_Thwomp						= 0x3A,		//	placeholder comment
+	ActorProfileID_BigThwomp					= 0x3B,		//	placeholder comment
+	ActorProfileID_Thwomp3W						= 0x3C,		//	placeholder comment
+	ActorProfileID_BigThwomp3W					= 0x3D,		//	placeholder comment
+	ActorProfileID_BillBlaster					= 0x3E,		//	placeholder comment
+	ActorProfileID_Cannon						= 0x3F,		//	placeholder comment
+	ActorProfileID_BigCannon					= 0x40,		//	placeholder comment
+	ActorProfileID_RockyWrench					= 0x41,		//	placeholder comment
+	ActorProfileID_BigRockyWrench				= 0x42,		//	placeholder comment
+	ActorProfileID_Muncher						= 0x43,		//	placeholder comment
+	ActorProfileID_BigMuncher					= 0x44,		//	placeholder comment
+	ActorProfileID_UnchainedChomp				= 0x45,		//	placeholder comment
+	ActorProfileID_SidewaysSpring				= 0x46,		//	placeholder comment
+	ActorProfileID_SpikeTop						= 0x47,		//	placeholder comment
+	ActorProfileID_BigSpikeTop					= 0x48,		//	placeholder comment
+	ActorProfileID_FastSpikeTop					= 0x49,		//	placeholder comment
+	ActorProfileID_BigFastSpikeTop				= 0x4A,		//	placeholder comment
+	ActorProfileID_CoinWithGravity				= 0x4B,		//	placeholder comment
+	ActorProfileID_10Coin						= 0x4C,		//	placeholder comment
+	ActorProfileID_30Coin						= 0x4D,		//	placeholder comment
+	ActorProfileID_50Coin						= 0x4E,		//	placeholder comment
+	ActorProfileID_Twister						= 0x4F,		//	placeholder comment
+	ActorProfileID_KoopaClownCar				= 0x50,		//	placeholder comment
+	ActorProfileID_KoopaTroopaCar				= 0x51,		//	placeholder comment
+	ActorProfileID_Toad							= 0x54,		//	placeholder comment
+	ActorProfileID_GoalToadette					= 0x55,		//	placeholder comment
+	ActorProfileID_ShoeGoomba					= 0x5B,		//	placeholder comment
+	ActorProfileID_BigShoeGoomba				= 0x5C,		//	placeholder comment
+	ActorProfileID_StilletoGoomba				= 0x5D,		//	placeholder comment
+	ActorProfileID_BigStilletoGoomba			= 0x5E,		//	placeholder comment
+	ActorProfileID_Goomba2D						= 0x5F,		//	placeholder comment
+	ActorProfileID_BigGoomba2D					= 0x60,		//	placeholder comment
+	ActorProfileID_Goomba3W						= 0x61,		//	placeholder comment
+	ActorProfileID_BigGoomba3W					= 0x62,		//	placeholder comment
+	ActorProfileID_Galoomba						= 0x63,		//	placeholder comment
+	ActorProfileID_BigGaloomba					= 0x64,		//	placeholder comment
+	ActorProfileID_Goombrat						= 0x65,		//	placeholder comment
+	ActorProfileID_BigGoombrat					= 0x66,		//	placeholder comment
+	ActorProfileID_Goombud						= 0x67,		//	placeholder comment
+	ActorProfileID_BigGoombud					= 0x68,		//	placeholder comment
+	ActorProfileID_GreenKoopa					= 0x69,		//	placeholder comment
+	ActorProfileID_BigGreenKoopa				= 0x6A,		//	placeholder comment
+	ActorProfileID_RedKoopa						= 0x6D,		//	placeholder comment
+	ActorProfileID_BigRedKoopa					= 0x6E,		//	placeholder comment
+	ActorProfileID_NakedGreenKoopa3W			= 0x71,		//	placeholder comment
+	ActorProfileID_BigNakedGreenKoopa3W			= 0x72,		//	placeholder comment
+	ActorProfileID_NakedRedKoopa3W				= 0x73,		//	placeholder comment
+	ActorProfileID_BigNakedRedKoopa3W			= 0x74,		//	placeholder comment
+	ActorProfileID_PiranhaPlantM1M3WU			= 0x75,		//	placeholder comment
+	ActorProfileID_BigPiranhaPlantM1M3WU		= 0x76,		//	placeholder comment
+	ActorProfileID_PiranhaPlant3W				= 0x77,		//	placeholder comment
+	ActorProfileID_BigPiranhaPlant3W			= 0x78,		//	placeholder comment
+	ActorProfileID_PiranhaPlantMW				= 0x79,		//	placeholder comment
+	ActorProfileID_BigPiranhaPlantMW			= 0x7A,		//	placeholder comment
+	ActorProfileID_FirePiranhaPlant2D			= 0x7B,		//	placeholder comment
+	ActorProfileID_BigFirePiranhaPlant2D		= 0x7C,		//	placeholder comment
+	ActorProfileID_FirePiranhaPlant3W			= 0x7D,		//	placeholder comment
+	ActorProfileID_BigFirePiranhaPlant3W		= 0x7E,		//	placeholder comment
+	ActorProfileID_BullsEyeBanzai				= 0x80,		//	placeholder comment
+	ActorProfileID_HammerBroM1M3MW				= 0x81,		//	placeholder comment
+	ActorProfileID_HammerBroWU3W				= 0x82,		//	placeholder comment
+	ActorProfileID_FireBro						= 0x83,		//	placeholder comment
+	ActorProfileID_SledgeBro					= 0x84,		//	placeholder comment
+	ActorProfileID_HeavyFireBro					= 0x85,		//	placeholder comment
+	ActorProfileID_MontyMole					= 0x86,		//	placeholder comment
+	ActorProfileID_BigMontyMole					= 0x87,		//	placeholder comment
+	ActorProfileID_Bobomb						= 0x88,		//	placeholder comment
+	ActorProfileID_BigBobomb					= 0x89,		//	placeholder comment
+	ActorProfileID_Spiny						= 0x8A,		//	placeholder comment
+	ActorProfileID_BigSpiny						= 0x8B,		//	placeholder comment
+	ActorProfileID_Lakitu						= 0x8C,		//	placeholder comment
+	ActorProfileID_BanzaiBill					= 0x8D,		//	placeholder comment
+	ActorProfileID_Magikoopa					= 0x91,		//	placeholder comment
+	ActorProfileID_BigMagikoopa					= 0x92,		//	placeholder comment
+	ActorProfileID_Boo							= 0x93,		//	placeholder comment
+	ActorProfileID_BigBoo						= 0x94,		//	placeholder comment
+	ActorProfileID_BooRing						= 0x95,		//	placeholder comment
+	ActorProfileID_BigBooRing					= 0x96,		//	placeholder comment
+	ActorProfileID_Stretch						= 0x97,		//	placeholder comment
+	ActorProfileID_Peepa						= 0x98,		//	placeholder comment
+	ActorProfileID_BigPeepa						= 0x99,		//	placeholder comment
+	ActorProfileID_Stingby						= 0x9A,		//	placeholder comment
+	ActorProfileID_BigStingby					= 0x9B,		//	placeholder comment
+	ActorProfileID_SkipSqueek					= 0x9C,		//	placeholder comment
+	ActorProfileID_BigSkipSqueek				= 0x9D,		//	placeholder comment
+	ActorProfileID_SpinySkipSqueek				= 0x9E,		//	placeholder comment
+	ActorProfileID_BigSpinySkipSqueek			= 0x9F,		//	placeholder comment
+	ActorProfileID_DryBones						= 0xA0,		//	placeholder comment
+	ActorProfileID_BigDryBones					= 0xA1,		//	placeholder comment
+	ActorProfileID_DryBonesShell				= 0xA2,		//	placeholder comment
+	ActorProfileID_SpikeMWWU3W					= 0xA3,		//	placeholder comment
+	ActorProfileID_BigSpikeMWWU3W				= 0xA4,		//	placeholder comment
+	ActorProfileID_SpikeM1M3					= 0xA5,		//	placeholder comment
+	ActorProfileID_BigSpikeM1M3					= 0xA6,		//	placeholder comment
+	ActorProfileID_SpikeBall					= 0xA7,		//	placeholder comment
+	ActorProfileID_BigSpikeBall					= 0xA8,		//	placeholder comment
+	ActorProfileID_Snowball						= 0xA9,		//	placeholder comment
+	ActorProfileID_BigSnowball					= 0xAA,		//	placeholder comment
+	ActorProfileID_Blooper2D					= 0xAB,		//	placeholder comment
+	ActorProfileID_BigBlooper2D					= 0xAC,		//	placeholder comment
+	ActorProfileID_Blooper3W					= 0xAD,		//	placeholder comment
+	ActorProfileID_BigBlooper3W					= 0xAE,		//	placeholder comment
+	ActorProfileID_Wiggler						= 0xAF,		//	placeholder comment
+	ActorProfileID_BigWiggler					= 0xB0,		//	placeholder comment
+	ActorProfileID_Pokey						= 0xB1,		//	placeholder comment
+	ActorProfileID_SnowPokey					= 0xB2,		//	placeholder comment
+	ActorProfileID_Porcupuffer					= 0xB3,		//	placeholder comment
+	ActorProfileID_BigPorcupuffer				= 0xB4,		//	placeholder comment
+	ActorProfileID_GreenCheepCheep				= 0xB5,		//	placeholder comment
+	ActorProfileID_BigGreenCheepCheep			= 0xB6,		//	placeholder comment
+	ActorProfileID_RedCheepCheep				= 0xB7,		//	placeholder comment
+	ActorProfileID_BigRedCheepCheep				= 0xB8,		//	placeholder comment
+	ActorProfileID_LavaBubble					= 0xB9,		//	placeholder comment
+	ActorProfileID_BigLavaBubble				= 0xBA,		//	placeholder comment
+	ActorProfileID_ChainChomp					= 0xBB,		//	placeholder comment
+	ActorProfileID_BigChainChomp				= 0xBC,		//	placeholder comment
+	ActorProfileID_AntTrooper					= 0xBD,		//	placeholder comment
+	ActorProfileID_BigAntTrooper				= 0xBE,		//	placeholder comment
+	ActorProfileID_HornedAntTrooper				= 0xBF,		//	placeholder comment
+	ActorProfileID_BigHornedAntTrooper			= 0xC0,		//	placeholder comment
+	ActorProfileID_Bully						= 0xC1,		//	placeholder comment
+	ActorProfileID_BigBully						= 0xC2,		//	placeholder comment
+	ActorProfileID_BowserM1						= 0xC3,		//	placeholder comment
+	ActorProfileID_BigBowserM1					= 0xC4,		//	placeholder comment
+	ActorProfileID_BowserM3						= 0xC5,		//	placeholder comment
+	ActorProfileID_BigBowserM3					= 0xC6,		//	placeholder comment
+	ActorProfileID_BowserMW						= 0xC7,		//	placeholder comment
+	ActorProfileID_BigBowserMW					= 0xC8,		//	placeholder comment
+	ActorProfileID_BowserWU						= 0xC9,		//	placeholder comment
+	ActorProfileID_BigBowserWU					= 0xCA,		//	placeholder comment
+	ActorProfileID_Bowser3W						= 0xCB,		//	placeholder comment
+	ActorProfileID_BigBowser3W					= 0xCC,		//	placeholder comment
+	ActorProfileID_BowserJr						= 0xCD,		//	placeholder comment
+	ActorProfileID_BigBowserJr					= 0xCE,		//	placeholder comment
+	ActorProfileID_BoomBoomM1M3MW				= 0xCF,		//	placeholder comment
+	ActorProfileID_BigBoomBoomM1M3MW			= 0xD0,		//	placeholder comment
+	ActorProfileID_BoomBoomWU					= 0xD1,		//	placeholder comment
+	ActorProfileID_BigBoomBoomWU				= 0xD2,		//	placeholder comment
+	ActorProfileID_BoomBoom3W					= 0xD3,		//	placeholder comment
+	ActorProfileID_BigBoomBoom3W				= 0xD4,		//	placeholder comment
+	ActorProfileID_PomPom						= 0xD5,		//	placeholder comment
+	ActorProfileID_BigPomPom					= 0xD6,		//	placeholder comment
+	ActorProfileID_ClonePomPom					= 0xD7,		//	placeholder comment
+	ActorProfileID_BigClonePomPom				= 0xD8,		//	placeholder comment
+	ActorProfileID_Larry						= 0xD9,		//	placeholder comment
+	ActorProfileID_BigLarry						= 0xDA,		//	placeholder comment
+	ActorProfileID_Iggy							= 0xDB,		//	placeholder comment
+	ActorProfileID_BigIggy						= 0xDC,		//	placeholder comment
+	ActorProfileID_Wendy						= 0xDD,		//	placeholder comment
+	ActorProfileID_BigWendy						= 0xDE,		//	placeholder comment
+	ActorProfileID_Lemmy						= 0xDF,		//	placeholder comment
+	ActorProfileID_BigLemmy						= 0xE0,		//	placeholder comment
+	ActorProfileID_Morton						= 0xE1,		//	placeholder comment
+	ActorProfileID_BigMorton					= 0xE2,		//	placeholder comment
+	ActorProfileID_Roy							= 0xE3,		//	placeholder comment
+	ActorProfileID_BigRoy						= 0xE4,		//	placeholder comment
+	ActorProfileID_Ludwig						= 0xE5,		//	placeholder comment
+	ActorProfileID_BigLudwig					= 0xE6,		//	placeholder comment
+	ActorProfileID_Mechakoopa					= 0xE7,		//	placeholder comment
+	ActorProfileID_BigMechakoopa				= 0xE8,		//	placeholder comment
+	ActorProfileID_BlastaMechakoopa				= 0xE9,		//	placeholder comment
+	ActorProfileID_BigBlastaMechakoopa			= 0xEA,		//	placeholder comment
+	ActorProfileID_ZappaMechakoopa				= 0xEB,		//	placeholder comment
+	ActorProfileID_BigZappaMechakoopa			= 0xEC,		//	placeholder comment
+	ActorProfileID_FishBone						= 0xED,		//	placeholder comment
+	ActorProfileID_BigFishBone					= 0xEE,		//	placeholder comment
+	ActorProfileID_Grinder						= 0xF0,		//	placeholder comment
+	ActorProfileID_Bumper						= 0xF1,		//	placeholder comment
+	ActorProfileID_SuperMushroom				= 0xF2,		//	placeholder comment
+	ActorProfileID_FireFlower					= 0xF3,		//	placeholder comment
+	ActorProfileID_SuperStar					= 0xF4,		//	placeholder comment
+	ActorProfileID_1UpMushroom					= 0xF5,		//	placeholder comment
+	ActorProfileID_RottenMushroom				= 0xF6,		//	placeholder comment
+	ActorProfileID_SpecialItem1M3				= 0xF7,		//	placeholder comment
+	ActorProfileID_SpecialItem1MW				= 0xF8,		//	placeholder comment
+	ActorProfileID_SpecialItem1WU				= 0xF9,		//	placeholder comment
+	ActorProfileID_SpecialItem13W				= 0xFA,		//	placeholder comment
+	ActorProfileID_SpecialItemEX				= 0xFB,		//	placeholder comment
+	ActorProfileID_SpecialItemEX2				= 0xFC,		//	placeholder comment
+	ActorProfileID_SpecialItem1M1				= 0xFD,		//	placeholder comment
+	ActorProfileID_SuperballFlower				= 0xFE,		//	placeholder comment
+	ActorProfileID_MasterSword					= 0xFF,		//	placeholder comment
+	ActorProfileID_SpecialItem2M1				= 0x100,	//	placeholder comment	
+	ActorProfileID_SpecialItem2M3				= 0x101,	//	placeholder comment	
+	ActorProfileID_SpecialItem2MW				= 0x102,	//	placeholder comment	
+	ActorProfileID_SpecialItem2WU				= 0x103,	//	placeholder comment	
+	ActorProfileID_SpecialItem23W				= 0x104,	//	placeholder comment	
+	ActorProfileID_PropellerBox					= 0x105,	//	placeholder comment	
+	ActorProfileID_CannonBox					= 0x106,	//	placeholder comment	
+	ActorProfileID_GoombaMask					= 0x107,	//	placeholder comment	
+	ActorProfileID_RedPOWBox					= 0x108,	//	placeholder comment	
+	ActorProfileID_BulletBillMask				= 0x109,	//	placeholder comment	
+	ActorProfileID_WarpDoor						= 0x10A,	//	placeholder comment	
+	ActorProfileID_Yoshi						= 0x10B,	//	placeholder comment	
+	ActorProfileID_RedYoshi						= 0x10C,	//	placeholder comment	
+	ActorProfileID_LakituCloud					= 0x123,	//	placeholder comment	
+	ActorProfileID_StartSignboard				= 0x12B,	//	placeholder comment	
+	ActorProfileID_ArrowSign					= 0x12D,	//	placeholder comment	
+	ActorProfileID_CheckpointFlag				= 0x12E,	//	placeholder comment	
+	ActorProfileID_Invalid						= 0xFFFFFFFF//	placeholder comment	
 };
 
 enum LocalCourseLocation : uint32 {
@@ -1382,6 +1616,22 @@ enum LocalCourseLocation : uint32 {
 	LocalCourseLocation_cLesson99,
 	LocalCourseLocation_cLesson100,
 	LocalCourseLocation_MAX,
+};
+
+/**
+ * @brief Used when placing models onto the 3DW field
+ */
+enum TilemapCat : uint32 {
+	Bg_Default,		//	
+	Bg_Field,		//	Ground
+	Bg_FieldRandom,	//	The little decoration thingies in 3DW
+	Bg_Block,		//	Block
+	Bg_BlockHalf,	//	??
+	Bg_Rail,		//	Track
+	Bg_Coin,		//	
+	Bg_Dokan,		//	Pipe
+	Bg_Bell,		//	Tree
+	Bg_HalfCol,		//	Semisolid
 };
 
 #endif	//	CUSTOMENUMS_HPP
