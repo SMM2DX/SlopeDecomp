@@ -14,6 +14,14 @@ enum Skin : uint32 {
 	Skin_COUNT										=	0x5,
 };
 
+enum GameMode
+{
+  GameMode_Edit = 0x0,
+  GameMode_Trial = 0x1,
+  GameMode_NormalPlay = 0x2,
+};
+
+
 enum seadSkin : uint32 {
 	sSkin_Invalid									=	0x0,
 	sSkin_M1										=	0x1,
