@@ -65,7 +65,7 @@ enum SceneSet : uint32 {
 /**
  * @brief 8 bit version of SceneSet enum
  */
-enum SceneSet8 : uint32 {
+enum SceneSet8 : uint8 {
 	SceneSet8_Plain									=	0x0,
 	SceneSet8_Underground							=	0x1,
 	SceneSet8_Castle								=	0x2,

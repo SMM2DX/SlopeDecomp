@@ -17,6 +17,7 @@
 #include <Slope/UIEditMainPage.hpp>
 #include <Slope/UIEditLeftMenuSeq.hpp>
 #include <Slope/TEMP_BgmHandler.hpp>
+#include <Slope/TEMP_LevelArea.hpp>
 
 #include <ExpUniteBtnCtrl.hpp>
 
