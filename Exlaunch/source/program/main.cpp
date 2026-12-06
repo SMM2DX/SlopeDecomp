@@ -1,3 +1,4 @@
+#include "types.h"
 #include "lib.hpp"
 
 #include <sead/seadSafeString.hpp>
@@ -10,6 +11,7 @@
 
 #include <UISys/ButtonActionCallbackArg.hpp>
 #include <UISys/SequenceBase.hpp>
+
 
 #include <Slope/CustomEnums.hpp>
 #include <Slope/UIEditMainPage.hpp>
@@ -220,6 +222,9 @@ static constexpr u16 s_SceneSetToSceneNameArraySize		= 0x0A;
 static constexpr u16 s_NewSceneSetToSceneNameArraySize	= s_NewSceneCount;
 static std::array<sead::SafeString, s_NewSceneSetToSceneNameArraySize> s_NewSceneSetToSceneNameArray;
 
+// STRINGIFY defined in types.h
+#define DECLARE_SCENE_SET_THEME(NAME, ITERATOR, VALUE) if (ITERATOR == VALUE) s_NewSceneSetToSceneNameArray[ITERATOR].mStringTop = STRINGIFY(SceneName_##NAME);
+
 void patchSceneSetToSceneNameArray() {
 	auto SceneSetToSceneNameArray = exl::util::pointer_path::Follow<std::array<sead::SafeString, s_SceneSetToSceneNameArraySize>, 0x2CDAF28>();
 	for (auto i = 0; i < s_SceneSetToSceneNameArraySize; ++i) {
@@ -228,11 +233,11 @@ void patchSceneSetToSceneNameArray() {
 	}
 	for (auto i = s_SceneSetToSceneNameArraySize; i < s_NewSceneSetToSceneNameArraySize; ++i) {
 		s_NewSceneSetToSceneNameArray[i] = SceneSetToSceneNameArray[0];
-		if (i == 0x0A) s_NewSceneSetToSceneNameArray[i].mStringTop = "SceneName_Sewer";
-		if (i == 0x0B) s_NewSceneSetToSceneNameArray[i].mStringTop = "SceneName_Mountain";
-		if (i == 0x0C) s_NewSceneSetToSceneNameArray[i].mStringTop = "SceneName_Magma";
-		if (i == 0x0D) s_NewSceneSetToSceneNameArray[i].mStringTop = "SceneName_Tower";
-		if (i == 0x0E) s_NewSceneSetToSceneNameArray[i].mStringTop = "SceneName_Beach";
+		DECLARE_SCENE_SET_THEME(Sewer,i,0x0A)
+		DECLARE_SCENE_SET_THEME(Mountain,i,0x0B)
+		DECLARE_SCENE_SET_THEME(Magma,i,0x0C)
+		DECLARE_SCENE_SET_THEME(Tower,i,0x0D)
+		DECLARE_SCENE_SET_THEME(Beach,i,0x0E)
 		//Logging.Log("[patchSceneSetToSceneNameArray] %02d: %s", i, s_NewSceneSetToSceneNameArray[i].mStringTop);
 	}
 
@@ -250,6 +255,16 @@ static std::array<char*, s_NewBGMThemeArraySize>	s_NewBGMThemeArray_Day;
 static std::array<char*, s_NewBGMThemeArraySize>	s_NewBGMThemeArray_DayHurry;
 static std::array<char*, s_NewBGMThemeArraySize>	s_NewBGMThemeArray_Night;
 static std::array<char*, s_NewBGMThemeArraySize>	s_NewBGMThemeArray_NightHurry;
+
+// STRINGIFY defined in types.h
+#define DECLARE_BGM_THEME(NAME, ITERATOR) {													\
+	s_NewBGMThemeArray_Edit[ITERATOR]		= (char*) STRINGIFY(BGM_##NAME##_Edit);			\
+	s_NewBGMThemeArray_EditLesson[ITERATOR]	= (char*) STRINGIFY(BGM_##NAME##_Edit_Lesson);	\
+	s_NewBGMThemeArray_Day[ITERATOR]		= (char*) STRINGIFY(BGM_##NAME##_Day);			\
+	s_NewBGMThemeArray_DayHurry[ITERATOR]	= (char*) STRINGIFY(BGM_##NAME##_Day_Hurry);	\
+	s_NewBGMThemeArray_Night[ITERATOR]		= (char*) STRINGIFY(BGM_##NAME##_Night);		\
+	s_NewBGMThemeArray_NightHurry[ITERATOR]	= (char*) STRINGIFY(BGM_##NAME##_Night_Hurry);	\
+}
 
 void patchBGMThemeArrays() {
 	auto BGMThemeArray_Edit			= exl::util::pointer_path::Follow<std::array<char*, s_BGMThemeArraySize>, 0x2964880>();
@@ -269,44 +284,19 @@ void patchBGMThemeArrays() {
 	}
 	for (auto i = s_BGMThemeArraySize; i < s_NewBGMThemeArraySize; i++) {
 		if (i == 0x0A)	{
-			s_NewBGMThemeArray_Edit[i]			= (char*) "BGM_Sewer_Edit";
-			s_NewBGMThemeArray_EditLesson[i]	= (char*) "BGM_Sewer_Edit_Lesson";
-			s_NewBGMThemeArray_Day[i]			= (char*) "BGM_Sewer_Day";
-			s_NewBGMThemeArray_DayHurry[i]		= (char*) "BGM_Sewer_Day_Hurry";
-			s_NewBGMThemeArray_Night[i]			= (char*) "BGM_Sewer_Night";
-			s_NewBGMThemeArray_NightHurry[i]	= (char*) "BGM_Sewer_Night_Hurry";
+			DECLARE_BGM_THEME(Sewer,i);
 		}
 		else if (i == 0x0B)	{
-			s_NewBGMThemeArray_Edit[i]			= (char*) "BGM_Mountain_Edit";
-			s_NewBGMThemeArray_EditLesson[i]	= (char*) "BGM_Mountain_Edit_Lesson";
-			s_NewBGMThemeArray_Day[i]			= (char*) "BGM_Mountain_Day";
-			s_NewBGMThemeArray_DayHurry[i]		= (char*) "BGM_Mountain_Day_Hurry";
-			s_NewBGMThemeArray_Night[i]			= (char*) "BGM_Mountain_Night";
-			s_NewBGMThemeArray_NightHurry[i]	= (char*) "BGM_Mountain_Night_Hurry";
+			DECLARE_BGM_THEME(Mountain,i);
 		}
 		else if (i == 0x0C)	{
-			s_NewBGMThemeArray_Edit[i]			= (char*) "BGM_Magma_Edit";
-			s_NewBGMThemeArray_EditLesson[i]	= (char*) "BGM_Magma_Edit_Lesson";
-			s_NewBGMThemeArray_Day[i]			= (char*) "BGM_Magma_Day";
-			s_NewBGMThemeArray_DayHurry[i]		= (char*) "BGM_Magma_Day_Hurry";
-			s_NewBGMThemeArray_Night[i]			= (char*) "BGM_Magma_Night";
-			s_NewBGMThemeArray_NightHurry[i]	= (char*) "BGM_Magma_Night_Hurry";
+			DECLARE_BGM_THEME(Magma,i);
 		}
 		else if (i == 0x0D)	{
-			s_NewBGMThemeArray_Edit[i]			= (char*) "BGM_Tower_Edit";
-			s_NewBGMThemeArray_EditLesson[i]	= (char*) "BGM_Tower_Edit_Lesson";
-			s_NewBGMThemeArray_Day[i]			= (char*) "BGM_Tower_Day";
-			s_NewBGMThemeArray_DayHurry[i]		= (char*) "BGM_Tower_Day_Hurry";
-			s_NewBGMThemeArray_Night[i]			= (char*) "BGM_Tower_Night";
-			s_NewBGMThemeArray_NightHurry[i]	= (char*) "BGM_Tower_Night_Hurry";
+			DECLARE_BGM_THEME(Tower,i);
 		}
 		else if (i == 0x0E)	{
-			s_NewBGMThemeArray_Edit[i]			= (char*) "BGM_Beach_Edit";
-			s_NewBGMThemeArray_EditLesson[i]	= (char*) "BGM_Beach_Edit_Lesson";
-			s_NewBGMThemeArray_Day[i]			= (char*) "BGM_Beach_Day";
-			s_NewBGMThemeArray_DayHurry[i]		= (char*) "BGM_Beach_Day_Hurry";
-			s_NewBGMThemeArray_Night[i]			= (char*) "BGM_Beach_Night";
-			s_NewBGMThemeArray_NightHurry[i]	= (char*) "BGM_Beach_Night_Hurry";
+			DECLARE_BGM_THEME(Beach,i);
 		}
 		Logging.Log("[patchBGMThemeArrays] %02d: %s", i, s_NewBGMThemeArray_Edit[i]);
 	}
@@ -655,6 +645,8 @@ static EditorObjectID* cModded3DRingTable[] {
 };
 */
 
+#pragma region PaletteRingsPatch
+
 // -- Modded rings --
 static const EditorObjectID cModdedTerrain1PartsTable[] {
     EditorObjectID_Ground,
@@ -699,11 +691,11 @@ static const EditorObjectID cModdedGizmos4PartsTable[] {
 static EditorObjectID currentPart;
 
 HOOK_DEFINE_TRAMPOLINE(patchExtraItemsIn2DRings) {
-    static EditorObjectID* Callback(int32 ringEntry, u32 ringPartSlot) {
+    static EditorObjectID* Callback(EditRing2DPage ringEntry, u32 ringPartSlot) {
         // Also, ensure to patch the size limit in the smm2 executable by making additional extraItems_ CodePatchers.
         // To add more entries, just add another case to this switch-case and add another modded parts table, just as above.
         switch (ringEntry) {
-            case 0: {
+            case EditRing2DPage_Terrain1: {
                 if (ringPartSlot > ARRAY_LENGTH(cModdedTerrain1PartsTable)) {
                     currentPart = cModdedTerrain1PartsTable[0];
                 } else {
@@ -711,7 +703,7 @@ HOOK_DEFINE_TRAMPOLINE(patchExtraItemsIn2DRings) {
                 }
                 return &currentPart;
             }
-            case 10: {
+            case EditRing2DPage_Gizmos3: {
                if (ringPartSlot > ARRAY_LENGTH(cModdedGizmos3PartsTable)) {
                     currentPart = cModdedGizmos3PartsTable[0];
                 } else {
@@ -719,7 +711,7 @@ HOOK_DEFINE_TRAMPOLINE(patchExtraItemsIn2DRings) {
                 }
                 return &currentPart;
             }
-            case 11: {
+            case EditRing2DPage_Gizmos4: {
               if (ringPartSlot > ARRAY_LENGTH(cModdedGizmos4PartsTable)) {
                     currentPart = cModdedGizmos4PartsTable[0];
                 } else {
@@ -733,6 +725,18 @@ HOOK_DEFINE_TRAMPOLINE(patchExtraItemsIn2DRings) {
         }
     }
 };
+
+
+void patchPaletteRingSize() {
+	exl::patch::CodePatcher codePatcher(0x23D85E4);
+	codePatcher.Write<uint32>(ARRAY_LENGTH(cModdedTerrain1PartsTable));
+	codePatcher.Seek(0x23D860C);
+	codePatcher.Write<uint32>(ARRAY_LENGTH(cModdedGizmos3PartsTable));
+	codePatcher.Seek(0x23D8610);
+	codePatcher.Write<uint32>(ARRAY_LENGTH(cModdedGizmos4PartsTable));
+}
+
+#pragma endregion
 
 HOOK_DEFINE_TRAMPOLINE(IndexTrampolineHook) {
 	static void Callback(void *x0) {
@@ -801,12 +805,7 @@ extern "C" void exl_main(void *x0, void *x1) {
 
 	// Ring patch
 	patchExtraItemsIn2DRings::InstallAtOffset(0x1922B20);
-	codePatcher.Seek(0x23D85E4);
-	codePatcher.Write<uint32>(ARRAY_LENGTH(cModdedTerrain1PartsTable));
-	codePatcher.Seek(0x23D860C);
-	codePatcher.Write<uint32>(ARRAY_LENGTH(cModdedGizmos3PartsTable));
-	codePatcher.Seek(0x23D8610);
-	codePatcher.Write<uint32>(ARRAY_LENGTH(cModdedGizmos4PartsTable));
+	patchPaletteRingSize();
 
 	// Stone Fix?
 	IndexTrampolineHook::InstallAtOffset(0x16AAC20);

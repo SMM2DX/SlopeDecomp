@@ -2100,4 +2100,44 @@ enum TilemapCat : uint32 {
 	Bg_HalfCol,		//	Semisolid
 };
 
+enum EditRing2DPage {
+	EditRing2DPage_Terrain1	=	0,
+    EditRing2DPage_Terrain2	=	1,
+    EditRing2DPage_Items1	=	2,
+    EditRing2DPage_Enemies1	=	3,
+    EditRing2DPage_Enemies2	=	4,
+    EditRing2DPage_Enemies3	=	5,
+    EditRing2DPage_Enemies4	=	6,
+    EditRing2DPage_Enemies5	=	7,
+    EditRing2DPage_Gizmos1	=	8,
+    EditRing2DPage_Gizmos2	=	9,
+    EditRing2DPage_Gizmos3	=	10,
+    EditRing2DPage_Gizmos4	=	11,
+};
+
+enum EditRing3DPage {
+	EditRing3DPage_Terrain1	=	0,
+    EditRing3DPage_Terrain2	=	1,
+    EditRing3DPage_Items1	=	2,
+    EditRing3DPage_Items2	=	3,
+    EditRing3DPage_Enemies1	=	4,
+    EditRing3DPage_Enemies2	=	5,
+    EditRing3DPage_Enemies3	=	6,
+    EditRing3DPage_Enemies4	=	7,
+    EditRing3DPage_Gizmos1	=	8,
+    EditRing3DPage_Gizmos2	=	9,
+    EditRing3DPage_Gizmos3	=	10,
+};
+
+enum EditRingSoundPage {
+    EditRingSoundPage_Feelings1		=	0,
+    EditRingSoundPage_Feelings2		=	1,
+    EditRingSoundPage_Stingers1		=	2,
+    EditRingSoundPage_Stingers2		=	3,
+    EditRingSoundPage_Reactions1	=	4,
+    EditRingSoundPage_Animations1	=	5,
+    EditRingSoundPage_Music1		=	6,
+    EditRingSoundPage_Music2		=	7,
+};
+
 #endif	//	CUSTOMENUMS_HPP
