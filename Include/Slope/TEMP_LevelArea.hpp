@@ -4,6 +4,8 @@
 
 #include <Slope/CustomEnums.hpp>
 
+//* Should be exhaustive
+//* Please dont delete i spent like 10 hours on this
 namespace slope {
 	// https://github.com/liamadvance/smm2-documentation/blob/master/Course%20Format.md
 
@@ -67,8 +69,8 @@ namespace slope {
 	};
 
 	enum AreaFlag : uint32 {
-		AreaFlag_VerticalScrollDown	= 1 << 0,	// If set, then autoscroll in vertical level will go down
-		AreaFlag_Night				= 1 << 1,	// Night time :)
+		AreaFlag_VerticalScrollDown	=	 1 << 0,	// If set, then autoscroll in vertical level will go down
+		AreaFlag_Night				=	 1 << 1,	// Night time :)
 	};
 
 	struct CourseAreaObjects {
@@ -96,22 +98,22 @@ namespace slope {
 	static_assert(sizeof(CourseAreaSoundEffects) == 0x4,"CourseAreaSoundEffects size mismatch");
 	
 	enum SnakeBlockNodeDirection : uint16 {
-		SnakeBlockNodeDirection_Left			=1,
-		SnakeBlockNodeDirection_Right			=2,
-		SnakeBlockNodeDirection_Down			=3,
-		SnakeBlockNodeDirection_Up				=4,
-		SnakeBlockNodeDirection_Left_to_Down	=5,
-		SnakeBlockNodeDirection_Down_to_Left	=6,
-		SnakeBlockNodeDirection_Left_to_Up		=7,
-		SnakeBlockNodeDirection_Up_to_Left		=8,
-		SnakeBlockNodeDirection_Right_to_Down	=9,
-		SnakeBlockNodeDirection_Down_to_Right	=10,
-		SnakeBlockNodeDirection_Right_to_Up		=11,
-		SnakeBlockNodeDirection_Up_to_Right		=12,
-		SnakeBlockNodeDirection_Right_to_End	=13,
-		SnakeBlockNodeDirection_Left_to_End		=14,
-		SnakeBlockNodeDirection_Up_to_End		=15,
-		SnakeBlockNodeDirection_Down_to_End		=16,
+		SnakeBlockNodeDirection_Left			=	1,
+		SnakeBlockNodeDirection_Right			=	2,
+		SnakeBlockNodeDirection_Down			=	3,
+		SnakeBlockNodeDirection_Up				=	4,
+		SnakeBlockNodeDirection_Left_to_Down	=	5,
+		SnakeBlockNodeDirection_Down_to_Left	=	6,
+		SnakeBlockNodeDirection_Left_to_Up		=	7,
+		SnakeBlockNodeDirection_Up_to_Left		=	8,
+		SnakeBlockNodeDirection_Right_to_Down	=	9,
+		SnakeBlockNodeDirection_Down_to_Right	=	10,
+		SnakeBlockNodeDirection_Right_to_Up		=	11,
+		SnakeBlockNodeDirection_Up_to_Right		=	12,
+		SnakeBlockNodeDirection_Right_to_End	=	13,
+		SnakeBlockNodeDirection_Left_to_End		=	14,
+		SnakeBlockNodeDirection_Up_to_End		=	15,
+		SnakeBlockNodeDirection_Down_to_End		=	16,
 	};
 
 	struct SnakeBlockNode {
@@ -403,6 +405,11 @@ namespace slope {
 		CourseAreaData sub;
 	};
 
+	enum SceneMode : uint32 {
+		SceneMode_Main	=	0,
+		SceneMode_Sub	=	1,
+	};
+
 	struct CourseHeader {
 		int8						startYPos;
 		int8						goalYPos;
@@ -444,4 +451,5 @@ namespace slope {
 		virtual void getCourseAreaData();
 		CourseAreaData* courseAreaData;
 	};
-}
+
+}// namespace slope

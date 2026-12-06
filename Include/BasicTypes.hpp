@@ -19,12 +19,22 @@ using char32	= char32_t;
 using char16	= char16_t;
 using char8		= char;
 
+// Also known as STRINGIFY
+#define MAKESTRING(A) #A
+
 #define ARRAY_LENGTH(ARRAY)																		\
 	sizeof(ARRAY) / sizeof(ARRAY[0])
 
 #define DEFINE_TARGET_FUNCTION(NAME, OFFSET, RETURN, ...)										\
 	using NAME##_t = RETURN (__VA_ARGS__);														\
 	NAME##_t *NAME = reinterpret_cast<NAME##_t*>(exl::util::modules::GetTargetOffset(OFFSET));
+
+#define DEFINE_TARGET_VARIABLE(NAME, OFFSET, TYPE)												\
+	using NAME##_t = TYPE;																		\
+	NAME##_t *NAME = reinterpret_cast<NAME##_t*>(exl::util::modules::GetTargetOffset(OFFSET));
+
+#define SIZE_ASSERT(OBJECT, SIZE)																\
+	static_assert(sizeof(OBJECT) == SIZE, MAKESTRING(OBJECT size mismatch))
 
 //static_assert(sizeof(int128)  == 8, "int128 is not 128-bit");
 static_assert(sizeof(int64)   == 8, "int64 is not 64-bit");

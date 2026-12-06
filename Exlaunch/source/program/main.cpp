@@ -727,7 +727,6 @@ HOOK_DEFINE_TRAMPOLINE(patchExtraItemsIn2DRings) {
     }
 };
 
-
 void patchPaletteRingSize() {
 	exl::patch::CodePatcher codePatcher(0x23D85E4);
 	codePatcher.Write<uint32>(ARRAY_LENGTH(cModdedTerrain1PartsTable));
