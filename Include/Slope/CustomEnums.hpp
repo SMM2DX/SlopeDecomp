@@ -62,6 +62,23 @@ enum SceneSet : uint32 {
 	SceneSet_COUNT									=	0xA,
 };
 
+/**
+ * @brief 8 bit version of SceneSet enum
+ */
+enum SceneSet8 : uint32 {
+	SceneSet8_Plain									=	0x0,
+	SceneSet8_Underground							=	0x1,
+	SceneSet8_Castle								=	0x2,
+	SceneSet8_Airship								=	0x3,
+	SceneSet8_Water									=	0x4,
+	SceneSet8_HauntedHouse							=	0x5,
+	SceneSet8_Snow									=	0x6,
+	SceneSet8_Desert								=	0x7,
+	SceneSet8_Athletic								=	0x8,
+	SceneSet8_Woods									=	0x9,
+	SceneSet8_COUNT									=	0xA,
+};
+
 enum SceneButtonIndex : uint32 {
 	ButtonIndexScene_Plain							=	0x0,
 	ButtonIndexScene_Underground					=	0x1,
@@ -183,7 +200,7 @@ enum ButtonIndex : uint32 {
 	ButtonIndex_MAX									=	0x68,
 };
 
-enum TilemapIndex : uint32 {						//	Not Exhaustive.
+enum TilemapIndex : uint16 {						//	Not Exhaustive.
 	TilemapIndex_Empty								=	0x000,
 	TilemapIndex_Block								=	0x001,
 	TilemapIndex_QuestionBlock						=	0x002,
@@ -990,6 +1007,129 @@ enum SoundEffectID : uint32 {
 	SoundEffectID_Woozy,							//	???
 };
 
+enum SpriteSoundEffectID : uint16 {
+	SpriteSoundEffectID_Shock,				//	Shock
+	SpriteSoundEffectID_Clatter,			//	Clatter
+	SpriteSoundEffectID_Kick,				//	Kick
+	SpriteSoundEffectID_Applause,			//	Applause
+	SpriteSoundEffectID_Glory,				//	Glory
+	SpriteSoundEffectID_Punch,				//	Punch
+	SpriteSoundEffectID_Laughter,			//	Laughter
+	SpriteSoundEffectID_Baby,				//	Baby
+	SpriteSoundEffectID_Ding,				//	DingDong
+	SpriteSoundEffectID_Boss,				//	Boss Music
+	SpriteSoundEffectID_Heartbeat,			//	Heartbeat
+	SpriteSoundEffectID_Scream,				//	Scream
+	SpriteSoundEffectID_Drama,				//	Drama
+	SpriteSoundEffectID_Jump,				//	Jump
+	SpriteSoundEffectID_Cheer,				//	Cheer
+	SpriteSoundEffectID_Doom,				//	Doom
+	SpriteSoundEffectID_Fireworks,			//	Fireworks
+	SpriteSoundEffectID_Honk,				//	HonkHonk
+	SpriteSoundEffectID_Bzzzt,				//	Bzzzt
+	SpriteSoundEffectID_Bonus,				//	Bonus Music
+	SpriteSoundEffectID_Silence,			//	Silence
+	SpriteSoundEffectID_BrokenScat,			//	Scat but with no visuals
+	SpriteSoundEffectID_Dizzy,				//	The dizzy sound from smm1 applied to smb1 ground theme
+	SpriteSoundEffectID_Cracker,			//	Party Popper
+	SpriteSoundEffectID_Boo,				//	Booo
+	SpriteSoundEffectID_LoudLaughter,		//	Guffaw
+	SpriteSoundEffectID_Incident,			//	NearMiss
+	SpriteSoundEffectID_Unknown3,			//	?????
+	SpriteSoundEffectID_Unknown4,			//	?????
+	SpriteSoundEffectID_Whoopee,			//	Oink
+	SpriteSoundEffectID_Focus,				//	Kuh-Thunk
+	SpriteSoundEffectID_Glitch,				//	Beep
+	SpriteSoundEffectID_Uproar,				//	Ninja Attack
+	SpriteSoundEffectID_Unknown5,			//	?????
+	SpriteSoundEffectID_Unknown6,			//	?????
+	SpriteSoundEffectID_Discord,			//	Zap
+	SpriteSoundEffectID_Halo,				//	Flash
+	SpriteSoundEffectID_Admiration,			//	Yeah
+	SpriteSoundEffectID_Anguish,			//	Aww
+	SpriteSoundEffectID_Unknown7,			//	?????
+	SpriteSoundEffectID_Unknown8,			//	?????
+	SpriteSoundEffectID_Audience,			//	Audience
+	SpriteSoundEffectID_Scat,				//	Scatting
+	SpriteSoundEffectID_Firecracker,		//	Spark
+	SpriteSoundEffectID_Ohayasi,			//	Traditional
+	SpriteSoundEffectID_ElectricGuitar,		//	ElectricGuitar
+	SpriteSoundEffectID_Filter,				//	Twisty Turny
+	SpriteSoundEffectID_Woozy,				//	Woozy
+	SpriteSoundEffectID_LastBoss,			//	FinalBoss
+	SpriteSoundEffectID_Calm,				//	Peaceful
+	SpriteSoundEffectID_Unrest,				//	Horror
+	SpriteSoundEffectID_Mario00,			//	Super Mario Galaxy
+	SpriteSoundEffectID_Mario01,			//	Super Mario 64
+	SpriteSoundEffectID_Mario02,			//	Super Mario Sunshine
+	SpriteSoundEffectID_Mario03,			//	Super Mario Kart
+	SpriteSoundEffectID_Unknown9,			//	?????
+	SpriteSoundEffectID_None				= 0xFFFF,
+};
+
+/**
+ * @brief 8 bit version of SpriteSoundEffectID enum
+ */
+enum SpriteSoundEffectID8 : uint8 {
+	SpriteSoundEffectID8_Shock,				//	Shock
+	SpriteSoundEffectID8_Clatter,			//	Clatter
+	SpriteSoundEffectID8_Kick,				//	Kick
+	SpriteSoundEffectID8_Applause,			//	Applause
+	SpriteSoundEffectID8_Glory,				//	Glory
+	SpriteSoundEffectID8_Punch,				//	Punch
+	SpriteSoundEffectID8_Laughter,			//	Laughter
+	SpriteSoundEffectID8_Baby,				//	Baby
+	SpriteSoundEffectID8_Ding,				//	DingDong
+	SpriteSoundEffectID8_Boss,				//	Boss Music
+	SpriteSoundEffectID8_Heartbeat,			//	Heartbeat
+	SpriteSoundEffectID8_Scream,			//	Scream
+	SpriteSoundEffectID8_Drama,				//	Drama
+	SpriteSoundEffectID8_Jump,				//	Jump
+	SpriteSoundEffectID8_Cheer,				//	Cheer
+	SpriteSoundEffectID8_Doom,				//	Doom
+	SpriteSoundEffectID8_Fireworks,			//	Fireworks
+	SpriteSoundEffectID8_Honk,				//	HonkHonk
+	SpriteSoundEffectID8_Bzzzt,				//	Bzzzt
+	SpriteSoundEffectID8_Bonus,				//	Bonus Music
+	SpriteSoundEffectID8_Silence,			//	Silence
+	SpriteSoundEffectID8_BrokenScat,		//	Scat but with no visuals
+	SpriteSoundEffectID8_Dizzy,				//	The dizzy sound from smm1 applied to smb1 ground theme
+	SpriteSoundEffectID8_Cracker,			//	Party Popper
+	SpriteSoundEffectID8_Boo,				//	Booo
+	SpriteSoundEffectID8_LoudLaughter,		//	Guffaw
+	SpriteSoundEffectID8_Incident,			//	NearMiss
+	SpriteSoundEffectID8_Unknown3,			//	?????
+	SpriteSoundEffectID8_Unknown4,			//	?????
+	SpriteSoundEffectID8_Whoopee,			//	Oink
+	SpriteSoundEffectID8_Focus,				//	Kuh-Thunk
+	SpriteSoundEffectID8_Glitch,			//	Beep
+	SpriteSoundEffectID8_Uproar,			//	Ninja Attack
+	SpriteSoundEffectID8_Unknown5,			//	?????
+	SpriteSoundEffectID8_Unknown6,			//	?????
+	SpriteSoundEffectID8_Discord,			//	Zap
+	SpriteSoundEffectID8_Halo,				//	Flash
+	SpriteSoundEffectID8_Admiration,		//	Yeah
+	SpriteSoundEffectID8_Anguish,			//	Aww
+	SpriteSoundEffectID8_Unknown7,			//	?????
+	SpriteSoundEffectID8_Unknown8,			//	?????
+	SpriteSoundEffectID8_Audience,			//	Audience
+	SpriteSoundEffectID8_Scat,				//	Scatting
+	SpriteSoundEffectID8_Firecracker,		//	Spark
+	SpriteSoundEffectID8_Ohayasi,			//	Traditional
+	SpriteSoundEffectID8_ElectricGuitar,	//	ElectricGuitar
+	SpriteSoundEffectID8_Filter,			//	Twisty Turny
+	SpriteSoundEffectID8_Woozy,				//	Woozy
+	SpriteSoundEffectID8_LastBoss,			//	FinalBoss
+	SpriteSoundEffectID8_Calm,				//	Peaceful
+	SpriteSoundEffectID8_Unrest,			//	Horror
+	SpriteSoundEffectID8_Mario00,			//	Super Mario Galaxy
+	SpriteSoundEffectID8_Mario01,			//	Super Mario 64
+	SpriteSoundEffectID8_Mario02,			//	Super Mario Sunshine
+	SpriteSoundEffectID8_Mario03,			//	Super Mario Kart
+	SpriteSoundEffectID8_Unknown9,			//	?????
+	SpriteSoundEffectID8_None				= 0xFF,
+};
+
 enum PowerUpID : uint32 {
 	PowerUpID_DekaKinoko,							//	Big Mushroom
 	PowerUpID_SuperKonoha,							//	Super Leaf
@@ -1003,7 +1143,7 @@ enum PowerUpID : uint32 {
 	PowerUpID_BoomerangFlower,						//	Boomerang Flower
 };
 
-enum SpriteObjectID : uint32 {
+enum SpriteObjectID : uint16 {
 	SpriteObjectID_Goomba,				//	Goomba
 	SpriteObjectID_Koopa,				//	Koopa
 	SpriteObjectID_Piranha,				//	Piranha Plant
@@ -1137,6 +1277,7 @@ enum SpriteObjectID : uint32 {
 	SpriteObjectID_BulletBillMask,		//	Bullet-Bill Headdress
 	SpriteObjectID_RedPOWBox,			//	Red POW Block	(?)
 	SpriteObjectID_ONOFFTrampoline,		//	On/Off Trampoline
+	SpriteObjectID_None	= 0xFFFF,
 };
 
 enum EditActorProfile : uint32 {
