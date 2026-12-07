@@ -1,5 +1,7 @@
-#include "types.h"
 #include "lib.hpp"
+
+#include <BasicTypes.hpp>
+#include <Slope/CustomEnums.hpp> // Maybe BasicTypes.hpp should include CustomEnums ?
 
 #include <sead/seadSafeString.hpp>
 #include <sead/seadPtrArray.hpp>
@@ -12,8 +14,6 @@
 #include <UISys/ButtonActionCallbackArg.hpp>
 #include <UISys/SequenceBase.hpp>
 
-
-#include <Slope/CustomEnums.hpp>
 #include <Slope/UIEditMainPage.hpp>
 #include <Slope/UIEditLeftMenuSeq.hpp>
 #include <Slope/TEMP_BgmHandler.hpp>
@@ -425,7 +425,7 @@ void DisgustingTextSetterPatch() {
 	//	B.LO	#0x18D38D8
 	codePatcher.Seek(0x18D3CA8);
 	// \x83\xe1\xff\x54
-	codePatcher.Write(0x54FFE183); // exlaunch usess bytes in reverse order?
+	codePatcher.Write(0x54FFE183); // exlaunch uses bytes in reverse order?
 	//	B		#0x18D3D64
 	codePatcher.Seek(0x18D3CAC);
 	// \x2e\x00\x00\x14
@@ -791,24 +791,107 @@ extern "C" void exl_main(void *x0, void *x1) {
 	DisgustingTextSetterHook::InstallAtOffset(0x18D3CA0);
 	DisgustingTextSetterPatch();
 
-	//DebugHook::InstallAtOffset(0x17A5990);
-
-	codePatcher.Seek(0x00DA0B00);	// Remap Theme Indexes
-	codePatcher.Write(0x5280004A);
-	codePatcher.Seek(0x00DA0B04);
-	codePatcher.Write(0x1B0A2502);
-
-	codePatcher.Seek(0x00DA1D58);
-	codePatcher.Write(0x5280004A);
-	codePatcher.Seek(0x00DA1D5C);
-	codePatcher.Write(0x1B0A2502);
-
 	// Ring patch
 	patchExtraItemsIn2DRings::InstallAtOffset(0x1922B20);
 	patchPaletteRingSize();
 
 	// Stone Fix?
 	IndexTrampolineHook::InstallAtOffset(0x16AAC20);
+
+	//DebugHook::InstallAtOffset(0x17A5990);
+
+	#pragma region Remap Theme Indexes
+	//	Lp::Utl::ByamlIter::tryGetStringByKey
+	codePatcher.Seek(0x00DA0B00);
+	codePatcher.Write(0x5280004A);	//	MOV 	W10, #2
+	codePatcher.Seek(0x00DA0B04);
+	codePatcher.Write(0x1B0A2502);	//	MADD	W2, W8, W10, W9
+
+	//	Lp::Utl::ByamlIter::tryGetFloatByKey
+	codePatcher.Seek(0x00DA1D58);
+	codePatcher.Write(0x5280004A);	//	MOV 	W10, #2
+	codePatcher.Seek(0x00DA1D5C);
+	codePatcher.Write(0x1B0A2502);	//	MADD	W2, W8, W10, W9
+	#pragma endregion
+
+	#pragma region Skip Intro Cutscene
+	//	Lp::Utl::StateMachine::changeState from State::cIdle to State::cDisp, rather than State::cAppear, for Boot::UIBootSceneSeq
+	codePatcher.Seek(0x017E432C);
+	codePatcher.Write(0x52800081);	//	MOV 	W1, #4
+	#pragma endregion
+
+	#pragma region Preserve Levels Between Styles
+	codePatcher.Seek(0x01037C70);
+	codePatcher.Write(0xAA1F03E0);	//	MOV 	X0, XZR
+	codePatcher.Seek(0x01037C74);
+	codePatcher.Write(0xD65F03C0);	//	RET
+	#pragma endregion
+
+	#pragma region Corruption Bypass
+	codePatcher.Seek(0x00FCAB10);
+	codePatcher.Write(0x2A1F03E0);	//	MOV 	W0, WZR
+	codePatcher.Seek(0x00FCAB14);
+	codePatcher.Write(0xD65F03C0);	//	RET
+	#pragma endregion
+
+	#pragma region Everything Uses Clear Pipes
+	// codePatcher.Seek(0x0128DFA0);
+	// codePatcher.Write(0x52800020);
+	// codePatcher.Seek(0x0128DFA4);
+	// codePatcher.Write(0xD65F03C0);
+	#pragma endregion
+
+	#pragma region No Vertical Scroll (Short Level)
+	// codePatcher.Seek(0x0179A638);
+	// codePatcher.Write(0xD0005BF7);
+	// codePatcher.Seek(0x0179A640);
+	// codePatcher.Write(0xBD4A7EE1);
+	#pragma endregion
+
+	#pragma region Semisolid Size Limit patch
+	// codePatcher.Seek(0x00ED7618);
+	// codePatcher.Write(0xF940852B);	//	LDR 	W11, [W9, #0x108]
+	// codePatcher.Seek(0x00ED7624);
+	// codePatcher.Write(0xF940016B);	//	LDR 	W11, [W11]
+	// codePatcher.Seek(0x00ED7638);
+	// codePatcher.Write(0xD2A86E08);	//	MOV 	W8, #0x43700000
+	// codePatcher.Seek(0x00ED763C);
+	// codePatcher.Write(0xF2E86508);	//	MOVK	W8, #0x4328, LSL #48
+	#pragma endregion
+
+	#pragma region Timer Limit patch
+	// codePatcher.Seek(0x016AB754);
+	// codePatcher.Write(0x529F8308);	//	MOV 	W8, #0xFC18
+	// codePatcher.Seek(0x016AB758);
+	// codePatcher.Write(0x72A07CE8);	//	MOVK	W8, #0x3E7, LSL #16
+	// codePatcher.Seek(0x016AB798);
+	// codePatcher.Write(0x2A1F03E9);	//	MOV 	W9, WZR
+
+	// codePatcher.Seek(0x016D3F60);
+	// codePatcher.Write(0x529F830A);	//	MOV 	W10, #0xFC18
+	// codePatcher.Seek(0x016D3F64);
+	// codePatcher.Write(0x72A07CEA);	//	MOVK	W10, #0x3E7, LSL #16
+	// codePatcher.Seek(0x016D3F70);
+	// codePatcher.Write(0x2A1F03EA);	//	MOV 	W10, WZR
+
+	//	Timer in Editor
+	// codePatcher.Seek(0x0190F31C);	//	Minimum Value
+	// codePatcher.Write(0xD2800008);	//	MOVZ	X8, #0x0000
+	// codePatcher.Seek(0x0190F320);	//	Maximum Value
+	// codePatcher.Write(0xF2DFFFE8);	//	MOVK	X8, #0xFFFF, LSL #32
+	
+	//	Large inc/dec
+	// codePatcher.Seek(0x019204CC);
+	// codePatcher.Write(0x52800C88);	//	MOV 	W8, #0x64
+	// codePatcher.Seek(0x01920584);
+	// codePatcher.Write(0x52800C88);	//	MOV 	W8, #0x64
+
+	//	Small inc/dec
+	// codePatcher.Seek(0x019206C8);
+	// codePatcher.Write(0x52800028);	//	MOV 	W8, #0x01
+	// codePatcher.Seek(0x019206D4);
+	// codePatcher.Write(0x52800028);	//	MOV 	W8, #0x01
+	#pragma endregion
 }
 
 extern "C" NORETURN void exl_exception_entry() {
