@@ -1,0 +1,45 @@
+BlurMat
+=======
+  Textures:
+    - MorphItemRockBlur02
+
+  Ambient Colors:
+    - 100, 100, 100, 195
+
+  Constant Colors:
+    - 246, 246, 246, 255
+
+  Material Colors:
+    - 255, 255, 255, 0
+    - 255, 255, 255, 0
+
+  Color Registers:
+    - 245, 245, 245, -33
+
+  Steps:
+    1: RGB = (lerp from (245, 245, 245) to (246, 246, 246) using (tex #1 RGB))
+         A = ((tex #1 A) * (vertex A)), then add -33
+
+
+
+BlurMat2
+========
+  Textures:
+    - MorphItemRockBlur01
+
+  Ambient Colors:
+    - 100, 100, 100, 195
+
+  Constant Colors:
+    - 255, 255, 254, 255
+
+  Material Colors:
+    - 255, 255, 255, 12
+    - 255, 255, 255, 12
+
+  Color Registers:
+    - 228, 228, 228, -10
+
+  Steps:
+    1: RGB = (lerp from (228, 228, 228) to (255, 255, 254) using (tex #1 RGB))
+         A = ((vertex A) * (tex #1 A)), then add -10

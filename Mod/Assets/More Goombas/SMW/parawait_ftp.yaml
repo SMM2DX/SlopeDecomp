@@ -1,0 +1,18 @@
+Name: parawait_ftp
+Path: 
+Loop: true
+FrameCount: 80
+MaterialAnimConfigs:
+  - Name: MW_body
+    TexturePatternInfos:
+      - Name: _a0
+        IsConstant: false
+        ConstantValue: null
+        CurveData:
+          KeyFrames:
+            0: para.0
+            10: para.1
+            30: para.0
+            50: para.2
+            70: para.0
+    ParamInfos: []

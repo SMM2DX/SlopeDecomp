@@ -1,0 +1,6 @@
+Game: Super Mario Odyssey
+Subject: Mario (Swimwear)
+Copyright: Nintendo
+Model Rippers: Random Talking Bush and SciresM
+Hosting Permissions: The Models Resource
+Notes: The Cap-Throw model had a strange polygon glitch which I've fixed up.

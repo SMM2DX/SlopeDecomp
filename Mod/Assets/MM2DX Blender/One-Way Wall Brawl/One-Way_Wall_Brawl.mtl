@@ -1,0 +1,13 @@
+newmtl Mark
+Kd 0.800000 0.800000 0.800000
+illum 1
+map_Kd OneWayWallArrow.png
+map_d OneWayWallArrow.png
+
+newmtl Wall
+Kd 0.800000 0.800000 0.800000
+Ks 1.000000 1.000000 1.000000
+illum 2
+Ns 50.781250
+map_Kd OneWayWallMain.png
+map_Ks OneWayWallMain_spc.png

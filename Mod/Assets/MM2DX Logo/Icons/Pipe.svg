@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 23.0.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 500 500" style="enable-background:new 0 0 500 500;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#FACD00;}
+	.st1{fill:#D47800;}
+</style>
+<g id="Background">
+	<rect class="st0" width="500" height="500"/>
+</g>
+<g id="Pipe">
+	<g>
+		<path class="st1" d="M176.97,378.04V213.01h25.02v165.03H176.97 M247.88,378.04V213.01h75.15v165.03H247.88 M121.96,197.84v-75.88
+			h39.84v75.88H121.96 M207.68,197.84v-75.88h170.36v75.88H207.68 M385.63,106.79H114.37c-4.19,0-7.59,3.4-7.59,7.59v91.05
+			c0,4.19,3.4,7.59,7.59,7.59h47.42v172.62c0,4.19,3.4,7.59,7.59,7.59h161.23c4.19,0,7.59-3.4,7.59-7.59V213.01h47.42
+			c4.19,0,7.59-3.4,7.59-7.59v-91.05C393.21,110.18,389.82,106.79,385.63,106.79"/>
+	</g>
+</g>
+</svg>

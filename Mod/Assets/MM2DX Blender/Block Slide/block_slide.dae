@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset />
+  <library_images>
+    <image id="block_slide.0">
+      <init_from>block_slide.0.png</init_from>
+    </image>
+    <image id="block_slide.1">
+      <init_from>block_slide.1.png</init_from>
+    </image>
+    <image id="lm_01mo">
+      <init_from>lm_01mo.png</init_from>
+    </image>
+    <image id="lm_02mo">
+      <init_from>lm_02mo.png</init_from>
+    </image>
+  </library_images>
+  <library_materials>
+    <material id="mat_block_slide">
+      <instance_effect url="#Effect_mat_block_slide" />
+    </material>
+  </library_materials>
+  <library_effects>
+    <effect id="Effect_mat_block_slide">
+      <profile_COMMON>
+        <newparam sid="surface_mat_block_slide-diffuse">
+          <surface type="2D">
+            <init_from>block_slide.0</init_from>
+            <format>A8R8G8B8</format>
+          </surface>
+        </newparam>
+        <newparam sid="sampler_mat_block_slide-diffuse">
+          <sampler2D>
+            <source>surface_mat_block_slide-diffuse</source>
+            <wrap_s>MIRROR</wrap_s>
+            <wrap_t>MIRROR</wrap_t>
+          </sampler2D>
+        </newparam>
+        <technique sid="common">
+          <phong>
+            <diffuse>
+              <texture texture="sampler_mat_block_slide-diffuse" texcoord="CHANNEL0" />
+            </diffuse>
+            <emission>
+              <color sid="emission">0 0 0 1</color>
+            </emission>
+            <specular>
+              <color sid="specular">0 0 0 1</color>
+            </specular>
+          </phong>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_geometries>
+    <geometry id="polygon0-mesh" name="polygon0">
+      <mesh>
+        <source id="polygon0-position">
+          <float_array id="polygon0-position-array" count="165">-4.59375 1.914063 4.097656 4.59375 1.914063 4.097656 -4.59375 3.828125 4.097656 -4.59375 0 4.097656 4.59375 0 4.097656 4.59375 3.828125 4.097656 -4.59375 -1.914063 4.097656 4.59375 -1.914063 4.097656 -4.59375 -3.828125 4.097656 4.59375 -3.828125 4.097656 -4.132813 4.132813 4 -4.132813 -4.132813 4 0 0 4 4.132813 4.132813 4 4.132813 -4.132813 4 7.351563 -7.351563 0 5.789063 -5.789063 4 6 -8 0 8 -6 0 4.5 -6 4 4.722656 -6.296875 4 5.511719 -5.511719 4 6.296875 -4.722656 4 -6 -8 0 6.296875 4.722656 4 8 6 0 -4.722656 -6.296875 4 4.132813 -4.132813 4 -4.132813 -4.132813 4 -4.5 -6 4 6 -4.5 4 6 4.5 4 -5.789063 -5.789063 4 -7.351563 -7.351563 0 5.789063 5.789063 4 7.351563 7.351563 0 4.132813 4.132813 4 -5.511719 -5.511719 4 -6 -4.5 4 -4.132813 4.132813 4 5.511719 5.511719 4 -6.296875 -4.722656 4 -8 -6 0 6 8 0 4.5 6 4 4.722656 6.296875 4 -6 4.5 4 -4.5 6 4 -5.511719 5.511719 4 -6.296875 4.722656 4 -8 6 0 -6 8 0 -4.722656 6.296875 4 -5.789063 5.789063 4 -7.351563 7.351563 0</float_array>
+          <technique_common>
+            <accessor source="#polygon0-position-array" count="55" stride="3">
+              <param name="X" type="float" />
+              <param name="Y" type="float" />
+              <param name="Z" type="float" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="polygon0-normal">
+          <float_array id="polygon0-normal-array" count="165">0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0.6183953 -0.6183953 0.483366 0.369863 -0.4696673 0.8023483 0.260274 -0.8551859 0.4461839 0.8786693 -0.1956947 0.4363992 0 0 1 0.1135029 -0.5127202 0.851272 0 0 1 0.5127202 -0.1135029 0.851272 -0.260274 -0.8551859 0.4461839 0.5127202 0.1135029 0.851272 0.8551859 0.260274 0.4461839 -0.1135029 -0.5127202 0.851272 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 -0.369863 -0.4696673 0.8023483 -0.6183953 -0.6183953 0.483366 0.4696673 0.369863 0.8023483 0.6183953 0.6183953 0.483366 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 -0.5127202 -0.1135029 0.851272 -0.8786693 -0.1956947 0.4363992 0.1956947 0.8786693 0.4363992 0 0 1 0.1135029 0.5127202 0.851272 0 0 1 0 0 1 0 0 1 -0.5127202 0.1135029 0.851272 -0.8786693 0.1956947 0.4363992 -0.260274 0.8551859 0.4461839 -0.1135029 0.5127202 0.851272 -0.369863 0.4696673 0.8023483 -0.6183953 0.6183953 0.483366</float_array>
+          <technique_common>
+            <accessor source="#polygon0-normal-array" count="55" stride="3">
+              <param name="X" type="float" />
+              <param name="Y" type="float" />
+              <param name="Z" type="float" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="polygon0-texcoord">
+          <float_array id="polygon0-texcoord-array" count="110">0.184222 0.631574 0.815778 0.631574 0.184222 0.763148 0.184222 0.5 0.815778 0.5 0.815778 0.763148 0.184222 0.368426 0.815778 0.368426 0.184222 0.236852 0.815778 0.236852 0.469043 0.530957 0.469043 0.469043 0.5 0.5 0.530957 0.530957 0.530957 0.469043 0.970618 0.02938199 0.89788 0.10212 0.884075 -0.01210105 1.0121 0.115925 0.809251 0.08766598 0.824713 0.06704903 0.878934 0.121066 0.932951 0.175287 0.115925 -0.01210105 0.932951 0.824713 1.0121 0.884075 0.175287 0.06704903 0.7842 0.2158 0.2158 0.2158 0.190749 0.08766598 0.912334 0.190749 0.912334 0.809251 0.10212 0.10212 0.029382 0.02938199 0.89788 0.89788 0.970618 0.970618 0.7842 0.7842 0.121066 0.121066 0.087666 0.190749 0.2158 0.7842 0.878934 0.878934 0.067049 0.175287 -0.012101 0.115925 0.884075 1.0121 0.809251 0.912334 0.824713 0.932951 0.087666 0.809251 0.190749 0.912334 0.121066 0.878934 0.067049 0.824713 -0.012101 0.884075 0.115925 1.0121 0.175287 0.932951 0.10212 0.89788 0.029382 0.970618</float_array>
+          <technique_common>
+            <accessor source="#polygon0-texcoord-array" count="55" stride="2">
+              <param name="S" type="float" />
+              <param name="T" type="float" />
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="polygon0-vertex">
+          <input semantic="POSITION" source="#polygon0-position" />
+        </vertices>
+        <triangles material="mat_block_slide" count="76">
+          <input semantic="VERTEX" source="#polygon0-vertex" offset="0" />
+          <input semantic="NORMAL" source="#polygon0-normal" offset="1" />
+          <input semantic="TEXCOORD" source="#polygon0-texcoord" offset="2" set="0" />
+          <p>0 0 0 1 1 1 2 2 2 0 0 0 3 3 3 4 4 4 0 0 0 4 4 4 1 1 1 1 1 1 5 5 5 2 2 2 3 3 3 6 6 6 7 7 7 3 3 3 7 7 7 4 4 4 6 6 6 8 8 8 9 9 9 6 6 6 9 9 9 7 7 7 10 10 10 11 11 11 12 12 12 10 10 10 12 12 12 13 13 13 11 11 11 14 14 14 12 12 12 12 12 12 14 14 14 13 13 13 15 15 15 16 16 16 17 17 17 15 15 15 18 18 18 16 16 16 16 16 16 19 19 19 20 20 20 16 16 16 21 21 21 19 19 19 16 16 16 22 22 22 21 21 21 16 16 16 18 18 18 22 22 22 16 16 16 20 20 20 17 17 17 17 17 17 20 20 20 23 23 23 18 18 18 24 24 24 22 22 22 18 18 18 25 25 25 24 24 24 20 20 20 26 26 26 23 23 23 20 20 20 19 19 19 26 26 26 19 19 19 21 21 21 27 27 27 19 19 19 27 27 27 28 28 28 19 19 19 28 28 28 29 29 29 19 19 19 29 29 29 26 26 26 21 21 21 22 22 22 30 30 30 21 21 21 30 30 30 27 27 27 22 22 22 31 31 31 30 30 30 22 22 22 24 24 24 31 31 31 23 23 23 32 32 32 33 33 33 23 23 23 26 26 26 32 32 32 24 24 24 25 25 25 34 34 34 24 24 24 34 34 34 31 31 31 25 25 25 35 35 35 34 34 34 26 26 26 29 29 29 32 32 32 27 27 27 30 30 30 31 31 31 27 27 27 31 31 31 36 36 36 28 28 28 37 37 37 29 29 29 28 28 28 38 38 38 37 37 37 28 28 28 39 39 39 38 38 38 29 29 29 37 37 37 32 32 32 31 31 31 40 40 40 36 36 36 31 31 31 34 34 34 40 40 40 32 32 32 41 41 41 33 33 33 32 32 32 37 37 37 38 38 38 32 32 32 38 38 38 41 41 41 33 33 33 41 41 41 42 42 42 35 35 35 43 43 43 34 34 34 34 34 34 44 44 44 40 40 40 34 34 34 45 45 45 44 44 44 34 34 34 43 43 43 45 45 45 36 36 36 44 44 44 39 39 39 36 36 36 40 40 40 44 44 44 38 38 38 46 46 46 41 41 41 38 38 38 39 39 39 46 46 46 39 39 39 44 44 44 47 47 47 39 39 39 48 48 48 46 46 46 39 39 39 47 47 47 48 48 48 41 41 41 49 49 49 42 42 42 41 41 41 46 46 46 49 49 49 42 42 42 49 49 49 50 50 50 43 43 43 51 51 51 45 45 45 44 44 44 52 52 52 47 47 47 44 44 44 45 45 45 52 52 52 45 45 45 51 51 51 52 52 52 46 46 46 53 53 53 49 49 49 46 46 46 48 48 48 53 53 53 47 47 47 52 52 52 53 53 53 47 47 47 53 53 53 48 48 48 49 49 49 53 53 53 50 50 50 50 50 50 53 53 53 54 54 54 51 51 51 54 54 54 53 53 53 51 51 51 53 53 53 52 52 52 </p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_controllers>
+    <controller id="Armature_polygon0-mesh">
+      <skin source="#polygon0-mesh">
+        <bind_shape_matrix>1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</bind_shape_matrix>
+        <source id="polygon0-mesh-joint">
+          <Name_array id="polygon0-mesh-joint-array" count="3">me0 me1 joint</Name_array>
+          <technique_common>
+            <accessor source="#polygon0-mesh-joint-array" count="3" stride="1">
+              <param name="JOINT" type="name" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="polygon0-mesh-inv_bind_matrix">
+          <float_array id="polygon0-mesh-inv_bind_matrix-array" count="48">6.715443E-07 0 1 -4 0 1 0 -1.914574 -1 0 6.715443E-07 0 0 0 0 1 6.715443E-07 0 1 -4 0 1 0 1.914574 -1 0 6.715443E-07 0 0 0 0 1 6.715443E-07 0 1 0 0 1 0 0 -1 0 6.715443E-07 0 0 0 0 1</float_array>
+          <technique_common>
+            <accessor source="#polygon0-mesh-inv_bind_matrix-array" count="3" stride="16">
+              <param name="TRANSFORM" type="float4x4" />
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="polygon0-mesh-weight">
+          <float_array id="polygon0-mesh-weight-array" count="3">1 0.4980392 0.5019608</float_array>
+          <technique_common>
+            <accessor source="#polygon0-mesh-weight-array" count="3" stride="1">
+              <param name="WEIGHT" type="float" />
+            </accessor>
+          </technique_common>
+        </source>
+        <joints>
+          <input semantic="JOINT" source="#polygon0-mesh-joint" />
+          <input semantic="INV_BIND_MATRIX" source="#polygon0-mesh-inv_bind_matrix" />
+        </joints>
+        <vertex_weights count="55">
+          <input semantic="JOINT" source="#polygon0-mesh-joint" offset="0" />
+          <input semantic="WEIGHT" source="#polygon0-mesh-weight" offset="1" />
+          <vcount>1 1 1 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 </vcount>
+          <v>0 0 0 0 0 0 0 1 1 2 0 1 1 2 0 0 1 0 1 0 1 0 1 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 2 0 </v>
+        </vertex_weights>
+      </skin>
+    </controller>
+  </library_controllers>
+  <library_visual_scenes>
+    <visual_scene id="Scene" name="Scene">
+      <node id="Armature" name="Armature" type="NODE">
+        <matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix>
+        <node id="Armature_joint" name="joint" sid="joint" type="JOINT">
+          <matrix sid="transform">6.715443E-07 0 -1 0 0 1 0 0 1 0 6.715443E-07 0 0 0 0 1</matrix>
+          <node id="Armature_me0" name="me0" sid="me0" type="JOINT">
+            <matrix sid="transform">1 0 0 4 0 1 0 1.914574 0 0 1 0 0 0 0 1</matrix>
+          </node>
+          <node id="Armature_me1" name="me1" sid="me1" type="JOINT">
+            <matrix sid="transform">1 0 0 4 0 1 0 -1.914574 0 0 1 0 0 0 0 1</matrix>
+          </node>
+        </node>
+      </node>
+      <node id="polygon0" name="polygon0" type="NODE">
+        <instance_controller url="#Armature_polygon0-mesh">
+          <skeleton>#Armature_joint</skeleton>
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="mat_block_slide" target="#mat_block_slide" />
+              <bind_vertex_input semantic="CHANNEL0" input_semantic="TEXCOORD" input_set="0" />
+              <bind_vertex_input semantic="CHANNEL1" input_semantic="TEXCOORD" input_set="1" />
+              <bind_vertex_input semantic="CHANNEL2" input_semantic="TEXCOORD" input_set="2" />
+            </technique_common>
+          </bind_material>
+        </instance_controller>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#Scene" />
+  </scene>
+</COLLADA>

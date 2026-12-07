@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA version="1.5.0" xmlns="http://www.collada.org/2008/03/COLLADASchema">
+	<asset>
+		<contributor>
+			<authoring_tool>BrawlCrate</authoring_tool>
+		</contributor>
+		<created>2021-05-21T17:43:44Z</created>
+		<modified>2021-05-21T17:43:44Z</modified>
+		<unit meter="0.01" name="centimeter" />
+		<up_axis>Y_UP</up_axis>
+	</asset>
+	<library_images>
+		<image id="kazan_rock_env-image" name="kazan_rock_env">
+			<init_from>
+				<ref>kazan_rock_env.png</ref>
+			</init_from>
+		</image>
+		<image id="kazan_rock_parts-image" name="kazan_rock_parts">
+			<init_from>
+				<ref>kazan_rock_parts.png</ref>
+			</init_from>
+		</image>
+		<image id="lm_01mo-image" name="lm_01mo">
+			<init_from>
+				<ref>lm_01mo.png</ref>
+			</init_from>
+		</image>
+		<image id="lm_02mo-image" name="lm_02mo">
+			<init_from>
+				<ref>lm_02mo.png</ref>
+			</init_from>
+		</image>
+	</library_images>
+	<library_materials>
+		<material id="mat_kazan_rock">
+			<instance_effect url="#mat_kazan_rock-fx" />
+		</material>
+	</library_materials>
+	<library_effects>
+		<effect id="mat_kazan_rock-fx" name="mat_kazan_rock">
+			<profile_COMMON>
+				<newparam sid="kazan_rock_parts-surface">
+					<surface type="2D">
+						<init_from>
+							<ref>kazan_rock_parts-image</ref>
+						</init_from>
+					</surface>
+				</newparam>
+				<newparam sid="kazan_rock_parts-sampler">
+					<sampler2D>
+						<source>kazan_rock_parts-surface</source>
+						<instance_image url="#kazan_rock_parts-image" />
+						<wrap_s>MIRROR</wrap_s>
+						<wrap_t>MIRROR</wrap_t>
+						<minfilter>LINEAR</minfilter>
+						<magfilter>LINEAR</magfilter>
+					</sampler2D>
+				</newparam>
+				<newparam sid="lm_01mo-surface">
+					<surface type="2D">
+						<init_from>
+							<ref>lm_01mo-image</ref>
+						</init_from>
+					</surface>
+				</newparam>
+				<newparam sid="lm_01mo-sampler">
+					<sampler2D>
+						<source>lm_01mo-surface</source>
+						<instance_image url="#lm_01mo-image" />
+						<wrap_s>CLAMP</wrap_s>
+						<wrap_t>CLAMP</wrap_t>
+						<minfilter>LINEAR</minfilter>
+						<magfilter>LINEAR</magfilter>
+					</sampler2D>
+				</newparam>
+				<newparam sid="lm_02mo-surface">
+					<surface type="2D">
+						<init_from>
+							<ref>lm_02mo-image</ref>
+						</init_from>
+					</surface>
+				</newparam>
+				<newparam sid="lm_02mo-sampler">
+					<sampler2D>
+						<source>lm_02mo-surface</source>
+						<instance_image url="#lm_02mo-image" />
+						<wrap_s>CLAMP</wrap_s>
+						<wrap_t>CLAMP</wrap_t>
+						<minfilter>LINEAR</minfilter>
+						<magfilter>LINEAR</magfilter>
+					</sampler2D>
+				</newparam>
+				<newparam sid="kazan_rock_env-surface">
+					<surface type="2D">
+						<init_from>
+							<ref>kazan_rock_env-image</ref>
+						</init_from>
+					</surface>
+				</newparam>
+				<newparam sid="kazan_rock_env-sampler">
+					<sampler2D>
+						<source>kazan_rock_env-surface</source>
+						<instance_image url="#kazan_rock_env-image" />
+						<wrap_s>WRAP</wrap_s>
+						<wrap_t>WRAP</wrap_t>
+						<minfilter>LINEAR</minfilter>
+						<magfilter>LINEAR</magfilter>
+					</sampler2D>
+				</newparam>
+				<technique sid="COMMON">
+					<phong>
+						<diffuse>
+							<texture texture="kazan_rock_parts-sampler" texcoord="TEXCOORD0" />
+						</diffuse>
+					</phong>
+				</technique>
+			</profile_COMMON>
+		</effect>
+	</library_effects>
+	<library_geometries>
+		<geometry id="polygon0" name="polygon0">
+			<mesh>
+				<source id="polygon0_Positions">
+					<float_array id="polygon0_PosArr" count="27">-1.527832 5.203125 2.162109 4.629883 0.526123 3.366455 -2.296875 -1.250977 5.342041 -0.5734863 -4.986084 2.849121 -2.82373 -2.628906 -3.622314 1.023682 -4.384521 -2.645264 3.91748 -2.986084 -0.4763184 2.374756 2.378906 -4.080811 -3.955322 2.976318 -0.590332</float_array>
+					<technique_common>
+						<accessor source="#polygon0_PosArr" count="9" stride="3">
+							<param name="X" type="float" />
+							<param name="Y" type="float" />
+							<param name="Z" type="float" />
+						</accessor>
+					</technique_common>
+				</source>
+				<source id="polygon0_Normals">
+					<float_array id="polygon0_NormArr" count="27">-0.109375 0.9375 0.34375 0.8125 0.078125 0.59375 -0.65625 -0.125 0.734375 0.046875 -0.9375 0.34375 -0.734375 -0.4375 -0.515625 0.28125 -0.75 -0.59375 0.828125 -0.53125 -0.15625 0.4375 0.390625 -0.8125 -0.84375 0.453125 -0.28125</float_array>
+					<technique_common>
+						<accessor source="#polygon0_NormArr" count="9" stride="3">
+							<param name="X" type="float" />
+							<param name="Y" type="float" />
+							<param name="Z" type="float" />
+						</accessor>
+					</technique_common>
+				</source>
+				<source id="polygon0_UVs0">
+					<float_array id="polygon0_UVArr0" count="30">1.550659 0.9327393 1.826538 0.9327393 1.688599 1.171753 1.757568 1.29126 1.550659 1.410645 1.826538 1.410645 0 0.5371094 0.1187744 0 0.4194336 0.4970703 0.6496582 0 0.9512939 0.4562988 0.06237793 1 0.7202148 0.9941406 1.41272 1.171753 1.9646 1.171753</float_array>
+					<technique_common>
+						<accessor source="#polygon0_UVArr0" count="15" stride="2">
+							<param name="S" type="float" />
+							<param name="T" type="float" />
+						</accessor>
+					</technique_common>
+				</source>
+				<vertices id="polygon0_Vertices">
+					<input semantic="POSITION" source="#polygon0_Positions" />
+				</vertices>
+				<triangles material="mat_kazan_rock" count="14">
+					<input semantic="VERTEX" source="#polygon0_Vertices" offset="0" />
+					<input semantic="NORMAL" source="#polygon0_Normals" offset="1" />
+					<input semantic="TEXCOORD" source="#polygon0_UVs0" set="0" offset="2" />
+					<p>2 2 2 1 1 1 0 0 0 3 3 3 1 1 1 2 2 2 4 4 4 3 3 3 2 2 2 5 5 5 3 3 3 4 4 4 7 7 8 1 1 7 6 6 6 0 0 9 1 1 7 7 7 8 8 8 10 0 0 9 7 7 8 5 5 11 7 7 8 6 6 6 4 4 12 7 7 8 5 5 11 8 8 13 2 2 2 0 0 0 4 4 4 2 2 2 8 8 13 6 6 14 3 3 3 5 5 5 1 1 1 3 3 3 6 6 14 7 7 8 4 4 12 8 8 10</p>
+				</triangles>
+			</mesh>
+		</geometry>
+	</library_geometries>
+	<library_controllers>
+		<controller id="polygon0_Controller">
+			<skin source="#polygon0">
+				<bind_shape_matrix>1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</bind_shape_matrix>
+				<source id="polygon0_Joints">
+					<Name_array id="polygon0_JointArr" count="1">kazan_rock_partsC_model</Name_array>
+					<technique_common>
+						<accessor source="#polygon0_JointArr" count="1">
+							<param name="JOINT" type="Name" />
+						</accessor>
+					</technique_common>
+				</source>
+				<source id="polygon0_Matrices">
+					<float_array id="polygon0_MatArr" count="16">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</float_array>
+					<technique_common>
+						<accessor source="#polygon0_MatArr" count="1" stride="16">
+							<param type="float4x4" />
+						</accessor>
+					</technique_common>
+				</source>
+				<source id="polygon0_Weights">
+					<float_array id="polygon0_WeightArr" count="1">1</float_array>
+					<technique_common>
+						<accessor source="#polygon0_WeightArr" count="1">
+							<param type="float" />
+						</accessor>
+					</technique_common>
+				</source>
+				<joints>
+					<input semantic="JOINT" source="#polygon0_Joints" />
+					<input semantic="INV_BIND_MATRIX" source="#polygon0_Matrices" />
+				</joints>
+				<vertex_weights count="9">
+					<input semantic="JOINT" offset="0" source="#polygon0_Joints" />
+					<input semantic="WEIGHT" offset="1" source="#polygon0_Weights" />
+					<vcount>1 1 1 1 1 1 1 1 1</vcount>
+					<v>0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</v>
+				</vertex_weights>
+			</skin>
+		</controller>
+	</library_controllers>
+	<library_visual_scenes>
+		<visual_scene id="RootNode" name="RootNode">
+			<node id="kazan_rock_partsC_model" name="kazan_rock_partsC_model" sid="kazan_rock_partsC_model" type="JOINT" />
+			<node id="polygon0" name="polygon0" type="NODE">
+				<instance_controller url="#polygon0_Controller">
+					<skeleton>#kazan_rock_partsC_model</skeleton>
+					<bind_material>
+						<technique_common>
+							<instance_material symbol="mat_kazan_rock" target="#mat_kazan_rock">
+								<bind_vertex_input semantic="TEXCOORD0" input_semantic="TEXCOORD" input_set="0" />
+								<bind_vertex_input semantic="TEXCOORD0" input_semantic="TEXCOORD" input_set="0" />
+								<bind_vertex_input semantic="TEXCOORD0" input_semantic="TEXCOORD" input_set="0" />
+								<bind_vertex_input semantic="TEXCOORD0" input_semantic="TEXCOORD" input_set="0" />
+							</instance_material>
+						</technique_common>
+					</bind_material>
+				</instance_controller>
+			</node>
+		</visual_scene>
+	</library_visual_scenes>
+	<scene>
+		<instance_visual_scene url="#RootNode" />
+	</scene>
+</COLLADA>

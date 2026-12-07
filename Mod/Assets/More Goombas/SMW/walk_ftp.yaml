@@ -1,0 +1,15 @@
+Name: walk_ftp
+Path: 
+Loop: true
+FrameCount: 20
+MaterialAnimConfigs:
+  - Name: MW_body
+    TexturePatternInfos:
+      - Name: _a0
+        IsConstant: false
+        ConstantValue: null
+        CurveData:
+          KeyFrames:
+            0: walk.0
+            10: walk.1
+    ParamInfos: []

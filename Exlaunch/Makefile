@@ -11,8 +11,10 @@ include $(PWD)/config.mk
 
 # Define common variables.
 NAME := $(shell basename $(PWD))
-OUT := $(PWD)/deploy
 SD_OUT := atmosphere/contents/$(PROGRAM_ID)/exefs
+# Compile directly to mod's exefs folder.
+# OUT := $(PWD)/deploy
+OUT := $(PWD)/../Mod/exefs
 
 
 # Set load kind specific variables.

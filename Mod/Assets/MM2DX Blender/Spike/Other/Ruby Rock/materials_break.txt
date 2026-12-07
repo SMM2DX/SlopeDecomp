@@ -1,0 +1,417 @@
+Rock_v
+======
+  Textures:
+    - gororock08
+        Scale: 0.5, 0.5
+    - rocken02
+        Offset: 1.4453125, -0.0830078125
+        Scale: 0.5, 0.5
+        Rotation: 0.16110721152378918
+    - IP2V_dango_env2
+        Offset: 0.0830078125, 0.1220703125
+        Scale: 0.30000001192092896, 0.30000001192092896
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Constant Colors:
+    - 87, 94, 96, 255
+
+  Material Colors:
+    - 240, 240, 240, 255
+    - 240, 240, 240, 255
+
+  Color Registers:
+    - 0, 3, 0, 255
+    - 113, 113, 113, 255
+
+  Steps:
+    1: RGB = (lerp from (0, 3, 0) to (tex #1 RGB) using (vertex RGB))
+         A = ((tex #1 A) * (vertex A))
+    2: RGB = ((vertex RGB) * (tex #3 RGB)), then add (prev. RGB), multiply by 2
+         A = (vertex A)
+
+
+
+Rock_v(2)
+=========
+  Textures:
+    - gororock08
+        Scale: 0.5, 0.5
+    - rocken02
+        Offset: 1.4453125, -0.0830078125
+        Scale: 0.5, 0.5
+        Rotation: 0.16110721152378918
+    - IP2V_dango_env2
+        Offset: 0.0830078125, 0.1220703125
+        Scale: 0.30000001192092896, 0.30000001192092896
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Constant Colors:
+    - 87, 94, 96, 255
+
+  Material Colors:
+    - 240, 240, 240, 255
+    - 240, 240, 240, 255
+
+  Color Registers:
+    - 0, 3, 0, 255
+    - 113, 113, 113, 255
+
+  Steps:
+    1: RGB = (lerp from (0, 3, 0) to (tex #1 RGB) using (vertex RGB))
+         A = ((tex #1 A) * (vertex A))
+    2: RGB = ((vertex RGB) * (tex #3 RGB)), then add (prev. RGB), multiply by 2
+         A = (vertex A)
+
+
+
+Rock_v(3)
+=========
+  Textures:
+    - gororock08
+        Scale: 0.5, 0.5
+    - rocken02
+        Offset: 1.4453125, -0.0830078125
+        Scale: 0.5, 0.5
+        Rotation: 0.16110721152378918
+    - IP2V_dango_env2
+        Offset: 0.0830078125, 0.1220703125
+        Scale: 0.30000001192092896, 0.30000001192092896
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Constant Colors:
+    - 87, 94, 96, 255
+
+  Material Colors:
+    - 240, 240, 240, 255
+    - 240, 240, 240, 255
+
+  Color Registers:
+    - 0, 3, 0, 255
+    - 113, 113, 113, 255
+
+  Steps:
+    1: RGB = (lerp from (0, 3, 0) to (tex #1 RGB) using (vertex RGB))
+         A = ((tex #1 A) * (vertex A))
+    2: RGB = ((vertex RGB) * (tex #3 RGB)), then add (prev. RGB), multiply by 2
+         A = (vertex A)
+
+
+
+Rock_v(4)
+=========
+  Textures:
+    - gororock08
+        Scale: 0.5, 0.5
+    - rocken02
+        Offset: 1.4453125, -0.0830078125
+        Scale: 0.5, 0.5
+        Rotation: 0.16110721152378918
+    - IP2V_dango_env2
+        Offset: 0.0830078125, 0.1220703125
+        Scale: 0.30000001192092896, 0.30000001192092896
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Constant Colors:
+    - 87, 94, 96, 255
+
+  Material Colors:
+    - 240, 240, 240, 255
+    - 240, 240, 240, 255
+
+  Color Registers:
+    - 0, 3, 0, 255
+    - 113, 113, 113, 255
+
+  Steps:
+    1: RGB = (lerp from (0, 3, 0) to (tex #1 RGB) using (vertex RGB))
+         A = ((tex #1 A) * (vertex A))
+    2: RGB = ((vertex RGB) * (tex #3 RGB)), then add (prev. RGB), multiply by 2
+         A = (vertex A)
+
+
+
+Rock_v(5)
+=========
+  Textures:
+    - gororock08
+        Scale: 0.5, 0.5
+    - rocken02
+        Offset: 1.4453125, -0.0830078125
+        Scale: 0.5, 0.5
+        Rotation: 0.16110721152378918
+    - IP2V_dango_env2
+        Offset: 0.0830078125, 0.1220703125
+        Scale: 0.30000001192092896, 0.30000001192092896
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Constant Colors:
+    - 87, 94, 96, 255
+
+  Material Colors:
+    - 240, 240, 240, 255
+    - 240, 240, 240, 255
+
+  Color Registers:
+    - 0, 3, 0, 255
+    - 113, 113, 113, 255
+
+  Steps:
+    1: RGB = (lerp from (0, 3, 0) to (tex #1 RGB) using (vertex RGB))
+         A = ((tex #1 A) * (vertex A))
+    2: RGB = ((vertex RGB) * (tex #3 RGB)), then add (prev. RGB), multiply by 2
+         A = (vertex A)
+
+
+
+Rock_v(6)
+=========
+  Textures:
+    - gororock08
+        Scale: 0.5, 0.5
+    - rocken02
+        Offset: 1.4453125, -0.0830078125
+        Scale: 0.5, 0.5
+        Rotation: 0.16110721152378918
+    - IP2V_dango_env2
+        Offset: 0.0830078125, 0.1220703125
+        Scale: 0.30000001192092896, 0.30000001192092896
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Constant Colors:
+    - 87, 94, 96, 255
+
+  Material Colors:
+    - 240, 240, 240, 255
+    - 240, 240, 240, 255
+
+  Color Registers:
+    - 0, 3, 0, 255
+    - 113, 113, 113, 255
+
+  Steps:
+    1: RGB = (lerp from (0, 3, 0) to (tex #1 RGB) using (vertex RGB))
+         A = ((tex #1 A) * (vertex A))
+    2: RGB = ((vertex RGB) * (tex #3 RGB)), then add (prev. RGB), multiply by 2
+         A = (vertex A)
+
+
+
+Rock_v(7)
+=========
+  Textures:
+    - gororock08
+        Scale: 0.5, 0.5
+    - rocken02
+        Offset: 1.4453125, -0.0830078125
+        Scale: 0.5, 0.5
+        Rotation: 0.16110721152378918
+    - IP2V_dango_env2
+        Offset: 0.0830078125, 0.1220703125
+        Scale: 0.30000001192092896, 0.30000001192092896
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Constant Colors:
+    - 87, 94, 96, 255
+
+  Material Colors:
+    - 240, 240, 240, 255
+    - 240, 240, 240, 255
+
+  Color Registers:
+    - 0, 3, 0, 255
+    - 113, 113, 113, 255
+
+  Steps:
+    1: RGB = (lerp from (0, 3, 0) to (tex #1 RGB) using (vertex RGB))
+         A = ((tex #1 A) * (vertex A))
+    2: RGB = ((vertex RGB) * (tex #3 RGB)), then add (prev. RGB), multiply by 2
+         A = (vertex A)
+
+
+
+Rock_v(8)
+=========
+  Textures:
+    - gororock08
+        Scale: 0.5, 0.5
+    - rocken02
+        Offset: 1.4453125, -0.0830078125
+        Scale: 0.5, 0.5
+        Rotation: 0.16110721152378918
+    - IP2V_dango_env2
+        Offset: 0.0830078125, 0.1220703125
+        Scale: 0.30000001192092896, 0.30000001192092896
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Constant Colors:
+    - 87, 94, 96, 255
+
+  Material Colors:
+    - 240, 240, 240, 255
+    - 240, 240, 240, 255
+
+  Color Registers:
+    - 0, 3, 0, 255
+    - 113, 113, 113, 255
+
+  Steps:
+    1: RGB = (lerp from (0, 3, 0) to (tex #1 RGB) using (vertex RGB))
+         A = ((tex #1 A) * (vertex A))
+    2: RGB = ((vertex RGB) * (tex #3 RGB)), then add (prev. RGB), multiply by 2
+         A = (vertex A)
+
+
+
+Rock_v(9)
+=========
+  Textures:
+    - gororock08
+        Scale: 0.5, 0.5
+    - rocken02
+        Offset: 1.4453125, -0.0830078125
+        Scale: 0.5, 0.5
+        Rotation: 0.16110721152378918
+    - IP2V_dango_env2
+        Offset: 0.0830078125, 0.1220703125
+        Scale: 0.30000001192092896, 0.30000001192092896
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Constant Colors:
+    - 87, 94, 96, 255
+
+  Material Colors:
+    - 240, 240, 240, 255
+    - 240, 240, 240, 255
+
+  Color Registers:
+    - 0, 3, 0, 255
+    - 113, 113, 113, 255
+
+  Steps:
+    1: RGB = (lerp from (0, 3, 0) to (tex #1 RGB) using (vertex RGB))
+         A = ((tex #1 A) * (vertex A))
+    2: RGB = ((vertex RGB) * (tex #3 RGB)), then add (prev. RGB), multiply by 2
+         A = (vertex A)
+
+
+
+Rock_v(10)
+==========
+  Textures:
+    - gororock08
+        Scale: 0.5, 0.5
+    - rocken02
+        Offset: 1.4453125, -0.0830078125
+        Scale: 0.5, 0.5
+        Rotation: 0.16110721152378918
+    - IP2V_dango_env2
+        Offset: 0.0830078125, 0.1220703125
+        Scale: 0.30000001192092896, 0.30000001192092896
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Constant Colors:
+    - 87, 94, 96, 255
+
+  Material Colors:
+    - 240, 240, 240, 255
+    - 240, 240, 240, 255
+
+  Color Registers:
+    - 0, 3, 0, 255
+    - 113, 113, 113, 255
+
+  Steps:
+    1: RGB = (lerp from (0, 3, 0) to (tex #1 RGB) using (vertex RGB))
+         A = ((tex #1 A) * (vertex A))
+    2: RGB = ((vertex RGB) * (tex #3 RGB)), then add (prev. RGB), multiply by 2
+         A = (vertex A)
+
+
+
+Rock_v(11)
+==========
+  Textures:
+    - gororock08
+        Scale: 0.5, 0.5
+    - rocken02
+        Offset: 1.4453125, -0.0830078125
+        Scale: 0.5, 0.5
+        Rotation: 0.16110721152378918
+    - IP2V_dango_env2
+        Offset: 0.0830078125, 0.1220703125
+        Scale: 0.30000001192092896, 0.30000001192092896
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Constant Colors:
+    - 87, 94, 96, 255
+
+  Material Colors:
+    - 240, 240, 240, 255
+    - 240, 240, 240, 255
+
+  Color Registers:
+    - 0, 3, 0, 255
+    - 113, 113, 113, 255
+
+  Steps:
+    1: RGB = (lerp from (0, 3, 0) to (tex #1 RGB) using (vertex RGB))
+         A = ((tex #1 A) * (vertex A))
+    2: RGB = ((vertex RGB) * (tex #3 RGB)), then add (prev. RGB), multiply by 2
+         A = (vertex A)
+
+
+
+Rock_v(12)
+==========
+  Textures:
+    - gororock08
+        Scale: 0.5, 0.5
+    - rocken02
+        Offset: 1.4453125, -0.0830078125
+        Scale: 0.5, 0.5
+        Rotation: 0.16110721152378918
+    - IP2V_dango_env2
+        Offset: 0.0830078125, 0.1220703125
+        Scale: 0.30000001192092896, 0.30000001192092896
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Constant Colors:
+    - 87, 94, 96, 255
+
+  Material Colors:
+    - 240, 240, 240, 255
+    - 240, 240, 240, 255
+
+  Color Registers:
+    - 0, 3, 0, 255
+    - 113, 113, 113, 255
+
+  Steps:
+    1: RGB = (lerp from (0, 3, 0) to (tex #1 RGB) using (vertex RGB))
+         A = ((tex #1 A) * (vertex A))
+    2: RGB = ((vertex RGB) * (tex #3 RGB)), then add (prev. RGB), multiply by 2
+         A = (vertex A)

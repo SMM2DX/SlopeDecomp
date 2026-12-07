@@ -1,0 +1,347 @@
+BodyMat_v
+=========
+  Textures:
+    - IceMerameraKingBreak
+    - Env01
+        Offset: 0.166015625, 0.0390625
+        Scale: -0.2880859375, -0.2880859375
+
+  Ambient Colors:
+    - 64, 64, 64, 128
+
+  Color Registers:
+    - 0, 0, 0, -60
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -60, multiply by 2
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -60, multiply by 2
+    3: RGB = ((tex #2 RGB) * (vertex RGB)), then add (prev. RGB)
+         A = (prev. A)
+
+
+
+BodyMat_v(2)
+============
+  Textures:
+    - IceMerameraKingBreak
+    - Env01
+        Offset: 0.166015625, 0.0390625
+        Scale: -0.2880859375, -0.2880859375
+
+  Ambient Colors:
+    - 64, 64, 64, 128
+
+  Color Registers:
+    - 0, 0, 0, -60
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -60, multiply by 2
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -60, multiply by 2
+    3: RGB = ((tex #2 RGB) * (vertex RGB)), then add (prev. RGB)
+         A = (prev. A)
+
+
+
+BodyMat_v(3)
+============
+  Textures:
+    - IceMerameraKingBreak
+    - Env01
+        Offset: 0.166015625, 0.0390625
+        Scale: -0.2880859375, -0.2880859375
+
+  Ambient Colors:
+    - 64, 64, 64, 128
+
+  Color Registers:
+    - 0, 0, 0, -60
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -60, multiply by 2
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -60, multiply by 2
+    3: RGB = ((tex #2 RGB) * (vertex RGB)), then add (prev. RGB)
+         A = (prev. A)
+
+
+
+BodyMat_v(4)
+============
+  Textures:
+    - IceMerameraKingBreak
+    - Env01
+        Offset: 0.166015625, 0.0390625
+        Scale: -0.2880859375, -0.2880859375
+
+  Ambient Colors:
+    - 64, 64, 64, 128
+
+  Color Registers:
+    - 0, 0, 0, -60
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -60, multiply by 2
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -60, multiply by 2
+    3: RGB = ((tex #2 RGB) * (vertex RGB)), then add (prev. RGB)
+         A = (prev. A)
+
+
+
+BodyMat_v(5)
+============
+  Textures:
+    - IceMerameraKingBreak
+    - Env01
+        Offset: 0.166015625, 0.0390625
+        Scale: -0.2880859375, -0.2880859375
+
+  Ambient Colors:
+    - 64, 64, 64, 128
+
+  Color Registers:
+    - 0, 0, 0, -60
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -60, multiply by 2
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -60, multiply by 2
+    3: RGB = ((tex #2 RGB) * (vertex RGB)), then add (prev. RGB)
+         A = (prev. A)
+
+
+
+BodyMat_v(6)
+============
+  Textures:
+    - IceMerameraKingBreak
+    - Env01
+        Offset: 0.166015625, 0.0390625
+        Scale: -0.2880859375, -0.2880859375
+
+  Ambient Colors:
+    - 64, 64, 64, 128
+
+  Color Registers:
+    - 0, 0, 0, -60
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -60, multiply by 2
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -60, multiply by 2
+    3: RGB = ((tex #2 RGB) * (vertex RGB)), then add (prev. RGB)
+         A = (prev. A)
+
+
+
+BodyMat_v(7)
+============
+  Textures:
+    - IceMerameraKingBreak
+    - Env01
+        Offset: 0.166015625, 0.0390625
+        Scale: -0.2880859375, -0.2880859375
+
+  Ambient Colors:
+    - 64, 64, 64, 128
+
+  Color Registers:
+    - 0, 0, 0, -60
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -60, multiply by 2
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -60, multiply by 2
+    3: RGB = ((tex #2 RGB) * (vertex RGB)), then add (prev. RGB)
+         A = (prev. A)
+
+
+
+BodyMat_v(8)
+============
+  Textures:
+    - IceMerameraKingBreak
+    - Env01
+        Offset: 0.166015625, 0.0390625
+        Scale: -0.2880859375, -0.2880859375
+
+  Ambient Colors:
+    - 64, 64, 64, 128
+
+  Color Registers:
+    - 0, 0, 0, -60
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -60, multiply by 2
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -60, multiply by 2
+    3: RGB = ((tex #2 RGB) * (vertex RGB)), then add (prev. RGB)
+         A = (prev. A)
+
+
+
+BodyMat_v(9)
+============
+  Textures:
+    - IceMerameraKingBreak
+    - Env01
+        Offset: 0.166015625, 0.0390625
+        Scale: -0.2880859375, -0.2880859375
+
+  Ambient Colors:
+    - 64, 64, 64, 128
+
+  Color Registers:
+    - 0, 0, 0, -60
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -60, multiply by 2
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -60, multiply by 2
+    3: RGB = ((tex #2 RGB) * (vertex RGB)), then add (prev. RGB)
+         A = (prev. A)
+
+
+
+BodyMat_v(10)
+=============
+  Textures:
+    - IceMerameraKingBreak
+    - Env01
+        Offset: 0.166015625, 0.0390625
+        Scale: -0.2880859375, -0.2880859375
+
+  Ambient Colors:
+    - 64, 64, 64, 128
+
+  Color Registers:
+    - 0, 0, 0, -60
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -60, multiply by 2
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -60, multiply by 2
+    3: RGB = ((tex #2 RGB) * (vertex RGB)), then add (prev. RGB)
+         A = (prev. A)
+
+
+
+BodyMat_v(11)
+=============
+  Textures:
+    - IceMerameraKingBreak
+    - Env01
+        Offset: 0.166015625, 0.0390625
+        Scale: -0.2880859375, -0.2880859375
+
+  Ambient Colors:
+    - 64, 64, 64, 128
+
+  Color Registers:
+    - 0, 0, 0, -60
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -60, multiply by 2
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -60, multiply by 2
+    3: RGB = ((tex #2 RGB) * (vertex RGB)), then add (prev. RGB)
+         A = (prev. A)
+
+
+
+BodyMat_v(12)
+=============
+  Textures:
+    - IceMerameraKingBreak
+    - Env01
+        Offset: 0.166015625, 0.0390625
+        Scale: -0.2880859375, -0.2880859375
+
+  Ambient Colors:
+    - 64, 64, 64, 128
+
+  Color Registers:
+    - 0, 0, 0, -60
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -60, multiply by 2
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -60, multiply by 2
+    3: RGB = ((tex #2 RGB) * (vertex RGB)), then add (prev. RGB)
+         A = (prev. A)
+
+
+
+BodyMat_v(13)
+=============
+  Textures:
+    - IceMerameraKingBreak
+    - Env01
+        Offset: 0.166015625, 0.0390625
+        Scale: -0.2880859375, -0.2880859375
+
+  Ambient Colors:
+    - 64, 64, 64, 128
+
+  Color Registers:
+    - 0, 0, 0, -60
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -60, multiply by 2
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -60, multiply by 2
+    3: RGB = ((tex #2 RGB) * (vertex RGB)), then add (prev. RGB)
+         A = (prev. A)
+
+
+
+BodyMat_v(14)
+=============
+  Textures:
+    - IceMerameraKingBreak
+    - Env01
+        Offset: 0.166015625, 0.0390625
+        Scale: -0.2880859375, -0.2880859375
+
+  Ambient Colors:
+    - 64, 64, 64, 128
+
+  Color Registers:
+    - 0, 0, 0, -60
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -60, multiply by 2
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -60, multiply by 2
+    3: RGB = ((tex #2 RGB) * (vertex RGB)), then add (prev. RGB)
+         A = (prev. A)

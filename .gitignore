@@ -1,20 +1,13 @@
-Exlaunch/.vscode/*
+Backup/*
+
 Exlaunch/build/*
 Exlaunch/out/*
-Exlaunch/deploy/*
-
 Exlaunch/*.elf
 Exlaunch/*.nso
 Exlaunch/*.npdm
 
-Backup/
-Backup (Original)/
-
 Include/IDAClangDestructorFix.hpp
 
-Slope.i64
-Slope.id0
-Slope.id1
-Slope.nam
-Slope.til
-Slope.$$$
+Mod/exefs/*
+
+Slope.*

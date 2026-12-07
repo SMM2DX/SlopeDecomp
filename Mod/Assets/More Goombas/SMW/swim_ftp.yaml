@@ -1,0 +1,15 @@
+Name: swim_ftp
+Path: 
+Loop: true
+FrameCount: 40
+MaterialAnimConfigs:
+  - Name: MW_body
+    TexturePatternInfos:
+      - Name: _a0
+        IsConstant: false
+        ConstantValue: null
+        CurveData:
+          KeyFrames:
+            0: swim.0
+            20: swim.1
+    ParamInfos: []

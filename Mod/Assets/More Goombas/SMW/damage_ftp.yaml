@@ -1,0 +1,13 @@
+Name: damage_ftp
+Path: 
+Loop: false
+FrameCount: 120
+MaterialAnimConfigs:
+  - Name: MW_body
+    TexturePatternInfos:
+      - Name: _a0
+        IsConstant: true
+        ConstantValue:
+          Texture: damage.0
+        CurveData: null
+    ParamInfos: []

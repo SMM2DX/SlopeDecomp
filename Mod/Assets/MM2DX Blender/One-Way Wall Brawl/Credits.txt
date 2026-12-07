@@ -1,0 +1,18 @@
+One-Way Wall, Brawl-styled
+
+Model and textures made from scratch by Peardian using Cinema 4D and Fireworks.
+
+
+Info:
+I made this after studying the truly inspirational 3D artwork in Brawl.
+One-Way Wall is one of the few original elements added in Super Mario Maker.
+Since the object is only ever seen in 2D in Super Mario Maker, I tried to tweak the design to work in a 3D space.
+As an added bonus, I've included albedo and occlusion textures for use in physically-based rendering.
+
+
+If you have any comments or questions, my e-mail address is peardian@gmail.com
+I have never done any Brawl hacking, nor do I know how. Please don't ask me to help you.
+
+
+Super Mario Maker and Super Mario Bros. belong to Nintendo
+Super Smash Bros. Brawl belongs to Nintendo & HAL Laboratory, Inc.

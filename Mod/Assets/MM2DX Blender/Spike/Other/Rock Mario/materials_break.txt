@@ -1,0 +1,333 @@
+Rock_v
+======
+  Textures:
+    - RockMarioRock
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Material Colors:
+    - 204, 204, 204, 255
+    - 204, 204, 204, 255
+
+  Color Registers:
+    - 0, 0, 0, -94
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -94, multiply by 4
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -94, multiply by 2
+
+
+
+Rock_v(2)
+=========
+  Textures:
+    - RockMarioRock
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Material Colors:
+    - 204, 204, 204, 255
+    - 204, 204, 204, 255
+
+  Color Registers:
+    - 0, 0, 0, -94
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -94, multiply by 4
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -94, multiply by 2
+
+
+
+Rock_v(3)
+=========
+  Textures:
+    - RockMarioRock
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Material Colors:
+    - 204, 204, 204, 255
+    - 204, 204, 204, 255
+
+  Color Registers:
+    - 0, 0, 0, -94
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -94, multiply by 4
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -94, multiply by 2
+
+
+
+Rock_v(4)
+=========
+  Textures:
+    - RockMarioRock
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Material Colors:
+    - 204, 204, 204, 255
+    - 204, 204, 204, 255
+
+  Color Registers:
+    - 0, 0, 0, -94
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -94, multiply by 4
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -94, multiply by 2
+
+
+
+Rock_v(5)
+=========
+  Textures:
+    - RockMarioRock
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Material Colors:
+    - 204, 204, 204, 255
+    - 204, 204, 204, 255
+
+  Color Registers:
+    - 0, 0, 0, -94
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -94, multiply by 4
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -94, multiply by 2
+
+
+
+Rock_v(6)
+=========
+  Textures:
+    - RockMarioRock
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Material Colors:
+    - 204, 204, 204, 255
+    - 204, 204, 204, 255
+
+  Color Registers:
+    - 0, 0, 0, -94
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -94, multiply by 4
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -94, multiply by 2
+
+
+
+Rock_v(7)
+=========
+  Textures:
+    - RockMarioRock
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Material Colors:
+    - 204, 204, 204, 255
+    - 204, 204, 204, 255
+
+  Color Registers:
+    - 0, 0, 0, -94
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -94, multiply by 4
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -94, multiply by 2
+
+
+
+Rock_v(8)
+=========
+  Textures:
+    - RockMarioRock
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Material Colors:
+    - 204, 204, 204, 255
+    - 204, 204, 204, 255
+
+  Color Registers:
+    - 0, 0, 0, -94
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -94, multiply by 4
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -94, multiply by 2
+
+
+
+Rock_v(9)
+=========
+  Textures:
+    - RockMarioRock
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Material Colors:
+    - 204, 204, 204, 255
+    - 204, 204, 204, 255
+
+  Color Registers:
+    - 0, 0, 0, -94
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -94, multiply by 4
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -94, multiply by 2
+
+
+
+Rock_v(10)
+==========
+  Textures:
+    - RockMarioRock
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Material Colors:
+    - 204, 204, 204, 255
+    - 204, 204, 204, 255
+
+  Color Registers:
+    - 0, 0, 0, -94
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -94, multiply by 4
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -94, multiply by 2
+
+
+
+Rock_v(11)
+==========
+  Textures:
+    - RockMarioRock
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Material Colors:
+    - 204, 204, 204, 255
+    - 204, 204, 204, 255
+
+  Color Registers:
+    - 0, 0, 0, -94
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -94, multiply by 4
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -94, multiply by 2
+
+
+
+Rock_v(12)
+==========
+  Textures:
+    - RockMarioRock
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Material Colors:
+    - 204, 204, 204, 255
+    - 204, 204, 204, 255
+
+  Color Registers:
+    - 0, 0, 0, -94
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -94, multiply by 4
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -94, multiply by 2
+
+
+
+Rock_v(13)
+==========
+  Textures:
+    - RockMarioRock
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Material Colors:
+    - 204, 204, 204, 255
+    - 204, 204, 204, 255
+
+  Color Registers:
+    - 0, 0, 0, -94
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -94, multiply by 4
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -94, multiply by 2
+
+
+
+Rock_v(14)
+==========
+  Textures:
+    - RockMarioRock
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Material Colors:
+    - 204, 204, 204, 255
+    - 204, 204, 204, 255
+
+  Color Registers:
+    - 0, 0, 0, -94
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 32 using (vertex A)), then add -94, multiply by 4
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -94, multiply by 2

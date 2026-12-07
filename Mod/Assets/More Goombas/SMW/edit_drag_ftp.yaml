@@ -1,0 +1,15 @@
+Name: edit_drag_ftp
+Path: 
+Loop: true
+FrameCount: 14
+MaterialAnimConfigs:
+  - Name: MW_body
+    TexturePatternInfos:
+      - Name: _a0
+        IsConstant: false
+        ConstantValue: null
+        CurveData:
+          KeyFrames:
+            0: walk.0
+            7: walk.1
+    ParamInfos: []

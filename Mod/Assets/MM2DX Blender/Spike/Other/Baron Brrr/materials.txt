@@ -1,0 +1,44 @@
+BodyMat_v
+=========
+  Textures:
+    - IceMerameraKingBody
+    - IceMerameraKingSpe
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Color Registers:
+    - 0, 0, 0, -89
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 64 using (vertex A)), then add -89, multiply by 2
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -89, multiply by 2
+    3: RGB = ((tex #2 RGB) * (vertex RGB)), then add (prev. RGB)
+         A = (prev. A)
+
+
+
+CrownMat_v
+==========
+  Textures:
+    - IceMerameraKingBody
+    - IceMerameraKingSpe
+        Scale: 0.33203125, 0.33203125
+
+  Ambient Colors:
+    - 128, 128, 128, 128
+
+  Color Registers:
+    - 0, 0, 0, -89
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 64 using (vertex A)), then add -89, multiply by 2
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -89, multiply by 2
+    3: RGB = ((tex #2 RGB) * (vertex RGB)), then add (prev. RGB)
+         A = (prev. A)

@@ -1,0 +1,97 @@
+Cap_v
+=====
+  Textures:
+    - RockMarioCap
+
+  Ambient Colors:
+    - 64, 64, 64, 128
+
+  Material Colors:
+    - 204, 204, 204, 255
+    - 204, 204, 204, 255
+
+  Color Registers:
+    - 0, 0, 0, -75
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 64 using (vertex A)), then add -75, multiply by 2
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -75, multiply by 2
+
+
+
+Face_v
+======
+  Textures:
+    - RockMarioFace
+
+  Ambient Colors:
+    - 64, 64, 64, 128
+
+  Constant Colors:
+    - 255, 255, 255, 9
+
+  Color Registers:
+    - 0, 0, 0, -138
+    - 0, 0, 0, 105
+
+  Steps:
+    1: RGB = (vertex RGB)
+         A = (lerp from (tex #1 A) to 105 using (vertex A)), then add -138, multiply by 4
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB)
+         A = 255
+    3: RGB = ((tex #1 RGB) * (vertex RGB)), then add (prev. RGB), multiply by 2
+         A = (prev. A)
+
+
+
+Hand_v
+======
+  Textures:
+    - MarioHand
+    - Noizu
+        Scale: 7.9345703125, 7.9345703125
+
+  Ambient Colors:
+    - 64, 64, 64, 128
+
+  Constant Colors:
+    - 255, 255, 255, 9
+
+  Color Registers:
+    - 0, 0, 0, -94
+    - 0, 0, 0, 202
+
+  Steps:
+    1: RGB = (vertex RGB)
+         A = (lerp from (tex #2 A) to 96 using (vertex A)), then add -94, multiply by 4
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB)
+         A = 255
+    3: RGB = ((tex #1 RGB) * (vertex RGB)), then add (prev. RGB), multiply by 2
+         A = (prev. A)
+
+
+
+Rock_v
+======
+  Textures:
+    - RockMarioRock
+
+  Ambient Colors:
+    - 64, 64, 64, 128
+
+  Material Colors:
+    - 204, 204, 204, 255
+    - 204, 204, 204, 255
+
+  Color Registers:
+    - 0, 0, 0, -75
+    - 1023, 1023, 1023, 255
+
+  Steps:
+    1: RGB = ((tex #1 RGB) * (vertex RGB))
+         A = (lerp from (tex #1 A) to 64 using (vertex A)), then add -75, multiply by 2
+    2: RGB = ((vertex RGB) * (prev. A)), then add (prev. RGB), multiply by 2
+         A = (64 * (vertex A)), then add -75, multiply by 2

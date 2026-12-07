@@ -1280,7 +1280,7 @@ enum SpriteObjectID : uint16 {
 	SpriteObjectID_None	= 0xFFFF,
 };
 
-enum ActorProfileID : unsigned __int32
+enum ActorProfileID : uint32
 {
   // Main objects
   ActorProfileID_Coin = 0x0,
