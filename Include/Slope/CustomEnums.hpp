@@ -1282,6 +1282,7 @@ enum SpriteObjectID : uint16 {
 
 enum ActorProfileID : unsigned __int32
 {
+  // Main objects
   ActorProfileID_Coin = 0x0,
   ActorProfileID_SplitKuriboMgr = 0x1,
   ActorProfileID_ObjectCommon = 0x2,
@@ -1292,7 +1293,7 @@ enum ActorProfileID : unsigned __int32
   ActorProfileID_GoalCastle = 0x7,
   ActorProfileID_Lift2D = 0x8,
   ActorProfileID_CloudLift = 0x9,
-  ActorProfileID_TrialStartLift = 0xA,
+  ActorProfileID_TrialStartLift = 0xA,	// The pink platform that spawns when you start testing a level without being above ground
   ActorProfileID_FlimsyLift = 0xB,
   ActorProfileID_LavaLift = 0xC,
   ActorProfileID_MushroomTrampoline = 0xD,
@@ -1325,7 +1326,7 @@ enum ActorProfileID : unsigned __int32
   ActorProfileID_HardBlock = 0x28,
   ActorProfileID_CloudBlock = 0x29,
   ActorProfileID_QuestionBlock = 0x2A,
-  ActorProfileID_Block = 0x2B,
+  ActorProfileID_Block = 0x2B,	// Brick/Turn Blocks. Internally called Brick (Renga) Blocks, but called "Blocks" in-game
   ActorProfileID_HiddenBlock = 0x2C,
   ActorProfileID_Vine = 0x2D,
   ActorProfileID_Skewer = 0x2E,
@@ -1357,7 +1358,7 @@ enum ActorProfileID : unsigned __int32
   ActorProfileID_BigSpikeTop = 0x48,
   ActorProfileID_FastSpikeTop = 0x49,
   ActorProfileID_BigFastSpikeTop = 0x4A,
-  ActorProfileID_CoinHopJump = 0x4B,
+  ActorProfileID_CoinHopJump = 0x4B,	// Pretty sure this is the name of the coin that spawns with gravity?
   ActorProfileID_10Coin = 0x4C,
   ActorProfileID_30Coin = 0x4D,
   ActorProfileID_50Coin = 0x4E,
@@ -1497,7 +1498,7 @@ enum ActorProfileID : unsigned __int32
   ActorProfileID_BigBoomBoom3W = 0xD4,
   ActorProfileID_PomPom = 0xD5,
   ActorProfileID_BigPomPom = 0xD6,
-  ActorProfileID_ClonePomPom = 0xD7,
+  ActorProfileID_ClonePomPom = 0xD7,	// AKA Fake Pom Pom. Idk what's official. The wiki just refers to them as "clones"
   ActorProfileID_BigClonePomPom = 0xD8,
   ActorProfileID_Larry = 0xD9,
   ActorProfileID_BigLarry = 0xDA,
@@ -1551,6 +1552,7 @@ enum ActorProfileID : unsigned __int32
   ActorProfileID_WarpDoor = 0x10A,
   ActorProfileID_YoshiEgg = 0x10B,
   ActorProfileID_RedYoshiEgg = 0x10C,
+  // Projectiles ("Bullets") & Misc.
   ActorProfileID_LaserBeam = 0x10D,
   ActorProfileID_Hammer = 0x10E,
   ActorProfileID_EnemyFire = 0x10F,
@@ -1579,7 +1581,7 @@ enum ActorProfileID : unsigned __int32
   ActorProfileID_MapObjCoinHopJump = 0x126,
   ActorProfileID_MapObjCoinYoshiEat = 0x127,
   ActorProfileID_YoshiSpitPokey = 0x128,
-  ActorProfileID_YoshiSpitSnowPokey = 0x129,
+  ActorProfileID_YoshiSpitSnowPokey = 0x129,	// Seemingly a duplicate of Snowball?
   ActorProfileID_StartArea = 0x12A,
   ActorProfileID_StartSignboard = 0x12B,
   ActorProfileID_CastleBridge = 0x12C,
@@ -1587,6 +1589,7 @@ enum ActorProfileID : unsigned __int32
   ActorProfileID_CheckpointFlag = 0x12E,
   ActorProfileID_BattleActorSpouter = 0x12F,
   ActorProfileID_PlayerGhostObject = 0x130,
+  // Edit actors
   ActorProfileID_EditPlayer = 0x131,
   ActorProfileID_EditGentleSlope = 0x132,
   ActorProfileID_EditSteepSlope = 0x133,
@@ -1651,7 +1654,7 @@ enum ActorProfileID : unsigned __int32
   ActorProfileID_EditMechakoopa = 0x16E,
   ActorProfileID_EditBoomBoom = 0x16F,
   ActorProfileID_EditCharvaargh = 0x170,
-  ActorProfileID_EditBlock = 0x171,
+  ActorProfileID_EditBlock = 0x171,	// Brick/Turn Blocks. Internally called Brick (Renga) Blocks, but called "Blocks" in-game
   ActorProfileID_EditQuestionBlock = 0x172,
   ActorProfileID_EditSpikeTrap = 0x173,
   ActorProfileID_EditHardBlock = 0x174,
@@ -1720,6 +1723,7 @@ enum ActorProfileID : unsigned __int32
   ActorProfileID_EditQuestGoalToadette = 0x1B3,
   ActorProfileID_EditCustomAutoscroll = 0x1B4,
   ActorProfileID_EditSoundEffectIcon = 0x1B5,
+  // Story Mode-specific
   ActorProfileID_QuestPlayer = 0x1B6,
   ActorProfileID_QuestActorToad = 0x1B7,
   ActorProfileID_BuildChiefNPC = 0x1B8,
@@ -1735,6 +1739,7 @@ enum ActorProfileID : unsigned __int32
   ActorProfileID_FrogNPC = 0x1C2,
   ActorProfileID_PeachNPC = 0x1C3,
   ActorProfileID_QuestActorTag = 0x1C4,
+  // My World-specific
   ActorProfileID_MyWorldPlayer = 0x1C5,
   ActorProfileID_MyWorldCoursePoint = 0x1C6,
   ActorProfileID_MyWorldRouteParts = 0x1C7,
@@ -1746,6 +1751,7 @@ enum ActorProfileID : unsigned __int32
   ActorProfileID_MyWorldToadHouse = 0x1CD,
   ActorProfileID_MyWorldWarpPipe = 0x1CE,
   ActorProfileID_MyWorldGhostGroup = 0x1CF,
+  // -1
   ActorProfileID_Invalid = 0xFFFFFFFF,
 };
 
