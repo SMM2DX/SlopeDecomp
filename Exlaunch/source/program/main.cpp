@@ -63,7 +63,7 @@ void WriteAdrlInst(exl::armv8::reg::Register reg, uintptr_t source, uintptr_t de
 }
 
 static constexpr u16 s_NewButtonIndexMax					= 0x72;
-static constexpr u16 s_NewSceneCount						= 0x0E; // new max will eventually be 0x14
+static constexpr u16 s_NewSceneCount						= 0x0E + 1; // Real max is 0xE, but + 1 is needed here to account for 0x0
 
 void patchGetButton() {
 	exl::patch::CodePatcher codePatcher(0x18CC450);
@@ -210,14 +210,14 @@ HOOK_DEFINE_REPLACE(ReplaceSceneSetEnum) {
 			"mountain",
 			"magma",
 			"tower",
-			"beach"
+			"coast" // 0x0F!
 			/* 
 			// The Captain's suggested theme order (0x13)
 			"pipe",					// Pipe Land: OOB Ground
 			"pipeunderground",		// Sewer: OOB Underground
 			"magma",				// Volcano: OOB Castle
 			"innerairship",			// Inside Airship: OOB Airship
-			"coast",				// Beach: OOB Underwater
+			"coast",				// Coast: OOB Underwater
 			"outerhauntedhouse",	// Outside Ghost House: OOB Ghost House
 			"factory",				// Factory: OOB Snow (this one doesn't make sense but whatever)
 			"mountain",				// Mountain: OOB Desert
@@ -243,16 +243,22 @@ void patchSceneSetToSceneNameArray() {
 	auto SceneSetToSceneNameArray = exl::util::pointer_path::Follow<std::array<sead::SafeString, s_SceneSetToSceneNameArraySize>, 0x2CDAF28>();
 	for (auto i = 0; i < s_SceneSetToSceneNameArraySize; ++i) {
 		s_NewSceneSetToSceneNameArray[i] = SceneSetToSceneNameArray[i];
-		//Logging.Log("[patchSceneSetToSceneNameArray] %02d: %s", i, s_NewSceneSetToSceneNameArray[i].mStringTop);
+		if (!s_NewSceneSetToSceneNameArray[i].mStringTop) {
+			s_NewSceneSetToSceneNameArray[i].mStringTop = "";
+		}
+		Logging.Log("[patchSceneSetToSceneNameArray] %02d: %s", i, s_NewSceneSetToSceneNameArray[i].mStringTop);
 	}
 	for (auto i = s_SceneSetToSceneNameArraySize; i < s_NewSceneSetToSceneNameArraySize; ++i) {
 		s_NewSceneSetToSceneNameArray[i] = SceneSetToSceneNameArray[0];
+		if (!s_NewSceneSetToSceneNameArray[i].mStringTop) {
+			s_NewSceneSetToSceneNameArray[i].mStringTop = "";
+		}
 		DECLARE_SCENE_SET_THEME(Sewer,i,0x0A)
 		DECLARE_SCENE_SET_THEME(Mountain,i,0x0B)
 		DECLARE_SCENE_SET_THEME(Magma,i,0x0C)
 		DECLARE_SCENE_SET_THEME(Tower,i,0x0D)
-		DECLARE_SCENE_SET_THEME(Beach,i,0x0E)
-		//Logging.Log("[patchSceneSetToSceneNameArray] %02d: %s", i, s_NewSceneSetToSceneNameArray[i].mStringTop);
+		DECLARE_SCENE_SET_THEME(Coast,i,0x0E)
+		Logging.Log("[patchSceneSetToSceneNameArray] %02d: %s", i, s_NewSceneSetToSceneNameArray[i].mStringTop);
 	}
 	// The Captain's suggested theme order
 	/*
@@ -327,7 +333,7 @@ void patchBGMThemeArrays() {
 			DECLARE_BGM_THEME(Tower,i);
 		}
 		else if (i == 0x0E)	{
-			DECLARE_BGM_THEME(Beach,i);
+			DECLARE_BGM_THEME(Coast,i);
 		}
 		Logging.Log("[patchBGMThemeArrays] %02d: %s", i, s_NewBGMThemeArray_Edit[i]);
 	}
@@ -446,7 +452,11 @@ HOOK_DEFINE_TRAMPOLINE(UIEditLeftMenuSeq_sub_74) {
 				//SceneSet new_theme_index = (SceneSet)(buttonActionCallbackArg->buttonIndex - s_BtnPartsCtrlBufferSize + 0xA);
 				
 				// Use ButtonIndexToSceneSetArray
-				SceneSet new_theme_index = s_NewButtonIndexToSceneSetArray[buttonActionCallbackArg->buttonIndex - s_BtnPartsCtrlBufferSize + 0xA];
+				u32 rawIndex = buttonActionCallbackArg->buttonIndex - s_BtnPartsCtrlBufferSize + 0xA;
+				if (rawIndex >= s_NewButtonIndexToSceneSetArraySize) {
+					rawIndex = s_NewButtonIndexToSceneSetArraySize - 1;
+				}
+				SceneSet new_theme_index = s_NewButtonIndexToSceneSetArray[rawIndex];
 				
 				if (temp_9->curSceneSet != new_theme_index) {
 					temp_9->nextSceneHour = temp_9->curSceneHour;
@@ -473,16 +483,17 @@ HOOK_DEFINE_TRAMPOLINE(UIEditLeftMenuSeq_sub_74) {
 
 HOOK_DEFINE_INLINE(DisgustingTextSetterHook) {
 	static void Callback(exl::hook::InlineCtx* ctx) {
-		std::string str = (char *)ctx->X[10];
-		if (str.contains("L_SceneListBtn_")) {
-			//Logging.Log("[DisgustingTextSetterHook]	YEP!	%s", ctx->X[10]);
+		const char* rawStr = reinterpret_cast<const char*>(ctx->X[10]);
+		if (rawStr != nullptr && std::string_view(rawStr).find("L_SceneListBtn_") != std::string_view::npos) {
+			//Logging.Log("[DisgustingTextSetterHook]	YEP!	%s", rawStr);
 			ctx->X[22] = true;
 		} else {
-			//Logging.Log("[DisgustingTextSetterHook]	NOPE!	%s", ctx->X[10]);
+			//Logging.Log("[DisgustingTextSetterHook]	NOPE!	%s", rawStr ? rawStr : "null");
 			ctx->X[22] = false;
 		}
 	}
 };
+
 void DisgustingTextSetterPatch() {
 	//	CMP		x19,	#0x1
 	exl::patch::CodePatcher codePatcher(0x18D3CA4);
@@ -510,16 +521,24 @@ HOOK_DEFINE_INLINE(DisgustingTextureHolderTextureInfoHook) {
 		sead::PtrArrayImpl* SceneButtons_TextureInfo = reinterpret_cast<sead::PtrArrayImpl*>(ctx->X[19]+0x2C0);
 		while (SceneButtons_TextureInfo->mPtrNum < SceneButtons_TextureInfo->mPtrNumMax) {
 			Lp::UI::TextureInfo* textureInfo = (Lp::UI::TextureInfo*)operator_new(0x20);
-			TextureInfo_constructor(textureInfo);
+
+			if (textureInfo) {
+			TextureInfo_constructor(textureInfo);				
+			}
+
 			SceneButtons_TextureInfo->mPtrs[SceneButtons_TextureInfo->mPtrNum] = textureInfo;
 			SceneButtons_TextureInfo->mPtrNum++;
 			//Logging.Log("[DisgustingTextureHolderTextureInfoHook]	TextureInfo->mPtrNum   : %d", SceneButtons_TextureInfo->mPtrNum);
 		}
 		sead::PtrArrayImpl* SceneButtons_TextureHolder = reinterpret_cast<sead::PtrArrayImpl*>(ctx->X[19]+0x2D0);
 		while (SceneButtons_TextureHolder->mPtrNum < SceneButtons_TextureHolder->mPtrNumMax) {
-			Lp::Utl::TextureHolder* textureholder = (Lp::Utl::TextureHolder*)operator_new(0x490);
-			TextureHolder_constructor(textureholder);
-			SceneButtons_TextureHolder->mPtrs[SceneButtons_TextureHolder->mPtrNum] = textureholder;
+			Lp::Utl::TextureHolder* textureHolder = (Lp::Utl::TextureHolder*)operator_new(0x490);
+
+			if (textureHolder) {
+			TextureHolder_constructor(textureHolder);				
+			}
+
+			SceneButtons_TextureHolder->mPtrs[SceneButtons_TextureHolder->mPtrNum] = textureHolder;
 			SceneButtons_TextureHolder->mPtrNum++;
 			//Logging.Log("[DisgustingTextureHolderTextureInfoHook]	TextureHolder->mPtrNum   : %d", SceneButtons_TextureHolder->mPtrNum);
 		}
@@ -795,7 +814,7 @@ HOOK_DEFINE_TRAMPOLINE(patchExtraItemsIn2DRings) {
         // To add more entries, just add another case to this switch-case and add another modded parts table, just as above.
         switch (ringEntry) {
             case EditRing2DPage_Terrain1: {
-                if (ringPartSlot > ARRAY_LENGTH(cModded2DTerrain1PartsTable)) {
+                if (ringPartSlot >= ARRAY_LENGTH(cModded2DTerrain1PartsTable)) {
                     currentPart = cModded2DTerrain1PartsTable[0];
                 } else {
                     currentPart = cModded2DTerrain1PartsTable[ringPartSlot];
@@ -803,7 +822,7 @@ HOOK_DEFINE_TRAMPOLINE(patchExtraItemsIn2DRings) {
                 return &currentPart;
             }
             case EditRing2DPage_Items: {
-               if (ringPartSlot > ARRAY_LENGTH(cModded2DItemsPartsTable)) {
+               if (ringPartSlot >= ARRAY_LENGTH(cModded2DItemsPartsTable)) {
                     currentPart = cModded2DItemsPartsTable[0];
                 } else {
                     currentPart = cModded2DItemsPartsTable[ringPartSlot];
@@ -811,7 +830,7 @@ HOOK_DEFINE_TRAMPOLINE(patchExtraItemsIn2DRings) {
                 return &currentPart;
             }
             case EditRing2DPage_Enemies1: {
-               if (ringPartSlot > ARRAY_LENGTH(cModded2DEnemies1PartsTable)) {
+               if (ringPartSlot >= ARRAY_LENGTH(cModded2DEnemies1PartsTable)) {
                     currentPart = cModded2DEnemies1PartsTable[0];
                 } else {
                     currentPart = cModded2DEnemies1PartsTable[ringPartSlot];
@@ -819,7 +838,7 @@ HOOK_DEFINE_TRAMPOLINE(patchExtraItemsIn2DRings) {
                 return &currentPart;
             }
             case EditRing2DPage_Gizmos1: {
-               if (ringPartSlot > ARRAY_LENGTH(cModded2DGizmos1PartsTable)) {
+               if (ringPartSlot >= ARRAY_LENGTH(cModded2DGizmos1PartsTable)) {
                     currentPart = cModded2DGizmos1PartsTable[0];
                 } else {
                     currentPart = cModded2DGizmos1PartsTable[ringPartSlot];
@@ -827,7 +846,7 @@ HOOK_DEFINE_TRAMPOLINE(patchExtraItemsIn2DRings) {
                 return &currentPart;
             }
             case EditRing2DPage_Gizmos3: {
-               if (ringPartSlot > ARRAY_LENGTH(cModded2DGizmos3PartsTable)) {
+               if (ringPartSlot >= ARRAY_LENGTH(cModded2DGizmos3PartsTable)) {
                     currentPart = cModded2DGizmos3PartsTable[0];
                 } else {
                     currentPart = cModded2DGizmos3PartsTable[ringPartSlot];
@@ -835,7 +854,7 @@ HOOK_DEFINE_TRAMPOLINE(patchExtraItemsIn2DRings) {
                 return &currentPart;
             }
             case EditRing2DPage_Gizmos4: {
-              if (ringPartSlot > ARRAY_LENGTH(cModded2DGizmos4PartsTable)) {
+              if (ringPartSlot >= ARRAY_LENGTH(cModded2DGizmos4PartsTable)) {
                     currentPart = cModded2DGizmos4PartsTable[0];
                 } else {
                     currentPart = cModded2DGizmos4PartsTable[ringPartSlot];
@@ -870,13 +889,13 @@ void patchPaletteRingSize() {
 HOOK_DEFINE_TRAMPOLINE(IndexTrampolineHook) {
 	static void Callback(void *x0) {
 		Orig(x0);
-		auto pPlaceIndex = exl::util::pointer_path::FollowSafe<s32, 0x2A93D88, 0x28 + (EditorObjectID_Stone << 3)>();
 		// SpriteObjectID_RottenMushroom doesn't exist?
-		pPlaceIndex = exl::util::pointer_path::FollowSafe<s32, 0x2A93D88, 0x28 + (EditorObjectID_RottenMushroom << 3)>();
+		auto pPlaceIndex = exl::util::pointer_path::FollowSafe<s32, 0x2A93D88, 0x28 + (EditorObjectID_RottenMushroom << 3)>();
 		if (pPlaceIndex && *pPlaceIndex != SpriteObjectID_1UpMushroom) {
 			*pPlaceIndex = SpriteObjectID_1UpMushroom;
 		}
 		// Stone fix (Not useable in M1 atm)
+		pPlaceIndex = exl::util::pointer_path::FollowSafe<s32, 0x2A93D88, 0x28 + (EditorObjectID_Stone << 3)>();
 		if (pPlaceIndex && *pPlaceIndex != SpriteObjectID_Stone) {
 			*pPlaceIndex = SpriteObjectID_Stone;
 		}
