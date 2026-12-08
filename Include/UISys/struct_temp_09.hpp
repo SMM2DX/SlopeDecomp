@@ -20,8 +20,8 @@ struct temp_9_t {
 	char _1[0xB0];
 	int64 changeBitFlag;
 	char _2[0x13CC];
-	Skin		curSkin;
-	Skin		nextSkin;
+	GameSkin		curSkin;
+	GameSkin		nextSkin;
 	SceneSet	curSceneSet;
 	SceneHour	curSceneHour;
 	SceneSet	nextSceneSet;

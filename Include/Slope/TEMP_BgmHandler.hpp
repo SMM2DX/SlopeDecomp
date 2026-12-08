@@ -62,16 +62,16 @@ namespace Slope {
 		bool isFadeOutPending;			//	0x46
 		bool isLongFade;				//	0x47
 		bool isFading;					//	0x48
-		Skin targetSkin;				//	0x4C
-		public : SceneSet curSceneSet;			//	0x50
+		GameSkin targetSkin;			//	0x4C
+		public : SceneSet curSceneSet;	//	0x50
 		SceneHour curSceneHour;			//	0x54
 		char* targetTrackPath;			//	0x58
 		bool targetBgmIsHurry;			//	0x60
 		BgmState curBgmState;			//	0x64
-		Skin prevSkin;					//	0x68
+		GameSkin prevSkin;					//	0x68
 		SceneSet targetSceneSet;		//	0x6C
 		char* curTrackPath;				//	0x70
-		Skin curSkin;					//	0x78
+		GameSkin curSkin;					//	0x78
 		SceneSet prevSceneSet;			//	0x7C
 		bool prevBgmIsHurry;			//	0x80
 		bool isEdit;					//	0x81
