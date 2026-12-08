@@ -5,19 +5,19 @@
 #ifndef		CUSTOMENUMS_HPP
 #define		CUSTOMENUMS_HPP
 
-enum Skin : uint32 {
-	Skin_M1											=	0x0,
-	Skin_M3											=	0x1,
-	Skin_MW											=	0x2,
-	Skin_WU											=	0x3,
-	Skin_3W											=	0x4,
-	Skin_COUNT										=	0x5,
+enum GameSkin : uint32 {
+	GameSkin_M1											=	0x0,
+	GameSkin_M3											=	0x1,
+	GameSkin_MW											=	0x2,
+	GameSkin_WU											=	0x3,
+	GameSkin_3W											=	0x4,
+	GameSkin_COUNT										=	0x5,
 };
 
 enum GameMode
 {
   GameMode_Edit = 0x0,
-  GameMode_Trial = 0x1,
+  GameMode_Trial = 0x1,	// When testing a level in the editor
   GameMode_NormalPlay = 0x2,
 };
 
@@ -42,29 +42,30 @@ enum MyWorldSceneSkin : uint32 {
 	MyWorldSceneSkin_Underground					=	0x2,
 	MyWorldSceneSkin_Woods							=	0x3,
 	MyWorldSceneSkin_Desert							=	0x4,
-	MyWorldSceneSkin_Magma							=	0x5,
+	MyWorldSceneSkin_Magma							=	0x5,	// Volcano
 	MyWorldSceneSkin_Snow							=	0x6,
-	MyWorldSceneSkin_Night							=	0x7,
+	MyWorldSceneSkin_Night							=	0x7,	// Space
 	MyWorldSceneSkin_COUNT							=	0x8,
 };
 
 enum SceneSet : uint32 {
-	SceneSet_Plain									=	0x0,
+	SceneSet_Plain									=	0x0,	// Ground
 	SceneSet_Underground							=	0x1,
 	SceneSet_Castle									=	0x2,
 	SceneSet_Airship								=	0x3,
-	SceneSet_Water									=	0x4,
-	SceneSet_HauntedHouse							=	0x5,
+	SceneSet_Water									=	0x4,	// Underwater
+	SceneSet_HauntedHouse							=	0x5,	// Ghost House
 	SceneSet_Snow									=	0x6,
 	SceneSet_Desert									=	0x7,
-	SceneSet_Athletic								=	0x8,
-	SceneSet_Woods									=	0x9,
+	SceneSet_Athletic								=	0x8,	// Sky
+	SceneSet_Woods									=	0x9,	// Forest
 	SceneSet_COUNT									=	0xA,
 };
 
 /**
  * @brief 8 bit version of SceneSet enum
  */
+// Why is this a thing? /gq -The Captain
 enum SceneSet8 : uint8 {
 	SceneSet8_Plain									=	0x0,
 	SceneSet8_Underground							=	0x1,
@@ -825,135 +826,135 @@ enum LeftPartsState : uint32 {
 };
 
 enum EditorObjectID : uint32 {
-	EditorObjectID_Ground,							//	Ground
-	EditorObjectID_slope_l30,						//	Gentle Slope
-	EditorObjectID_slope_l45,						//	Steep Slope
-	EditorObjectID_Dokan,							//	Pipe
-	EditorObjectID_Toge,							//	Spike Block
-	EditorObjectID_GroundMushroom,					//	Mushroom Platform
-	EditorObjectID_GroundBox,						//	Semi-Solid
-	EditorObjectID_Bridge,							//	Bridge
-	EditorObjectID_HatenaBlock,						//	Brick Block
-	EditorObjectID_RengaBlock,						//	Question Block
-	EditorObjectID_HardBlock,						//	Hard Block
-	EditorObjectID_ClearBlock,						//	Kaizo Block
-	EditorObjectID_ChikuwaBlock,					//	Donut Block
-	EditorObjectID_OnpuBlock,						//	Note Block
-	EditorObjectID_KumoBlock,						//	Cloud Block
-	EditorObjectID_IceBlock,						//	Ice Block
-	EditorObjectID_Coin,							//	Coin
-	EditorObjectID_10Coin,							//	10/30/50 Coin
-	EditorObjectID_PinkCoin,						//	Key Coin
-	EditorObjectID_SuperKinoko,						//	Super Mushroom
-	EditorObjectID_FireFlower,						//	Fire Flower
-	EditorObjectID_SuperStar,						//	Super Star
-	EditorObjectID_OneUpKinoko,						//	1-Up Mushroom
-	EditorObjectID_SpecialItem,						//	Style Power-Up 1
-	EditorObjectID_Kuribo,							//	Goomba
-	EditorObjectID_Nokonoko,						//	Koopa
-	EditorObjectID_Met,								//	Buzzy Bettle
-	EditorObjectID_TogeMet,							//	Spike Top
-	EditorObjectID_Togezo,							//	Spiny
-	EditorObjectID_Gesso,							//	Blooper
-	EditorObjectID_Pukupuku,						//	Cheep Cheep
-	EditorObjectID_Pakkun,							//	Piranha Plant
-	EditorObjectID_BlackPakkun,						//	Muncher
-	EditorObjectID_Dossun,							//	Thwomp
-	EditorObjectID_ChoroPoo,						//	Monty Mole
-	EditorObjectID_Poo,								//	Rocky Wrench
-	EditorObjectID_Bros,							//	Hammer Bro
-	EditorObjectID_Wanwan,							//	Chain-Chomp
-	EditorObjectID_SunMoon,							//	Sun/Moon
-	EditorObjectID_Hanachan,						//	Wiggler
-	EditorObjectID_Teresa,							//	Boo
-	EditorObjectID_Bubble,							//	Poboboo
-	EditorObjectID_Bombhei,							//	Bob-omb
-	EditorObjectID_Karon,							//	Dry Bones
-	EditorObjectID_FishBone,						//	Fish Bone
-	EditorObjectID_Kameck,							//	Magikoopa
-	EditorObjectID_KoopaClown,						//	Clown Car
-	EditorObjectID_KutsuKuribo,						//	Kuribo's Shoe / Yoshi
-	EditorObjectID_Jugem,							//	Lakitu
-	EditorObjectID_Bunbun,							//	Boom-Boom
-	EditorObjectID_Koopa,							//	Bowser
-	EditorObjectID_KoopaJr,							//	Bowser Jr.
-	EditorObjectID_PSwitch,							//	P-Switch
-	EditorObjectID_PowBlock,						//	POW Block
-	EditorObjectID_JumpStep,						//	Spring
-	EditorObjectID_Key,								//	Key
-	EditorObjectID_Door,							//	Door
-	EditorObjectID_TsutaBlock,						//	Vine
-	EditorObjectID_Yajirushi,						//	Arrow Sign
-	EditorObjectID_MiddleFlag,						//	Checkpoint
-	EditorObjectID_Lift,							//	Lift
-	EditorObjectID_YouganLift,						//	Lava Lift
-	EditorObjectID_Seesaw,							//	Seesaw
-	EditorObjectID_Saw,								//	Saw
-	EditorObjectID_Marumaru,						//	Bumper
-	EditorObjectID_TogeKonbo,						//	Skewer
-	EditorObjectID_BurankoCrane,					//	Swinging Claw
-	EditorObjectID_Burner,							//	Burner
-	EditorObjectID_KillerHoudai,					//	Bullet-Bill Launcher
-	EditorObjectID_MagnumKiller,					//	Bonzai-Bill
-	EditorObjectID_Houdai,							//	Cannon
-	EditorObjectID_Icicle,							//	Icicle
-	EditorObjectID_Tornado,							//	Twister
-	EditorObjectID_OnOffSwitch,						//	On/Off Switch
-	EditorObjectID_OnOffBlock,						//	On/Off Block
-	EditorObjectID_SnakeBlock,						//	Snake Block
-	EditorObjectID_FireBar,							//	Fire Bar
-	EditorObjectID_Hanatari,						//	One-Way Platform
-	EditorObjectID_BeltConveyor,					//	Conveyor Belt
-	EditorObjectID_SlopeConveyor,					//	Sloped Conveyor Belt
-	EditorObjectID_Rail,							//	Rail
-	EditorObjectID_ToumeiDokan,						//	Clear Pipe
-	EditorObjectID_TogeBlock,						//	Spike Block					(3DW)
-	EditorObjectID_GroundBox_3W,					//	Semi-Solid					(3DW)
-	EditorObjectID_SuperHammer,						//	Super Hammer
-	EditorObjectID_Arihei,							//	Ant Trooper
-	EditorObjectID_Fugumannen,						//	Porcupuffer
-	EditorObjectID_PackunPipe,						//	Piranha Creeper
-	EditorObjectID_Pyonchu,							//	Skipsqeak
-	EditorObjectID_Hacchin,							//	Stingby
-	EditorObjectID_Hopper,							//	Hop-Chop
-	EditorObjectID_Donketsu,						//	Bully
-	EditorObjectID_KoopaCar,						//	Car
-	EditorObjectID_MagmaFish,						//	Charvaargh
-	EditorObjectID_WarpBox,							//	Warp Box
-	EditorObjectID_WoodBox,							//	Crate
-	EditorObjectID_BikkuriBlock,					//	Exclamation Block
-	EditorObjectID_OrbitBlock,						//	Track Block
-	EditorObjectID_Chikachika,						//	Blinking Block
-	EditorObjectID_BellTree,						//	Tree
-	EditorObjectID_Trampoline,						//	Trampoline
-	EditorObjectID_Gabon,							//	Spike
-	EditorObjectID_Sambo,							//	Pokey
-	EditorObjectID_PBlock,							//	P-Block
-	EditorObjectID_DashBlock,						//	Dash Block
-	EditorObjectID_SpecialItemExtra,				//	Style Power-Up 2
-	EditorObjectID_KoopaMecha,						//	Mechakoopa
-	EditorObjectID_Lemmy,							//	Lemmy
-	EditorObjectID_Morton,							//	Morton
-	EditorObjectID_Larry,							//	Larry
-	EditorObjectID_Wendy,							//	Wendy
-	EditorObjectID_Iggy,							//	Iggy
-	EditorObjectID_Roy,								//	Roy
-	EditorObjectID_Ludwig,							//	Ludwig
-	EditorObjectID_BoxKiller,						//	Cannon Headdress
-	EditorObjectID_BoxPropeller,					//	Propeller Headdress
-	EditorObjectID_BoxKuribo,						//	Goomba Headdress
-	EditorObjectID_BoxKillerPlayer,					//	Bullet-Bill Headdress
-	EditorObjectID_BoxPow,							//	POW Headdress
-	EditorObjectID_OnOffTrampoline,					//	On/Off Trampoline
-	EditorObjectID_MegaBros,						//	Standalone Sledge Bro		(Crashes in Vanilla)
-	EditorObjectID_DokuKinoko,						//	Standalone Rotten Mushroom	(Crashes in Vanilla)
-	EditorObjectID_NokonokoShell,					//	Standalone Koopa Shell		(Crashes in Vanilla)
-	EditorObjectID_Killer,							//	Standalone Bullet-Bill		(Crashes in Vanilla)
-	EditorObjectID_Stone,							//	Stone						(Crashes in Vanilla)
-	EditorObjectID_Kinopio,							//	Toad						(Crashes in Vanilla)
-	EditorObjectID_Wing,							//	Wing						(Crashes in Vanilla ?)
-	EditorObjectID_parachute,						//	Parachute					(Crashes in Vanilla ?)
-	EditorObjectID_WaterSpeed,						//	Liquid Rise Height			(Crashes in Vanilla ?)
+	EditorObjectID_Ground,
+	EditorObjectID_GentleSlope,
+	EditorObjectID_SteepSlope,
+	EditorObjectID_Pipe,
+	EditorObjectID_SpikeTrap,
+	EditorObjectID_MushroomPlatform,
+	EditorObjectID_SemisolidPlatform,
+	EditorObjectID_Bridge,
+	EditorObjectID_Block,	// Brick/Turn Blocks. Internally called Brick (Renga) Blocks, but called "Blocks" in-game since they represent both
+	EditorObjectID_QuestionBlock,
+	EditorObjectID_HardBlock,
+	EditorObjectID_HiddenBlock,
+	EditorObjectID_DonutBlock,
+	EditorObjectID_NoteBlock,
+	EditorObjectID_CloudBlock,
+	EditorObjectID_IceBlock,
+	EditorObjectID_Coin,
+	EditorObjectID_TenCoin,
+	EditorObjectID_PinkCoin,
+	EditorObjectID_SuperMushroom,
+	EditorObjectID_FireFlower,
+	EditorObjectID_SuperStar,
+	EditorObjectID_OneUpMushroom,
+	EditorObjectID_SpecialItem,
+	EditorObjectID_Goomba,
+	EditorObjectID_KoopaTroopa,
+	EditorObjectID_BuzzyBettle,
+	EditorObjectID_SpikeTop,
+	EditorObjectID_Spiny,
+	EditorObjectID_Blooper,
+	EditorObjectID_CheepCheep,
+	EditorObjectID_PiranhaPlant,
+	EditorObjectID_Muncher,
+	EditorObjectID_Thwomp,
+	EditorObjectID_MontyMole,
+	EditorObjectID_RockyWrench,
+	EditorObjectID_HammerBro,
+	EditorObjectID_ChainChomp,
+	EditorObjectID_AngrySun,
+	EditorObjectID_Wiggler,
+	EditorObjectID_Boo,
+	EditorObjectID_LavaBubble,
+	EditorObjectID_Bobomb,
+	EditorObjectID_DryBones,
+	EditorObjectID_FishBone,
+	EditorObjectID_Kameck,
+	EditorObjectID_ClownCar,
+	EditorObjectID_GoombaShoe,	// Also represents the Yoshi Egg
+	EditorObjectID_Lakitu,
+	EditorObjectID_BoomBoom,
+	EditorObjectID_Bowser,
+	EditorObjectID_BowserJr,
+	EditorObjectID_PSwitch,
+	EditorObjectID_POWBlock,
+	EditorObjectID_Trampoline,
+	EditorObjectID_Key,
+	EditorObjectID_Door,
+	EditorObjectID_Vine,
+	EditorObjectID_ArrowSign,
+	EditorObjectID_Checkpoint,
+	EditorObjectID_Lift,
+	EditorObjectID_LavaLift,
+	EditorObjectID_Seesaw,
+	EditorObjectID_Saw,
+	EditorObjectID_Bumper,
+	EditorObjectID_Skewer,
+	EditorObjectID_SwingingClaw,
+	EditorObjectID_Burner,
+	EditorObjectID_BillBlaster,
+	EditorObjectID_BanzaiBill,
+	EditorObjectID_Cannon,
+	EditorObjectID_Icicle,
+	EditorObjectID_Twister,
+	EditorObjectID_ONOFFSwitch,
+	EditorObjectID_ONOFFBlock,
+	EditorObjectID_SnakeBlock,
+	EditorObjectID_FireBar,
+	EditorObjectID_OneWayWall,
+	EditorObjectID_ConveyorBelt,
+	EditorObjectID_SlopedConveyorBelt,
+	EditorObjectID_Track,
+	EditorObjectID_ClearPipe,
+	EditorObjectID_SpikeBlock,
+	EditorObjectID_SemisolidPlatform3W,
+	EditorObjectID_SuperHammer,
+	EditorObjectID_AntTrooper,
+	EditorObjectID_Porcupuffer,
+	EditorObjectID_PiranhaCreeper,
+	EditorObjectID_Skipsqeak,
+	EditorObjectID_Stingby,
+	EditorObjectID_HopChop,
+	EditorObjectID_Bully,
+	EditorObjectID_KoopaTroopaCar,
+	EditorObjectID_Charvaargh,
+	EditorObjectID_WarpBox,
+	EditorObjectID_Crate,
+	EditorObjectID_ExclamationBlock,
+	EditorObjectID_TrackBlock,
+	EditorObjectID_BlinkingBlock,
+	EditorObjectID_Tree,
+	EditorObjectID_MushroomTrampoline,
+	EditorObjectID_Spike,
+	EditorObjectID_Pokey,
+	EditorObjectID_PBlock,
+	EditorObjectID_DashBlock,
+	EditorObjectID_SpecialItemEX,
+	EditorObjectID_Mechakoopa,
+	EditorObjectID_Lemmy,
+	EditorObjectID_Morton,
+	EditorObjectID_Larry,
+	EditorObjectID_Wendy,
+	EditorObjectID_Iggy,
+	EditorObjectID_Roy,
+	EditorObjectID_Ludwig,
+	EditorObjectID_CannonBox,
+	EditorObjectID_PropellerBox,
+	EditorObjectID_GoombaMask,
+	EditorObjectID_BulletBillMask,
+	EditorObjectID_RedPOWBox,
+	EditorObjectID_ONOFFTrampoline,
+	EditorObjectID_SledgeBro,
+	EditorObjectID_RottenMushroom,
+	EditorObjectID_KoopaShell,
+	EditorObjectID_BulletBill,
+	EditorObjectID_Stone,
+	EditorObjectID_Toad,
+	EditorObjectID_Wing,
+	EditorObjectID_Parachute,
+	EditorObjectID_LiquidHeight,
 	EditorObjectID_SIZE,
 };
 
@@ -1130,153 +1131,153 @@ enum SpriteSoundEffectID8 : uint8 {
 	SpriteSoundEffectID8_None				= 0xFF,
 };
 
-enum PowerUpID : uint32 {
-	PowerUpID_DekaKinoko,							//	Big Mushroom
-	PowerUpID_SuperKonoha,							//	Super Leaf
-	PowerUpID_MantleWing,							//	Cape Feather
-	PowerUpID_PropellerKinoko,						//	Propeller Mushroom
-	PowerUpID_SuperBell,							//	Super Bell
-	PowerUpID_KinokoUSA,							//	SMB2 Mushroom
-	PowerUpID_FrogSuit,								//	Frog Suit
-	PowerUpID_PowerBalloon,							//	Power Balloon
-	PowerUpID_SuperDonguri,							//	Super Acorn
-	PowerUpID_BoomerangFlower,						//	Boomerang Flower
+enum PowerUpID : uint32 { // Special Item and Special Item EX
+	PowerUpID_BigMushroom,
+	PowerUpID_SuperLeaf,
+	PowerUpID_CapeFeather,
+	PowerUpID_PropellerMushroom,
+	PowerUpID_SuperBell,
+	PowerUpID_SMB2Mushroom,
+	PowerUpID_FrogSuit,
+	PowerUpID_PBalloon,
+	PowerUpID_SuperAcorn,
+	PowerUpID_BoomerangFlower,
 };
 
 enum SpriteObjectID : uint16 {
-	SpriteObjectID_Goomba,				//	Goomba
-	SpriteObjectID_Koopa,				//	Koopa
-	SpriteObjectID_Piranha,				//	Piranha Plant
-	SpriteObjectID_HammerBro,			//	Hammer Bro
-	SpriteObjectID_BrickBlock,			//	Brick Block
-	SpriteObjectID_QuestionBlock,		//	Question Block
-	SpriteObjectID_HardBlock,			//	Hard Block
-	SpriteObjectID_Ground,				//	Ground
-	SpriteObjectID_Coin,				//	Coin
-	SpriteObjectID_Pipe,				//	Pipe
-	SpriteObjectID_Spring,				//	Spring
-	SpriteObjectID_Lift,				//	Lift
-	SpriteObjectID_Thwomp,				//	Thwomp
-	SpriteObjectID_BillBlaster,			//	Bullet-Bill Launcher
-	SpriteObjectID_MushroomPlatform,	//	Mushroom Platform
-	SpriteObjectID_Bobomb,				//	Bob-omb
-	SpriteObjectID_Semisolid2D,			//	Semi-Solid
-	SpriteObjectID_Bridge,				//	Bridge
-	SpriteObjectID_PSwitch,				//	P-Switch
-	SpriteObjectID_POWBlock,			//	POW Block
-	SpriteObjectID_SuperMushroom,		//	Super Mushroom
-	SpriteObjectID_DonutBlock,			//	Donut Block
-	SpriteObjectID_CloudBlock,			//	Cloud Block
-	SpriteObjectID_NoteBlock,			//	Note Block
-	SpriteObjectID_FireBar,				//	Fire Bar
-	SpriteObjectID_Spiny,				//	Spiny
-	SpriteObjectID_GoalGround,			//	Goal Ground
-	SpriteObjectID_GoalPole,			//	Goal Pole
-	SpriteObjectID_BuzzyBeetle,			//	Buzzy Beetle
-	SpriteObjectID_HiddenBlock,			//	Kaizo Block
-	SpriteObjectID_Lakitu,				//	Lakitu
-	SpriteObjectID_LakituCloud,			//	Lakitu Cloud
-	SpriteObjectID_BanziBill,			//	Banzai Bill
-	SpriteObjectID_LifeMushroom,		//	1-Up Mushroom
-	SpriteObjectID_FireFlower,			//	Fire Flower
-	SpriteObjectID_SuperStar,			//	Super Star
-	SpriteObjectID_LavaLift,			//	Lava Lift
-	SpriteObjectID_StartGround,			//	Start Ground
-	SpriteObjectID_StartSignboard,		//	Start Sign
-	SpriteObjectID_Magikoopa,			//	Magikoopa
-	SpriteObjectID_SpikeTop,			//	Spike-Top
-	SpriteObjectID_Boo,					//	Boo
-	SpriteObjectID_KoopaClownCar,		//	Clown Car
-	SpriteObjectID_SpikeTrap,			//	Spike Block
-	SpriteObjectID_SpecialItem1,		//	Style Power-Up 1
-	SpriteObjectID_ShoeorYoshiEgg,		//	Kuribo's Shoe / Yoshi
-	SpriteObjectID_DryBones,			//	Dry Bones
-	SpriteObjectID_Cannon,				//	Cannon
-	SpriteObjectID_Blooper,				//	Blooper
-	SpriteObjectID_CastleBridge,		//	Castle Bridge
-	SpriteObjectID_HopChops,			//	Hop-Chop
-	SpriteObjectID_Skipsqueak,			//	SkipSqueak
-	SpriteObjectID_Wiggler,				//	Wiggler
-	SpriteObjectID_Conveyor,			//	Conveyor
-	SpriteObjectID_Burner,				//	Burner
-	SpriteObjectID_WarpDoor,			//	Door
-	SpriteObjectID_CheepCheep,			//	Cheep Cheep
-	SpriteObjectID_Muncher,				//	Muncher
-	SpriteObjectID_RockyWrench,			//	Rocky Wrench
-	SpriteObjectID_Track,				//	Track
-	SpriteObjectID_LavaBubble,			//	Podoboo
-	SpriteObjectID_ChainChomp,			//	Chain Chomp
-	SpriteObjectID_Bowser,				//	Bowser
-	SpriteObjectID_IceBlock,			//	Ice Block
-	SpriteObjectID_Vine,				//	Vine
-	SpriteObjectID_Stingby,				//	Vine
-	SpriteObjectID_ArrowSign,			//	Arrow Sign
-	SpriteObjectID_OneWayWall,			//	One-Way Platform
-	SpriteObjectID_Grinder,				//	Saw
-	SpriteObjectID_Player,				//	Player
-	SpriteObjectID_BigCoin,				//	10/30/50 Coin
-	SpriteObjectID_3DWSemisolid,		//	Semi-Solid	(3DW)
-	SpriteObjectID_KoopaTroopaCar,		//	Koopa Car
-	SpriteObjectID_Toad,				//	Toad
-	SpriteObjectID_Spike,				//	Spike
-	SpriteObjectID_Stone,				//	Stone
-	SpriteObjectID_Twister,				//	Twister
-	SpriteObjectID_Boomboom,			//	Boom-Boom
-	SpriteObjectID_Pokey,				//	Pokey
-	SpriteObjectID_PBlock,				//	P-Block
-	SpriteObjectID_DashBlock,			//	Dash Block
-	SpriteObjectID_SpecialItem2,		//	Style Power-Up 2
-	SpriteObjectID_Bumper,				//	Bumper
-	SpriteObjectID_Skewer,				//	Skewer
-	SpriteObjectID_SnakeBlock,			//	Snake Block
-	SpriteObjectID_TrackBlock,			//	Track Block
-	SpriteObjectID_Charvaargh,			//	Charvaargh
-	SpriteObjectID_GentleSlope,			//	Gentle Slope
-	SpriteObjectID_SteepSlope,			//	Steep Slope
-	SpriteObjectID_AutoscrollCamera,	//	Autoscroll Camera
-	SpriteObjectID_Checkpoint,			//	Checkpoint
-	SpriteObjectID_Seesaw,				//	Seesaw
-	SpriteObjectID_PinkCoin,			//	Key Coin
-	SpriteObjectID_ClearPipe,			//	Clear Pipe
-	SpriteObjectID_ConveyorBeltSlope,	//	Sloped Conveyor Belt
-	SpriteObjectID_Key,					//	Key
-	SpriteObjectID_AntTrooper,			//	Ant-Trooper
-	SpriteObjectID_WarpBox,				//	Warp Box
-	SpriteObjectID_BowserJr,			//	Bowser Jr.
-	SpriteObjectID_ONOFFSwitch,			//	On/Off Switch
-	SpriteObjectID_DottedLineBlock,		//	On/Off Block
-	SpriteObjectID_LavaEditor,			//	Liquid Rise Height	(?)
-	SpriteObjectID_MontyMole,			//	Monty Mole
-	SpriteObjectID_FishBone,			//	Fish Bone
-	SpriteObjectID_AngrySun,			//	Sun/Moon
-	SpriteObjectID_SwingingClaw,		//	Swinging Claw
-	SpriteObjectID_Tree,				//	Tree
-	SpriteObjectID_PiranhaCreeper,		//	Piranha Creeper
-	SpriteObjectID_BlinkingBlock,		//	Blinking Block
-	SpriteObjectID_SoundEffect,			//	Sound Effect
-	SpriteObjectID_SpikeBlock,			//	Spike Block	(3DW)
-	SpriteObjectID_Mechakoopa,			//	Mechakoopa
-	SpriteObjectID_Crate,				//	Crate
-	SpriteObjectID_MushroomTrampoline,	//	Trampoline
-	SpriteObjectID_Porcupuffer,			//	Porcupuffer
-	SpriteObjectID_GoalToadette,		//	Goal Toadette
-	SpriteObjectID_SpecialItemEX,		//	Super Hammer	(?)
-	SpriteObjectID_Bully,				//	Bully
-	SpriteObjectID_Icicle,				//	Icicle
-	SpriteObjectID_ExclamationBlock,	//	Exclamation Block
-	SpriteObjectID_Lemmy,				//	Lemmy
-	SpriteObjectID_Morton,				//	Morton
-	SpriteObjectID_Larry,				//	Larry
-	SpriteObjectID_Wendy,				//	Wendy
-	SpriteObjectID_Iggy,				//	Iggy
-	SpriteObjectID_Roy,					//	Roy
-	SpriteObjectID_Ludwig,				//	Ludwig
-	SpriteObjectID_CannonBox,			//	Cannon Headdress
-	SpriteObjectID_PropellerBox,		//	Propeller Headdress
-	SpriteObjectID_GoombaMask,			//	Goomba Headdress
-	SpriteObjectID_BulletBillMask,		//	Bullet-Bill Headdress
-	SpriteObjectID_RedPOWBox,			//	Red POW Block	(?)
-	SpriteObjectID_ONOFFTrampoline,		//	On/Off Trampoline
+	SpriteObjectID_Goomba,
+	SpriteObjectID_KoopaTroopa,
+	SpriteObjectID_PiranhaPlant,
+	SpriteObjectID_HammerBro,
+	SpriteObjectID_Block,
+	SpriteObjectID_QuestionBlock,
+	SpriteObjectID_HardBlock,
+	SpriteObjectID_Ground,
+	SpriteObjectID_Coin,
+	SpriteObjectID_Pipe,
+	SpriteObjectID_Trampoline,
+	SpriteObjectID_Lift,
+	SpriteObjectID_Thwomp,
+	SpriteObjectID_BillBlaster,	
+	SpriteObjectID_MushroomPlatform,
+	SpriteObjectID_Bobomb,
+	SpriteObjectID_SemisolidPlatform,
+	SpriteObjectID_Bridge,
+	SpriteObjectID_PSwitch,
+	SpriteObjectID_POWBlock,
+	SpriteObjectID_SuperMushroom,
+	SpriteObjectID_DonutBlock,
+	SpriteObjectID_CloudBlock,
+	SpriteObjectID_NoteBlock,
+	SpriteObjectID_FireBar,
+	SpriteObjectID_Spiny,
+	SpriteObjectID_GoalGround,
+	SpriteObjectID_GoalPole,
+	SpriteObjectID_BuzzyBeetle,
+	SpriteObjectID_HiddenBlock,
+	SpriteObjectID_Lakitu,
+	SpriteObjectID_LakituCloud,
+	SpriteObjectID_BanzaiBill,
+	SpriteObjectID_1UpMushroom,
+	SpriteObjectID_FireFlower,
+	SpriteObjectID_SuperStar,
+	SpriteObjectID_LavaLift,
+	SpriteObjectID_StartGround,
+	SpriteObjectID_StartSignboard,
+	SpriteObjectID_Magikoopa,
+	SpriteObjectID_SpikeTop,
+	SpriteObjectID_Boo,
+	SpriteObjectID_KoopaClownCar,
+	SpriteObjectID_SpikeTrap,
+	SpriteObjectID_SpecialItem1,
+	SpriteObjectID_GoombaShoe,
+	SpriteObjectID_DryBones,
+	SpriteObjectID_Cannon,
+	SpriteObjectID_Blooper,
+	SpriteObjectID_CastleBridge,
+	SpriteObjectID_HopChop,
+	SpriteObjectID_Skipsqueak,
+	SpriteObjectID_Wiggler,
+	SpriteObjectID_ConveyorBelt,
+	SpriteObjectID_Burner,
+	SpriteObjectID_WarpDoor,
+	SpriteObjectID_CheepCheep,
+	SpriteObjectID_Muncher,
+	SpriteObjectID_RockyWrench,
+	SpriteObjectID_Track,
+	SpriteObjectID_LavaBubble,
+	SpriteObjectID_ChainChomp,
+	SpriteObjectID_Bowser,
+	SpriteObjectID_IceBlock,
+	SpriteObjectID_Vine,
+	SpriteObjectID_Stingby,
+	SpriteObjectID_ArrowSign,
+	SpriteObjectID_OneWayWall,
+	SpriteObjectID_Grinder,
+	SpriteObjectID_Player,
+	SpriteObjectID_10Coin,
+	SpriteObjectID_SemisolidPlatform3W,
+	SpriteObjectID_KoopaTroopaCar,
+	SpriteObjectID_Toad,
+	SpriteObjectID_Spike,
+	SpriteObjectID_Stone,
+	SpriteObjectID_Twister,
+	SpriteObjectID_BoomBoom,
+	SpriteObjectID_Pokey,
+	SpriteObjectID_PBlock,
+	SpriteObjectID_DashBlock,
+	SpriteObjectID_SpecialItem2,
+	SpriteObjectID_Bumper,
+	SpriteObjectID_Skewer,
+	SpriteObjectID_SnakeBlock,
+	SpriteObjectID_TrackBlock,
+	SpriteObjectID_Charvaargh,
+	SpriteObjectID_GentleSlope,
+	SpriteObjectID_SteepSlope,
+	SpriteObjectID_AutoscrollCamera,
+	SpriteObjectID_Checkpoint,
+	SpriteObjectID_Seesaw,
+	SpriteObjectID_PinkCoin,
+	SpriteObjectID_ClearPipe,
+	SpriteObjectID_SlopedConveyorBelt,
+	SpriteObjectID_Key,
+	SpriteObjectID_AntTrooper,
+	SpriteObjectID_WarpBox,
+	SpriteObjectID_BowserJr,
+	SpriteObjectID_ONOFFSwitch,
+	SpriteObjectID_DottedLineBlock,
+	SpriteObjectID_LiquidHeight,
+	SpriteObjectID_MontyMole,
+	SpriteObjectID_FishBone,
+	SpriteObjectID_AngrySun,
+	SpriteObjectID_SwingingClaw,
+	SpriteObjectID_Tree,
+	SpriteObjectID_PiranhaCreeper,
+	SpriteObjectID_BlinkingBlock,
+	SpriteObjectID_SoundEffect,
+	SpriteObjectID_SpikeBlock,
+	SpriteObjectID_Mechakoopa,
+	SpriteObjectID_Crate,
+	SpriteObjectID_MushroomTrampoline,
+	SpriteObjectID_Porcupuffer,
+	SpriteObjectID_GoalToadette,
+	SpriteObjectID_SpecialItemEX,
+	SpriteObjectID_Bully,
+	SpriteObjectID_Icicle,
+	SpriteObjectID_ExclamationBlock,
+	SpriteObjectID_Lemmy,
+	SpriteObjectID_Morton,
+	SpriteObjectID_Larry,
+	SpriteObjectID_Wendy,
+	SpriteObjectID_Iggy,
+	SpriteObjectID_Roy,
+	SpriteObjectID_Ludwig,
+	SpriteObjectID_CannonBox,
+	SpriteObjectID_PropellerBox,
+	SpriteObjectID_GoombaMask,
+	SpriteObjectID_BulletBillMask,
+	SpriteObjectID_RedPOWBox,
+	SpriteObjectID_ONOFFTrampoline,
 	SpriteObjectID_None	= 0xFFFF,
 };
 
@@ -1291,7 +1292,7 @@ enum ActorProfileID : uint32
   ActorProfileID_GoalM3 = 0x5,
   ActorProfileID_GoalMW = 0x6,
   ActorProfileID_GoalCastle = 0x7,
-  ActorProfileID_Lift2D = 0x8,
+  ActorProfileID_Lift = 0x8,
   ActorProfileID_CloudLift = 0x9,
   ActorProfileID_TrialStartLift = 0xA,	// The pink platform that spawns when you start testing a level without being above ground
   ActorProfileID_FlimsyLift = 0xB,
@@ -1309,7 +1310,7 @@ enum ActorProfileID : uint32
   ActorProfileID_OneWayWall = 0x17,
   ActorProfileID_Seesaw = 0x18,
   ActorProfileID_Key = 0x19,
-  ActorProfileID_Bubble = 0x1A,
+  ActorProfileID_Bubble = 0x1A,	// The bubble that respawning players/keys/clear conditions/etc. spawn in. Not to be confused with LavaBubble
   ActorProfileID_Tree = 0x1B,
   ActorProfileID_SwingingClaw = 0x1C,
   ActorProfileID_AngrySun = 0x1D,
@@ -1326,7 +1327,7 @@ enum ActorProfileID : uint32
   ActorProfileID_HardBlock = 0x28,
   ActorProfileID_CloudBlock = 0x29,
   ActorProfileID_QuestionBlock = 0x2A,
-  ActorProfileID_Block = 0x2B,	// Brick/Turn Blocks. Internally called Brick (Renga) Blocks, but called "Blocks" in-game
+  ActorProfileID_Block = 0x2B,	// Brick/Turn Blocks. Internally called Brick (Renga) Blocks, but called "Blocks" in-game since they represent both
   ActorProfileID_HiddenBlock = 0x2C,
   ActorProfileID_Vine = 0x2D,
   ActorProfileID_Skewer = 0x2E,
@@ -1573,7 +1574,7 @@ enum ActorProfileID : uint32
   ActorProfileID_WendyRing = 0x11E,
   ActorProfileID_LemmyBall = 0x11F,
   ActorProfileID_MortonPoundFire = 0x120,
-  ActorProfileID_KoopalingMagicM3 = 0x121,
+  ActorProfileID_KoopalingMagicM3 = 0x121,	// Not sure if this is *specifically* for M3 or not, but the internal string suggests it is
   ActorProfileID_Missile = 0x122,
   ActorProfileID_LakituCloud = 0x123,
   ActorProfileID_EnemyTowerManager = 0x124,
@@ -1654,7 +1655,7 @@ enum ActorProfileID : uint32
   ActorProfileID_EditMechakoopa = 0x16E,
   ActorProfileID_EditBoomBoom = 0x16F,
   ActorProfileID_EditCharvaargh = 0x170,
-  ActorProfileID_EditBlock = 0x171,	// Brick/Turn Blocks. Internally called Brick (Renga) Blocks, but called "Blocks" in-game
+  ActorProfileID_EditBlock = 0x171,	// Brick/Turn Blocks. Internally called Brick (Renga) Blocks, but called "Blocks" in-game since they represent both
   ActorProfileID_EditQuestionBlock = 0x172,
   ActorProfileID_EditSpikeTrap = 0x173,
   ActorProfileID_EditHardBlock = 0x174,
@@ -2181,7 +2182,7 @@ enum TilemapCat : uint32 {
 enum EditRing2DPage {
 	EditRing2DPage_Terrain1	=	0,
     EditRing2DPage_Terrain2	=	1,
-    EditRing2DPage_Items1	=	2,
+    EditRing2DPage_Items	=	2,
     EditRing2DPage_Enemies1	=	3,
     EditRing2DPage_Enemies2	=	4,
     EditRing2DPage_Enemies3	=	5,
@@ -2212,8 +2213,8 @@ enum EditRingSoundPage {
     EditRingSoundPage_Feelings2		=	1,
     EditRingSoundPage_Stingers1		=	2,
     EditRingSoundPage_Stingers2		=	3,
-    EditRingSoundPage_Reactions1	=	4,
-    EditRingSoundPage_Animations1	=	5,
+    EditRingSoundPage_Reactions		=	4,
+    EditRingSoundPage_Animations	=	5,
     EditRingSoundPage_Music1		=	6,
     EditRingSoundPage_Music2		=	7,
 };

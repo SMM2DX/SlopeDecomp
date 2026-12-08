@@ -63,7 +63,7 @@ void WriteAdrlInst(exl::armv8::reg::Register reg, uintptr_t source, uintptr_t de
 }
 
 static constexpr u16 s_NewButtonIndexMax					= 0x72;
-static constexpr u16 s_NewSceneCount						= 0x14;
+static constexpr u16 s_NewSceneCount						= 0x0E; // new max will eventually be 0x14
 
 void patchGetButton() {
 	exl::patch::CodePatcher codePatcher(0x18CC450);
@@ -211,6 +211,19 @@ HOOK_DEFINE_REPLACE(ReplaceSceneSetEnum) {
 			"magma",
 			"tower",
 			"beach"
+			/* 
+			// The Captain's suggested theme order (0x13)
+			"pipe",					// Pipe Land: OOB Ground
+			"pipeunderground",		// Sewer: OOB Underground
+			"magma",				// Volcano: OOB Castle
+			"innerairship",			// Inside Airship: OOB Airship
+			"coast",				// Beach: OOB Underwater
+			"outerhauntedhouse",	// Outside Ghost House: OOB Ghost House
+			"factory",				// Factory: OOB Snow (this one doesn't make sense but whatever)
+			"mountain",				// Mountain: OOB Desert
+			"night",				// Space: OOB Sky
+			"ruins"					// Autumn / Ruins: OOB Forest
+			*/
 		};
 		return s_pArray;
 	}
@@ -241,6 +254,23 @@ void patchSceneSetToSceneNameArray() {
 		DECLARE_SCENE_SET_THEME(Beach,i,0x0E)
 		//Logging.Log("[patchSceneSetToSceneNameArray] %02d: %s", i, s_NewSceneSetToSceneNameArray[i].mStringTop);
 	}
+	// The Captain's suggested theme order
+	/*
+	for (auto i = s_SceneSetToSceneNameArraySize; i < s_NewSceneSetToSceneNameArraySize; ++i) {
+		s_NewSceneSetToSceneNameArray[i] = SceneSetToSceneNameArray[0];
+		DECLARE_SCENE_SET_THEME(Pipe,i,0x0A)
+		DECLARE_SCENE_SET_THEME(Pipeunderground,i,0x0B)
+		DECLARE_SCENE_SET_THEME(Magma,i,0x0C)
+		DECLARE_SCENE_SET_THEME(Innerairship,i,0x0D)
+		DECLARE_SCENE_SET_THEME(Coast,i,0x0E)
+		DECLARE_SCENE_SET_THEME(Outerhauntedhouse,i,0x0F)
+		DECLARE_SCENE_SET_THEME(Factory,i,0x10)
+		DECLARE_SCENE_SET_THEME(Mountain,i,0x11)
+		DECLARE_SCENE_SET_THEME(Night,i,0x12)
+		DECLARE_SCENE_SET_THEME(Ruins,i,0x13)
+		//Logging.Log("[patchSceneSetToSceneNameArray] %02d: %s", i, s_NewSceneSetToSceneNameArray[i].mStringTop);
+	}
+	*/
 
 	WriteAdrlInst(exl::armv8::reg::X22, 0x18C90F4, reinterpret_cast<uintptr_t>(s_NewSceneSetToSceneNameArray.data()));
 }
@@ -251,7 +281,7 @@ void patchSceneSetToSceneNameArray() {
 static constexpr u16 s_BGMThemeArraySize			= 0x0A;
 static constexpr u16 s_NewBGMThemeArraySize			= s_NewSceneCount;
 static std::array<char*, s_NewBGMThemeArraySize>	s_NewBGMThemeArray_Edit;
-static std::array<char*, s_NewBGMThemeArraySize>	s_NewBGMThemeArray_EditLesson;
+static std::array<char*, s_NewBGMThemeArraySize>	s_NewBGMThemeArray_EditLesson; // Not necessary to add new lesson BGM files; this is just here because the other arrays are getting extended already
 static std::array<char*, s_NewBGMThemeArraySize>	s_NewBGMThemeArray_Day;
 static std::array<char*, s_NewBGMThemeArraySize>	s_NewBGMThemeArray_DayHurry;
 static std::array<char*, s_NewBGMThemeArraySize>	s_NewBGMThemeArray_Night;
@@ -301,6 +331,42 @@ void patchBGMThemeArrays() {
 		}
 		Logging.Log("[patchBGMThemeArrays] %02d: %s", i, s_NewBGMThemeArray_Edit[i]);
 	}
+	// The Captain's suggeseted theme order
+	/*
+	for (auto i = s_BGMThemeArraySize; i < s_NewBGMThemeArraySize; i++) {
+		if (i == 0x0A)	{
+			DECLARE_BGM_THEME(Pipe,i);
+		}
+		else if (i == 0x0B)	{
+			DECLARE_BGM_THEME(Pipeunderground,i);
+		}
+		else if (i == 0x0C)	{
+			DECLARE_BGM_THEME(Magma,i);
+		}
+		else if (i == 0x0D)	{
+			DECLARE_BGM_THEME(Innerairship,i);
+		}
+		else if (i == 0x0E)	{
+			DECLARE_BGM_THEME(Coast,i);
+		}
+		else if (i == 0x0F)	{
+			DECLARE_BGM_THEME(Outerhauntedhouse,i);
+		}
+		else if (i == 0x10)	{
+			DECLARE_BGM_THEME(Factory,i);
+		}
+		else if (i == 0x11)	{
+			DECLARE_BGM_THEME(Mountain,i);
+		}
+		else if (i == 0x12)	{
+			DECLARE_BGM_THEME(Night,i);
+		}
+		else if (i == 0x13)	{
+			DECLARE_BGM_THEME(Ruins,i);
+		}
+		Logging.Log("[patchBGMThemeArrays] %02d: %s", i, s_NewBGMThemeArray_Edit[i]);
+	}
+	*/
 
 	WriteAdrlInst(exl::armv8::reg::X10,	0x17A602C, reinterpret_cast<uintptr_t>(s_NewBGMThemeArray_Edit.data()));
 	WriteAdrlInst(exl::armv8::reg::X11,	0x17A6020, reinterpret_cast<uintptr_t>(s_NewBGMThemeArray_EditLesson.data()));
@@ -329,7 +395,7 @@ HOOK_DEFINE_TRAMPOLINE(printFromStartTime) {
 	}
 };
 
-HOOK_DEFINE_TRAMPOLINE(UIEditLeftMenuSeq_sub_67) {
+HOOK_DEFINE_TRAMPOLINE(UIEditLeftMenuSeq_sub_67) { // six seeeeveeeeen
 	static void Callback(UISys::SequenceBase *thisPtr, UISys::ButtonActionCallbackArg *buttonActionCallbackArg) {
 		//Logging.Log("[UIEditLeftMenuSeq_sub_67] %u", buttonActionCallbackArg->buttonIndex);
 		
@@ -649,43 +715,75 @@ static EditorObjectID* cModded3DRingTable[] {
 #pragma region PaletteRingsPatch
 
 // -- Modded rings --
-static const EditorObjectID cModdedTerrain1PartsTable[] {
-    EditorObjectID_Ground,
-    EditorObjectID_slope_l45,
-    EditorObjectID_slope_l30,
-    EditorObjectID_Dokan,
-    EditorObjectID_ToumeiDokan,
-    EditorObjectID_Toge,
-    EditorObjectID_GroundMushroom,
-    EditorObjectID_GroundBox,
-    EditorObjectID_Bridge,
+// 12 slots per ring MAX; any more crashes
+static const EditorObjectID cModded2DTerrain1PartsTable[] {
+	EditorObjectID_Ground,
+	EditorObjectID_SteepSlope,
+	EditorObjectID_GentleSlope,
+	EditorObjectID_Pipe,
+	EditorObjectID_ClearPipe,
+	EditorObjectID_SpikeTrap,
+	EditorObjectID_MushroomPlatform,
+	EditorObjectID_SemisolidPlatform,
+	EditorObjectID_Bridge,
 };
-static const EditorObjectID cModdedGizmos3PartsTable[] {
-    EditorObjectID_Lift,
-    EditorObjectID_YouganLift,
-    EditorObjectID_Seesaw,
-    EditorObjectID_Saw,
-    EditorObjectID_Marumaru,
-    EditorObjectID_TogeKonbo,
-    EditorObjectID_BurankoCrane,
-    EditorObjectID_Stone,
-	EditorObjectID_Kinopio,
-	EditorObjectID_MegaBros,
-	EditorObjectID_NokonokoShell,
-	EditorObjectID_Killer,
+static const EditorObjectID cModded2DItemsPartsTable[] {
+	EditorObjectID_Coin,
+	EditorObjectID_10Coin,
+	EditorObjectID_PinkCoin,
+	EditorObjectID_SuperMushroom,
+	EditorObjectID_FireFlower,
+	EditorObjectID_SpecialItem,
+	EditorObjectID_SpecialItemEX,
+	EditorObjectID_SuperStar,
+	EditorObjectID_1UpMushroom,
+	EditorObjectID_RottenMushroom,
+	EditorObjectID_GoombaShoe,
 };
-static const EditorObjectID cModdedGizmos4PartsTable[] {
-    EditorObjectID_OnOffSwitch,
-    EditorObjectID_OnOffBlock,
-    EditorObjectID_SnakeBlock,
-    EditorObjectID_FireBar,
-    EditorObjectID_Hanatari,
-    EditorObjectID_BeltConveyor,
-    EditorObjectID_Rail,
-    EditorObjectID_TogeBlock,
-    EditorObjectID_OrbitBlock,
-    EditorObjectID_DashBlock,
-    EditorObjectID_Chikachika,
+static const EditorObjectID cModded2DEnemies1PartsTable[] {
+	EditorObjectID_Goomba,
+	EditorObjectID_KoopaTroopa,
+	EditorObjectID_KoopaShell,
+	EditorObjectID_BuzzyBeetle,
+	EditorObjectID_SpikeTop,
+	EditorObjectID_Spiny,
+	EditorObjectID_Blooper,
+	EditorObjectID_CheepCheep,
+};
+static const EditorObjectID cModded2DGizmos1PartsTable[] {
+	EditorObjectID_Burner,
+	EditorObjectID_BillBlaster,
+	EditorObjectID_BulletBill,
+	EditorObjectID_BanzaiBill,
+	EditorObjectID_Cannon,
+	EditorObjectID_Icicle,
+	EditorObjectID_Twister,
+};
+static const EditorObjectID cModded2DGizmos3PartsTable[] {
+	EditorObjectID_Lift,
+	EditorObjectID_LavaLift,
+	EditorObjectID_Seesaw,
+	EditorObjectID_SnakeBlock,
+	EditorObjectID_Saw,
+	EditorObjectID_Bumper,
+	EditorObjectID_Skewer,
+	EditorObjectID_SwingingClaw,
+	EditorObjectID_Stone,
+	EditorObjectID_Toad,
+};
+static const EditorObjectID cModded2DGizmos4PartsTable[] {
+	EditorObjectID_ONOFFSwitch,
+	EditorObjectID_ONOFFBlock,
+	EditorObjectID_FireBar,
+	EditorObjectID_OneWayWall,
+	EditorObjectID_ConveyorBelt,
+	EditorObjectID_Track,
+	EditorObjectID_SpikeBlock,
+	EditorObjectID_TrackBlock,
+	EditorObjectID_ONOFFTrampoline,
+	EditorObjectID_MushroomTrampoline,
+	EditorObjectID_DashBlock,
+	EditorObjectID_BlinkingBlock,
 };
 
 // Global variable needed, as the patchExtraItemsIn2DRings hook returns a pointer which does not exist for local variables
@@ -697,26 +795,50 @@ HOOK_DEFINE_TRAMPOLINE(patchExtraItemsIn2DRings) {
         // To add more entries, just add another case to this switch-case and add another modded parts table, just as above.
         switch (ringEntry) {
             case EditRing2DPage_Terrain1: {
-                if (ringPartSlot > ARRAY_LENGTH(cModdedTerrain1PartsTable)) {
-                    currentPart = cModdedTerrain1PartsTable[0];
+                if (ringPartSlot > ARRAY_LENGTH(cModded2DTerrain1PartsTable)) {
+                    currentPart = cModded2DTerrain1PartsTable[0];
                 } else {
-                    currentPart = cModdedTerrain1PartsTable[ringPartSlot];
+                    currentPart = cModded2DTerrain1PartsTable[ringPartSlot];
+                }
+                return &currentPart;
+            }
+            case EditRing2DPage_Items: {
+               if (ringPartSlot > ARRAY_LENGTH(cModded2DItemsPartsTable)) {
+                    currentPart = cModded2DItemsPartsTable[0];
+                } else {
+                    currentPart = cModded2DItemsPartsTable[ringPartSlot];
+                }
+                return &currentPart;
+            }
+            case EditRing2DPage_Enemies1: {
+               if (ringPartSlot > ARRAY_LENGTH(cModded2DEnemies1PartsTable)) {
+                    currentPart = cModded2DEnemies1PartsTable[0];
+                } else {
+                    currentPart = cModded2DEnemies1PartsTable[ringPartSlot];
+                }
+                return &currentPart;
+            }
+            case EditRing2DPage_Gizmos1: {
+               if (ringPartSlot > ARRAY_LENGTH(cModded2DGizmos1PartsTable)) {
+                    currentPart = cModded2DGizmos1PartsTable[0];
+                } else {
+                    currentPart = cModded2DGizmos1PartsTable[ringPartSlot];
                 }
                 return &currentPart;
             }
             case EditRing2DPage_Gizmos3: {
-               if (ringPartSlot > ARRAY_LENGTH(cModdedGizmos3PartsTable)) {
-                    currentPart = cModdedGizmos3PartsTable[0];
+               if (ringPartSlot > ARRAY_LENGTH(cModded2DGizmos3PartsTable)) {
+                    currentPart = cModded2DGizmos3PartsTable[0];
                 } else {
-                    currentPart = cModdedGizmos3PartsTable[ringPartSlot];
+                    currentPart = cModded2DGizmos3PartsTable[ringPartSlot];
                 }
                 return &currentPart;
             }
             case EditRing2DPage_Gizmos4: {
-              if (ringPartSlot > ARRAY_LENGTH(cModdedGizmos4PartsTable)) {
-                    currentPart = cModdedGizmos4PartsTable[0];
+              if (ringPartSlot > ARRAY_LENGTH(cModded2DGizmos4PartsTable)) {
+                    currentPart = cModded2DGizmos4PartsTable[0];
                 } else {
-                    currentPart = cModdedGizmos4PartsTable[ringPartSlot];
+                    currentPart = cModded2DGizmos4PartsTable[ringPartSlot];
                 }
                 return &currentPart;
             }
@@ -728,26 +850,50 @@ HOOK_DEFINE_TRAMPOLINE(patchExtraItemsIn2DRings) {
 };
 
 void patchPaletteRingSize() {
-	exl::patch::CodePatcher codePatcher(0x23D85E4);
-	codePatcher.Write<uint32>(ARRAY_LENGTH(cModdedTerrain1PartsTable));
-	codePatcher.Seek(0x23D860C);
-	codePatcher.Write<uint32>(ARRAY_LENGTH(cModdedGizmos3PartsTable));
-	codePatcher.Seek(0x23D8610);
-	codePatcher.Write<uint32>(ARRAY_LENGTH(cModdedGizmos4PartsTable));
+	exl::patch::CodePatcher codePatcher(0x23D85E4); // Terrain 1
+	codePatcher.Write<uint32>(ARRAY_LENGTH(cModded2DTerrain1PartsTable));
+	codePatcher.Seek(0x23D85EC); // Items
+	codePatcher.Write<uint32>(ARRAY_LENGTH(cModded2DItemsPartsTable));
+	codePatcher.Seek(0x23D85F0); // Enemies 1
+	codePatcher.Write<uint32>(ARRAY_LENGTH(cModded2DEnemies1PartsTable));
+	codePatcher.Seek(0x23D8608); // Gizmos 1
+	codePatcher.Write<uint32>(ARRAY_LENGTH(cModded2DGizmos1PartsTable));
+	codePatcher.Seek(0x23D860C); // Gizmos 3
+	codePatcher.Write<uint32>(ARRAY_LENGTH(cModded2DGizmos3PartsTable));
+	codePatcher.Seek(0x23D8610); // Gizmos 4
+	codePatcher.Write<uint32>(ARRAY_LENGTH(cModded2DGizmos4PartsTable));
 }
 
 #pragma endregion
 
+// Prevents crashing when placing certain objects from rings 
 HOOK_DEFINE_TRAMPOLINE(IndexTrampolineHook) {
 	static void Callback(void *x0) {
 		Orig(x0);
 		auto pPlaceIndex = exl::util::pointer_path::FollowSafe<s32, 0x2A93D88, 0x28 + (EditorObjectID_Stone << 3)>();
+		// SpriteObjectID_RottenMushroom doesn't exist?
+		pPlaceIndex = exl::util::pointer_path::FollowSafe<s32, 0x2A93D88, 0x28 + (EditorObjectID_RottenMushroom << 3)>();
+		if (pPlaceIndex && *pPlaceIndex != SpriteObjectID_1UpMushroom) {
+			*pPlaceIndex = SpriteObjectID_1UpMushroom;
+		}
+		// Stone fix (Not useable in M1 atm)
 		if (pPlaceIndex && *pPlaceIndex != SpriteObjectID_Stone) {
 			*pPlaceIndex = SpriteObjectID_Stone;
 		}
-		pPlaceIndex = exl::util::pointer_path::FollowSafe<s32, 0x2A93D88, 0x28 + (EditorObjectID_Kinopio << 3)>();
+		// Toad fix (only for WU, still crashes in other styles)
+		pPlaceIndex = exl::util::pointer_path::FollowSafe<s32, 0x2A93D88, 0x28 + (EditorObjectID_Toad << 3)>();
 		if (pPlaceIndex && *pPlaceIndex != SpriteObjectID_Toad) {
 			*pPlaceIndex = SpriteObjectID_Toad;
+		}
+		// SpriteObjectID_KoopaShell doesn't exist?
+		pPlaceIndex = exl::util::pointer_path::FollowSafe<s32, 0x2A93D88, 0x28 + (EditorObjectID_KoopaShell << 3)>();
+		if (pPlaceIndex && *pPlaceIndex != SpriteObjectID_KoopaTroopa) {
+			*pPlaceIndex = SpriteObjectID_KoopaTroopa;
+		}
+		// SpriteObjectID_BulletBill doesn't exist?
+		pPlaceIndex = exl::util::pointer_path::FollowSafe<s32, 0x2A93D88, 0x28 + (EditorObjectID_BulletBill << 3)>();
+		if (pPlaceIndex && *pPlaceIndex != SpriteObjectID_BillBlaster) {
+			*pPlaceIndex = SpriteObjectID_BillBlaster;
 		}
 	}
 };
@@ -791,11 +937,11 @@ extern "C" void exl_main(void *x0, void *x1) {
 	DisgustingTextSetterHook::InstallAtOffset(0x18D3CA0);
 	DisgustingTextSetterPatch();
 
-	// Ring patch
+	// 2D Rings patch
 	patchExtraItemsIn2DRings::InstallAtOffset(0x1922B20);
 	patchPaletteRingSize();
 
-	// Stone Fix?
+	// Stone crash fix
 	IndexTrampolineHook::InstallAtOffset(0x16AAC20);
 
 	//DebugHook::InstallAtOffset(0x17A5990);
