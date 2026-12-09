@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "../Exlaunch/source/types.h"
 
 #ifndef		BASIC_TYPES_HPP
 #define		BASIC_TYPES_HPP
