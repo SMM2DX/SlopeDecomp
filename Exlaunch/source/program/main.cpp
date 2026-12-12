@@ -101,6 +101,11 @@ void patchGetButtonLabelLoop() {
 	codePatcher.WriteInst(exl::armv8::inst::CmpImmediate(exl::armv8::reg::X20, s_NewSceneCount));
 }
 
+void patchDefaultSelectedBtnLoop() {
+	exl::patch::CodePatcher codePatcher(0x18C6C9C);
+	codePatcher.WriteInst(exl::armv8::inst::CmpImmediate(exl::armv8::reg::X23, s_NewSceneCount));
+}
+
 #pragma region BtnPartsCtrlBuffer
 
 static constexpr u16 s_BtnPartsCtrlBufferSize				= 0x68;
@@ -401,7 +406,7 @@ HOOK_DEFINE_TRAMPOLINE(printFromStartTime) {
 	}
 };
 
-HOOK_DEFINE_TRAMPOLINE(UIEditLeftMenuSeq_sub_67) { // six seeeeveeeeen
+HOOK_DEFINE_TRAMPOLINE(UIEditLeftMenuSeq_sub_67) {
 	static void Callback(UISys::SequenceBase *thisPtr, UISys::ButtonActionCallbackArg *buttonActionCallbackArg) {
 		//Logging.Log("[UIEditLeftMenuSeq_sub_67] %u", buttonActionCallbackArg->buttonIndex);
 		
@@ -1163,6 +1168,7 @@ extern "C" void exl_main(void *x0, void *x1) {
 	patchGetButtonIconLoop();
 	patchGetButtonSmallIconLoop();
 	patchGetButtonLabelLoop();
+	patchDefaultSelectedBtnLoop();
 
 	patchBtnPartsCtrlBufferSize();
 	patchPopulateBtnPartsCtrlBuffer();
@@ -1172,8 +1178,8 @@ extern "C" void exl_main(void *x0, void *x1) {
 
 	Init::InstallAtOffset(0x30);
 	printFromStartTime::InstallAtOffset(0x620B90);
-	UIEditLeftMenuSeq_sub_67::InstallAtOffset(0x18C9280);
-	UIEditLeftMenuSeq_sub_68::InstallAtOffset(0x18C9E30);
+	//UIEditLeftMenuSeq_sub_67::InstallAtOffset(0x18C9280);
+	//UIEditLeftMenuSeq_sub_68::InstallAtOffset(0x18C9E30);
 	UIEditLeftMenuSeq_sub_74::InstallAtOffset(0x18CA930);
 
 	ReplaceSceneSetEnum::InstallAtOffset(0xD92220);
