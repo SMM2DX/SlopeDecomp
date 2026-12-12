@@ -14,8 +14,7 @@ enum GameSkin : uint32 {
 	GameSkin_COUNT										=	0x5,
 };
 
-enum GameMode
-{
+enum GameMode {
   GameMode_Edit = 0x0,
   GameMode_Trial = 0x1,	// When testing a level in the editor
   GameMode_NormalPlay = 0x2,
@@ -42,24 +41,30 @@ enum MyWorldSceneSkin : uint32 {
 	MyWorldSceneSkin_Underground					=	0x2,
 	MyWorldSceneSkin_Woods							=	0x3,
 	MyWorldSceneSkin_Desert							=	0x4,
-	MyWorldSceneSkin_Magma							=	0x5,	// Volcano
+	MyWorldSceneSkin_Magma							=	0x5,	//	Volcano
 	MyWorldSceneSkin_Snow							=	0x6,
-	MyWorldSceneSkin_Night							=	0x7,	// Space
+	MyWorldSceneSkin_Night							=	0x7,	//	Space
 	MyWorldSceneSkin_COUNT							=	0x8,
 };
 
 enum SceneSet : uint32 {
-	SceneSet_Plain									=	0x0,	// Ground
+	SceneSet_Plain									=	0x0,	//	Ground
 	SceneSet_Underground							=	0x1,
 	SceneSet_Castle									=	0x2,
 	SceneSet_Airship								=	0x3,
-	SceneSet_Water									=	0x4,	// Underwater
-	SceneSet_HauntedHouse							=	0x5,	// Ghost House
+	SceneSet_Water									=	0x4,	//	Underwater
+	SceneSet_HauntedHouse							=	0x5,	//	Ghost House
 	SceneSet_Snow									=	0x6,
 	SceneSet_Desert									=	0x7,
-	SceneSet_Athletic								=	0x8,	// Sky
-	SceneSet_Woods									=	0x9,	// Forest
-	SceneSet_COUNT									=	0xA,
+	SceneSet_Athletic								=	0x8,	//	Sky
+	SceneSet_Woods									=	0x9,	//	Forest
+	SceneSet_COUNT_VANILLA							=	0xA,
+	SceneSet_Mountain								=	0xB,	//	(Thoughts on this layout?)
+	SceneSet_Ruins									=	0xC,
+	SceneSet_OutsideHauntedHouse					=	0xD,
+	SceneSet_Tower									=	0xE,
+	SceneSet_Sewer									=	0xF,
+	SceneSet_COUNT_MODDED									,	//	0x10
 };
 
 /**
@@ -1281,8 +1286,7 @@ enum SpriteObjectID : uint16 {
 	SpriteObjectID_None	= 0xFFFF,
 };
 
-enum ActorProfileID : uint32
-{
+enum ActorProfileID : uint32 {
   // Main objects
   ActorProfileID_Coin = 0x0,
   ActorProfileID_SplitKuriboMgr = 0x1,
